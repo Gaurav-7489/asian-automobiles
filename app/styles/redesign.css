@@ -1,0 +1,37 @@
+/*
+ * Redesign layer — the last stylesheet in the cascade (see index.css).
+ * Solid, legible hero type; no outlined words; one place for the redesign's overrides.
+ * Colours come from tokens.css only.
+ */
+
+/* Hero: solid headline, two-line rhythm on desktop, no outlined word. */
+.aa-hero-v8 .aa-hero2-copy h1 {
+  font-size: clamp(3.2rem, 7.4vw, 6.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+.aa-hero-v8 .aa-hero2-line-outline i,
+.aa-hero-v8 .aa-hero2-line-accent i {
+  -webkit-text-stroke: 0;
+  color: var(--brand-paper, #f5f5f5);
+  text-shadow: none;
+}
+.aa-hero-v8 .aa-hero2-line-accent i {
+  color: var(--brand-paper, #f5f5f5);
+}
+
+/* Keep the page inside the viewport width (no sideways scroll on narrow phones). */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Reduced motion: content is always visible, no entrance animation. */
+@media (prefers-reduced-motion: reduce) {
+  .aa-hero2-line > i,
+  .aa-hero2-line:nth-child(n) > i {
+    animation: none !important;
+    transform: none !important;
+  }
+}

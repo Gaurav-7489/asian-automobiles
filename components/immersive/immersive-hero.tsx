@@ -61,7 +61,7 @@ export function ImmersiveHero() {
               <span className="aa-hero2-line">
                 <i>for every</i>
               </span>
-              <span className="aa-hero2-line aa-hero2-line-outline">
+              <span className="aa-hero2-line aa-hero2-line-accent">
                 <i>drive.</i>
               </span>
             </h1>
