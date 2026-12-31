@@ -1,19 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { businessFacts, phoneTel } from "@/lib/business-facts";
 
 /**
  * Homepage opening (AutoPulse-style studio composition, first portion).
- * The vehicle is a TEMPORARY project photo (public/images/photos/car-profile.jpg), not a
- * studio cut-out. Replace it with a transparent studio sedan image when one is supplied.
+ * Text-only opening: no photographs, videos or decorative media.
  * Every value below comes from lib/business-facts.ts; no marketing claims are added here.
  */
 export function ImmersiveHero() {
   return (
     <section className="aa-studio-hero" aria-labelledby="hero-title">
-      <div className="aa-studio-backdrop" aria-hidden="true" />
-      <div className="aa-studio-floor" aria-hidden="true" />
 
       <div className="aa-shell aa-studio-inner">
         <p className="aa-studio-eyebrow">
@@ -25,23 +21,14 @@ export function ImmersiveHero() {
           <span className="aa-studio-title-sub">for every drive.</span>
         </h1>
 
-        <figure className="aa-studio-car" aria-hidden="true">
-          <Image
-            src="/images/photos/car-profile.jpg"
-            alt=""
-            fill
-            priority
-            fetchPriority="high"
-            quality={80}
-            sizes="(max-width: 760px) 96vw, 80vw"
-          />
-          <span className="aa-studio-shadow" />
-        </figure>
 
         <div className="aa-studio-action">
           <Link href="/contact/#enquiry" className="aa-studio-primary">
             Book service <ArrowUpRight size={16} />
           </Link>
+          <a href={phoneTel} className="aa-studio-secondary">
+            Call the workshop
+          </a>
         </div>
 
         <dl className="aa-studio-facts">

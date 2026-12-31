@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowUpRight, CarFront, Clock3, MapPin, MessageCircle, PackageSearch, Phone, ShieldCheck } from "lucide-react";
 import { businessFacts, directionsHref, phoneTel, whatsappEnabled, whatsappLink } from "@/lib/business-facts";
 import { ActionLink, DirectionsButton } from "@/components/ui/action-link";
@@ -93,10 +92,7 @@ export function HomeMiddleSections() {
 
       {/* F10 Spare parts */}
       <section className="aa-v10-section aa-v10-soft" aria-labelledby="parts-heading">
-        <div className="wrap aa-v10-photo-split">
-          <div className="aa-v10-photo-frame">
-            <Image src="/images/photos/spare-parts.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 54vw" />
-          </div>
+        <div className="wrap aa-v10-text-split">
           <div className="aa-v10-photo-copy">
             <span className="eyebrow">SPARE PARTS</span>
             <h2 id="parts-heading">Looking for a part for your car?</h2>
@@ -111,7 +107,7 @@ export function HomeMiddleSections() {
 
       {/* F11 Service area */}
       <section className="aa-v10-section aa-v10-paper aa-home-area" aria-labelledby="area-heading">
-        <div className="wrap aa-home-area-grid">
+        <div className="wrap aa-home-area-grid aa-text-only">
           <div className="aa-home-area-copy">
             <SectionHead
               id="area-heading"
@@ -123,10 +119,6 @@ export function HomeMiddleSections() {
               <DirectionsButton />
             </div>
           </div>
-          {/* Temporary illustration — swap for a real map or workshop photo. */}
-          <figure className="aa-home-area-visual">
-            <Image src="/images/photos/service-area.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 40vw" />
-          </figure>
         </div>
       </section>
     </div>

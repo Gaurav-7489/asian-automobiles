@@ -1,15 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
 import { HeroTransition, ImmersiveHero } from "@/components/immersive/immersive-hero";
 import { ServiceDirectory, type StackService } from "@/components/immersive/service-directory";
-import { serviceCatalog, serviceImage } from "@/lib/service-catalog";
+import { serviceCatalog } from "@/lib/service-catalog";
 import { businessFacts, directionsHref, landlineTel, phoneTel } from "@/lib/business-facts";
 import { HomeContactStrip, HomeEndSections, HomeHelpBand, HomeMiddleSections } from "@/components/home-spec-sections";
 
 const services: StackService[] = serviceCatalog.map((service, index) => ({
   no: String(index + 1).padStart(2, "0"), meta: service.meta, title: service.title,
-  text: service.description, href: service.href, image: serviceImage(service),
+  text: service.description, href: service.href,
 }));
 
 export function EditorialHome() {
@@ -20,15 +19,7 @@ export function EditorialHome() {
       <HomeContactStrip />
 
       <section className="aa-proof-v3 aa-section-dark aa-workshop-story" aria-label="Workshop introduction">
-        <div className="aa-shell aa-home-workshop-grid">
-          <figure className="aa-home-workshop-photo">
-            <Image
-              src="/images/photos/engine-detail.jpg"
-              alt="Car in a workshop"
-              fill quality={72} sizes="(max-width: 800px) 94vw, 55vw"
-            />
-            <figcaption>Not a dealership. Cars of many makes.</figcaption>
-          </figure>
+        <div className="aa-shell aa-home-workshop-grid aa-text-only">
           <div className="aa-home-workshop-copy">
             <span className="aa-kicker aa-kicker-light">ABOUT THE WORKSHOP</span>
             <h2>An independent service centre.<br /><em>For cars of every make.</em></h2>
