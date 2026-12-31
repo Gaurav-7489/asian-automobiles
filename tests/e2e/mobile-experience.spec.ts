@@ -3,7 +3,7 @@ import { expect, test } from "./fixtures";
 const screens = [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1024, height: 768 }, { width: 844, height: 390 }];
 
 for (const screen of screens) {
-  test(`expandable navigation and native card stack at ${screen.width} × ${screen.height}`, async ({ page }, testInfo) => {
+  test(`expandable navigation and static service grid at ${screen.width} × ${screen.height}`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "mobile-chromium", "Touch viewport checks run once");
     await page.setViewportSize(screen);
     await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -58,34 +58,27 @@ for (const screen of screens) {
     expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
 
     await page.goto("/", { waitUntil: "networkidle" });
-    const cards = page.locator(".aa-skip-card");
-    await expect(cards.first()).toHaveCSS("position", "sticky");
-    // Pin each successive card and check that the previous card remains
-    // behind it. The hit test proves actual overlap, rather than just CSS.
-    for (let index = 1; index < 6; index++) {
-      const target = cards.nth(index);
-      await target.evaluate((card) => {
-        const pin = parseFloat(getComputedStyle(card).top);
-        window.scrollTo({ top: window.scrollY + card.getBoundingClientRect().top - pin + 4, behavior: "instant" });
-      });
-      await expect.poll(async () => {
-        return target.evaluate((card) => Math.abs(card.getBoundingClientRect().top - parseFloat(getComputedStyle(card).top)));
-      }).toBeLessThan(10);
-      const previous = await cards.nth(index - 1).boundingBox();
-      const current = await target.boundingBox();
-      expect(previous!.y + previous!.height).toBeGreaterThan(current!.y + 30);
-      const topCard = await target.evaluate((card) => {
-        const box = card.getBoundingClientRect();
-        const pointY = Math.max(100, box.top + 30);
-        return document.elementFromPoint(box.left + box.width / 2, pointY)?.closest(".aa-skip-card") === card;
-      });
-      expect(topCard, `Card ${index + 1} should layer over the previous card`).toBe(true);
-      if (index === 3) await page.screenshot({ path: testInfo.outputPath("stack-middle.png") });
+    const cards = page.locator(".aa-svc-card");
+    await expect(cards).toHaveCount(6);
+    // Static service directory: cards stay in normal flow and never overlap.
+    await expect(cards.first()).toHaveCSS("position", "static");
+    const boxes = [];
+    for (const card of await cards.all()) boxes.push(await card.boundingBox());
+    for (let index = 1; index < boxes.length; index++) {
+      const previous = boxes[index - 1]!;
+      const current = boxes[index]!;
+      const overlaps = previous.x < current.x + current.width && current.x < previous.x + previous.width
+        && previous.y < current.y + current.height && current.y < previous.y + previous.height;
+      expect(overlaps, `Card ${index + 1} should not overlap card ${index}`).toBe(false);
     }
-    await page.screenshot({ path: testInfo.outputPath("stacked-services.png") });
+    // Columns: three on wide desktop, two on tablet, one on phones.
+    const columns = await page.locator(".aa-svc-grid").evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length);
+    const expected = screen.width > 1000 ? 3 : screen.width > 620 ? 2 : 1;
+    expect(columns, `Service grid columns at ${screen.width}px`).toBe(expected);
+    await page.screenshot({ path: testInfo.outputPath("services-grid.png") });
     // The workshop section is trimmed on phones by design; the link must still exist.
     await expect(page.locator('a[href="/about/"]', { hasText: "More about us" })).toHaveCount(1);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(cards.first()).toHaveCSS("position", "relative");
+    await expect(cards.first()).toHaveCSS("position", "static");
   });
 }

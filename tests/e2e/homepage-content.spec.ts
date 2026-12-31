@@ -4,16 +4,16 @@ test("homepage presents unique services and images with working destinations", a
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const main = page.locator("main");
-  const titles = await main.locator(".aa-skip-card h3").allTextContents();
+  const titles = await main.locator(".aa-svc-card h3").allTextContents();
   expect(titles).toHaveLength(6);
   expect(new Set(titles).size).toBe(titles.length);
-  const services = await main.locator(".aa-skip-card a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  const services = await main.locator(".aa-svc-card a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
   expect(new Set(services).size).toBe(services.length);
   const imagePaths = (selector: string) => main.locator(selector).evaluateAll((elements) => elements.map((element) => {
     const source = new URL((element as HTMLImageElement).src);
     return new URL(source.searchParams.get("url") ?? source.href, location.origin).pathname;
   }));
-  const cardImages = await imagePaths(".aa-skip-card img");
+  const cardImages = await imagePaths(".aa-svc-card img");
   expect(new Set(cardImages).size, "Two service cards share a photo").toBe(cardImages.length);
   // Stock photos stand in until real workshop photos arrive; no photo should appear more than twice.
   const counts = new Map<string, number>();

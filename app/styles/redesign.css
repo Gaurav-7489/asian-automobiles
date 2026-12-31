@@ -193,3 +193,17 @@ body {
   vertical-align: -3px;
   margin-right: 6px;
 }
+
+/* FAQ: readable question numbers and comfortable touch targets. */
+.aa-motion-faq article button {
+  min-height: 56px;
+}
+.aa-motion-faq article button > span:first-child {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  min-width: 2.2em;
+}
+.aa-motion-faq article button:focus-visible {
+  outline: 2px solid var(--brand-accent, #b94d20);
+  outline-offset: 3px;
+}
