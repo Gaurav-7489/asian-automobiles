@@ -207,3 +207,15 @@ body {
   outline: 2px solid var(--brand-accent, #b94d20);
   outline-offset: 3px;
 }
+
+/* Mobile action bar: reserve space under the page so it never covers content or form controls. */
+@media (max-width: 760px) {
+  main#main {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+  }
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding-bottom: 104px;
+  }
+}
