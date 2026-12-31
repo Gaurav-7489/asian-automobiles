@@ -34,3 +34,27 @@ The 13 legacy files are bundled into one stylesheet by Next.js. Their names are 
 
 The first measurement above is the starting point. Expect a large reduction once the union
 across viewports and states is known, but do not commit to a size target before step 1.
+
+## Step 1 result: union across desktop and mobile
+
+Coverage union across all 11 routes at 1440 × 900 and 390 × 844, with the mobile menu
+opened, the first FAQ item expanded and a service card hovered:
+
+| Measure | Bytes |
+| --- | --- |
+| Bundled stylesheet | 237,928 |
+| Used in at least one run | 185,932 (78%) |
+| Never used in any run | about 52,000 (22%) |
+
+The 22% is an upper bound on what dead-code removal could save. It excludes rules whose
+selectors may be built from dynamic class names, and it does not account for duplicate
+overrides, which coverage cannot see. The larger cost is the layering: many files restate
+the same component rules at different breakpoints. Consolidating that is a restyle, not a
+deletion, so it needs the visual baselines before any change.
+
+## Step 2: visual baselines
+
+Full-page screenshots of all 11 routes at 1440 × 900 and 390 × 844 were taken before any
+CSS change. They are kept outside the repository, in the session scratchpad, because of
+their size. Any later CSS change should be diffed against them and differences accepted
+only when intended.
