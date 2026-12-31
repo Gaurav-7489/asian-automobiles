@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { Phone } from "lucide-react";
+import { ActionLink } from "@/components/ui/action-link";
 import { businessFacts, phoneTel } from "@/lib/business-facts";
 
 /**
@@ -21,14 +21,15 @@ export function ImmersiveHero() {
           <span className="aa-studio-title-sub">for every drive.</span>
         </h1>
 
-
-        <div className="aa-studio-action">
-          <Link href="/contact/#enquiry" className="aa-studio-primary">
-            Book service <ArrowUpRight size={16} />
-          </Link>
-          <a href={phoneTel} className="aa-studio-secondary">
-            Call the workshop
-          </a>
+        <div className="aa-studio-lead">
+          <p>
+            Servicing, repairs, AC, wheel alignment, tyre care and spare parts for cars of many makes —
+            from our workshop on Kattoor Road, {businessFacts.address.locality}.
+          </p>
+          <div className="aa-studio-action">
+            <ActionLink href="/contact/#enquiry">Book service</ActionLink>
+            <ActionLink href={phoneTel} tone="ghost" icon={<Phone size={16} />}>Call the workshop</ActionLink>
+          </div>
         </div>
 
         <dl className="aa-studio-facts">
@@ -56,20 +57,6 @@ export function ImmersiveHero() {
             </dd>
           </div>
         </dl>
-      </div>
-    </section>
-  );
-}
-
-/** The existing hero description, moved below the hero unchanged. */
-export function HeroTransition() {
-  return (
-    <section className="aa-studio-transition" aria-label="About the workshop">
-      <div className="aa-shell">
-        <p>
-          Servicing, repairs, AC, wheel alignment, tyre care and spare parts for cars of many makes —
-          from our workshop on Kattoor Road, {businessFacts.address.locality}.
-        </p>
       </div>
     </section>
   );

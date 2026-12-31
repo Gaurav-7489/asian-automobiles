@@ -31,7 +31,6 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [servicePreview, setServicePreview] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
@@ -134,8 +133,8 @@ export function SiteHeader() {
             <Link href="/" className="aa-brand">
               <span className="aa-brand-mark" aria-hidden="true">AA</span>
               <span className="aa-brand-name">
-                <b>ASIAN AUTOMOBILES</b>
-                <small>{businessFacts.address.locality.toUpperCase()} · {businessFacts.address.region.toUpperCase()}</small>
+                <b>Asian Automobiles</b>
+                <small>{businessFacts.address.locality} · {businessFacts.address.region}</small>
               </span>
             </Link>
 
@@ -175,7 +174,7 @@ export function SiteHeader() {
                 >
                   <div className="aa-mega-top">
                     <div>
-                      <span>SERVICE DIRECTORY</span>
+                      <span>Service directory</span>
                       <strong>What does the car need?</strong>
                       <small>Pick the closest match. We’ll take it from there.</small>
                     </div>
@@ -190,8 +189,6 @@ export function SiteHeader() {
                         <Link
                           href={href}
                           key={href}
-                          onPointerEnter={() => setServicePreview(index)}
-                          onFocus={() => setServicePreview(index)}
                           className="aa-mega-link"
                         >
                           <span>0{index + 1}</span>
@@ -205,19 +202,13 @@ export function SiteHeader() {
                       <Link href="/contact/#enquiry" className="aa-mega-book">
                         <CalendarDays size={19} />
                         <div>
-                          <span>READY TO START?</span>
+                          <span>Ready to start?</span>
                           <b>Book a service</b>
                         </div>
                         <ArrowRight size={18} />
                       </Link>
                     </div>
 
-                    <figure className="aa-mega-preview aa-mega-preview-text" aria-hidden="true">
-                      <figcaption>
-                        <span>0{servicePreview + 1}</span>
-                        <b>{serviceLinks[servicePreview][0]}</b>
-                      </figcaption>
-                    </figure>
                   </div>
                 </div>
               </div>

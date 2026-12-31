@@ -28,7 +28,7 @@ export function ServiceDecisionBoard(){
   return <div className="aa-v13-service-board">
     <div className="aa-v13-service-stage">
       <div className="aa-v13-service-grid" aria-hidden="true" />
-      <span className="aa-v13-kicker">CHOOSE A SERVICE / {item.no}</span>
+      <span className="aa-v13-kicker">Choose a service / {item.no}</span>
       <div className="aa-v13-service-stage-copy">
         <Icon size={30}/>
         <small>{item.meta}</small>
@@ -53,11 +53,11 @@ export function ServiceDecisionBoard(){
 }
 
 const aboutItems=[
-  {year:"SERVICE",label:"MAINTENANCE",title:"Car service and maintenance",copy:"Periodic servicing, oil and filter changes and general inspections for cars of many makes."},
-  {year:"REPAIRS",label:"MECHANICAL",title:"Mechanical repairs",copy:"Brakes, clutch, suspension, steering and engine problems diagnosed and repaired."},
-  {year:"AC",label:"CLIMATE",title:"Car AC services",copy:"Inspection, fault-finding, gas recharge and compressor-related repairs."},
-  {year:"WHEELS",label:"TYRES",title:"Wheel alignment, balancing and tyre care",copy:"Fix pulling, steering vibration and uneven tyre wear; tyre checks and advice."},
-  {year:"PARTS",label:"ENQUIRIES",title:"Spare-parts enquiries",copy:"Tell us the make, model, year and part — we’ll check genuine (OEM) and aftermarket options."},
+  {year:"Service",label:"Maintenance",title:"Car service and maintenance",copy:"Periodic servicing, oil and filter changes and general inspections for cars of many makes."},
+  {year:"Repairs",label:"Mechanical",title:"Mechanical repairs",copy:"Brakes, clutch, suspension, steering and engine problems diagnosed and repaired."},
+  {year:"AC",label:"Climate",title:"Car AC services",copy:"Inspection, fault-finding, gas recharge and compressor-related repairs."},
+  {year:"Wheels",label:"Tyres",title:"Wheel alignment, balancing and tyre care",copy:"Fix pulling, steering vibration and uneven tyre wear; tyre checks and advice."},
+  {year:"Parts",label:"Enquiries",title:"Spare-parts enquiries",copy:"Tell us the make, model, year and part — we’ll check genuine (OEM) and aftermarket options."},
 ];
 
 export function AboutTimeline(){

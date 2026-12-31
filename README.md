@@ -28,7 +28,7 @@ specification (chapter 5), applied in `app/styles/spec-design-system.css` and re
   | `--brand-accent-soft` | `#E58A5C` | Orange **text/icons on dark** surfaces (burnt orange is 3.8:1 on carbon) |
   | `--brand-photo-grade` | CSS filter | One static cinematic grade applied to every photograph |
 
-- Type: Manrope (headings) and Inter (body), self-hosted in `app/fonts/`.
+- Type: Geist (OFL), self-hosted in `app/fonts/`.
 - Shape: 4px buttons, 8px cards. No glow gradients, custom cursor, parallax or smooth-scroll effects.
 - Colour contrast is tested on every page (`tests/e2e/contrast.spec.ts`).
 

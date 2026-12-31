@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { useState } from "react";
 
@@ -17,11 +17,11 @@ export function PageProgressRail() {
 
   return (
     <div className="aa-page-progress" aria-hidden="true">
-      <span>PAGE</span>
+      <span>Page</span>
       <i>
         <m.b style={{ scaleY }} />
       </i>
-      <span>END</span>
+      <span>End</span>
     </div>
   );
 }
@@ -109,7 +109,7 @@ export function MotionFaq({ items }: { items: MotionFaqItem[] }) {
             >
               <span>{String(index + 1).padStart(2, "0")}</span>
               <b>{item.question}</b>
-              <ChevronDown size={18} />
+              <Plus size={18} />
             </button>
             <AnimatePresence initial={false}>
               {isOpen && (

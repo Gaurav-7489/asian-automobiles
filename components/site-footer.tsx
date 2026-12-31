@@ -10,13 +10,13 @@ export function SiteFooter() {
           <div>
             <Link href="/" className="aa-brand aa-footer-brand">
               <span className="aa-brand-mark">AA</span>
-              <span className="aa-brand-name">ASIAN<br />AUTOMOBILES</span>
+              <span className="aa-brand-name">Asian<br />Automobiles</span>
             </Link>
             <p>{businessFacts.description}</p>
           </div>
 
           <div className="aa-footer-nav">
-            <span>EXPLORE</span>
+            <span>Explore</span>
             <Link href="/">Home <ArrowUpRight size={13} /></Link>
             <Link href="/about/">About <ArrowUpRight size={13} /></Link>
             <Link href="/services/">Services <ArrowUpRight size={13} /></Link>
@@ -25,7 +25,7 @@ export function SiteFooter() {
           </div>
 
           <div className="aa-footer-contact">
-            <span>WORKSHOP</span>
+            <span>Workshop</span>
             <a href={phoneTel}><Phone size={14} /> {businessFacts.phones.primaryDisplay}</a>
             <a href={landlineTel}><Phone size={14} /> {businessFacts.phones.landlineDisplay}</a>
             <a href={"mailto:" + businessFacts.email}>{businessFacts.email}</a>
@@ -35,11 +35,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="aa-footer-wordmark">ASIAN AUTOMOBILES</div>
+        <div className="aa-footer-wordmark">Asian Automobiles</div>
 
         <div className="aa-footer-bottom">
           <span>© {new Date().getFullYear()} Asian Automobiles</span>
-          <span>{businessFacts.address.locality.toUpperCase()} / {businessFacts.address.region.toUpperCase()} / INDIA</span>
+          <span>{businessFacts.address.locality} / {businessFacts.address.region} / India</span>
           <Link href="/privacy-policy/">Privacy Policy <ArrowUpRight size={12} /></Link>
         </div>
       </div>

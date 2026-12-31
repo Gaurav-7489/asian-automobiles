@@ -102,7 +102,7 @@ export type QA = [question: string, answer: string];
 export function FaqSection({
   title,
   items,
-  eyebrow = "QUESTIONS",
+  eyebrow = "Questions",
   surface = "paper",
   headingId,
   callTone = "primary",

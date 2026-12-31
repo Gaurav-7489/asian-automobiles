@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <main className="aa-production-404">
       <div>
-        <span className="eyebrow">404 / WRONG TURN</span>
+        <span className="eyebrow">404 / Wrong turn</span>
         <h1>Looks like we took the scenic route.</h1>
         <p>This page is not in the workshop. Head back to Asian Automobiles and choose the service you need.</p>
         <Link href="/">

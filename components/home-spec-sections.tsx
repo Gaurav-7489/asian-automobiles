@@ -19,11 +19,11 @@ export function HomeContactStrip() {
         <div className="wrap">
           <h2 id="home-strip-heading" className="aa-sr-only">Contact the workshop</h2>
           <div className="aa-v10-contact-actions">
-            <a href={phoneTel}><Phone size={21} /><span>CALL US · SPEAK DIRECTLY TO THE WORKSHOP</span><b>{businessFacts.phones.primaryDisplay}</b><ArrowUpRight size={18} /></a>
+            <a href={phoneTel}><Phone size={21} /><span>Call us · speak directly to the workshop</span><b>{businessFacts.phones.primaryDisplay}</b><ArrowUpRight size={18} /></a>
             {wa && (
-              <a href={wa} target="_blank" rel="noopener noreferrer"><MessageCircle size={21} /><span>WHATSAPP · SEND A PHOTO OF THE PROBLEM</span><b>Message us</b><ArrowUpRight size={18} /></a>
+              <a href={wa} target="_blank" rel="noopener noreferrer"><MessageCircle size={21} /><span>WhatsApp · send a photo of the problem</span><b>Message us</b><ArrowUpRight size={18} /></a>
             )}
-            <a href={directionsHref} target="_blank" rel="noopener noreferrer"><MapPin size={21} /><span>VISIT · GET DIRECTIONS</span><b>V/526, Kattoor Rd, Irinjalakuda</b><ArrowUpRight size={18} /></a>
+            <a href={directionsHref} target="_blank" rel="noopener noreferrer"><MapPin size={21} /><span>Visit · get directions</span><b>V/526, Kattoor Rd, Irinjalakuda</b><ArrowUpRight size={18} /></a>
           </div>
         </div>
       </section>
@@ -54,11 +54,11 @@ export function HomeHelpBand() {
 const explain = businessFacts.processConfirmed;
 
 const reasons = [
-  { icon: <CarFront size={19} />, eyebrow: "MULTI-BRAND", title: "Many makes, one workshop", copy: "Servicing, repairs, AC, alignment and tyre work for passenger cars of many brands. Call with your model and we’ll confirm." },
-  { icon: <Phone size={19} />, eyebrow: "DIRECT", title: "Talk to the workshop directly", copy: "Call before you visit, describe the problem and get practical advice on the next step." },
-  ...(explain ? [{ icon: <ShieldCheck size={19} />, eyebrow: "CLEAR", title: "We explain before we work", copy: "We inspect your car and talk you through what we find before any work begins." }] : []),
-  { icon: <MapPin size={19} />, eyebrow: "LOCAL", title: "Easy to find in Irinjalakuda", copy: "On Kattoor Road, near the Government Rest House and Canara Bank." },
-  ...(businessFacts.establishedConfirmed ? [{ icon: <Clock3 size={19} />, eyebrow: "ESTABLISHED", title: `Established in ${businessFacts.establishedYear}`, copy: "A long-standing local workshop." }] : []),
+  { icon: <CarFront size={19} />, eyebrow: "Multi-brand", title: "Many makes, one workshop", copy: "Servicing, repairs, AC, alignment and tyre work for passenger cars of many brands. Call with your model and we’ll confirm." },
+  { icon: <Phone size={19} />, eyebrow: "Direct", title: "Talk to the workshop directly", copy: "Call before you visit, describe the problem and get practical advice on the next step." },
+  ...(explain ? [{ icon: <ShieldCheck size={19} />, eyebrow: "Clear", title: "We explain before we work", copy: "We inspect your car and talk you through what we find before any work begins." }] : []),
+  { icon: <MapPin size={19} />, eyebrow: "Local", title: "Easy to find in Irinjalakuda", copy: "On Kattoor Road, near the Government Rest House and Canara Bank." },
+  ...(businessFacts.establishedConfirmed ? [{ icon: <Clock3 size={19} />, eyebrow: "Established", title: `Established in ${businessFacts.establishedYear}`, copy: "A long-standing local workshop." }] : []),
 ];
 
 const faqs: QA[] = [
@@ -77,7 +77,7 @@ export function HomeMiddleSections() {
       {/* F8 Why choose */}
       <section className="aa-v10-section aa-v10-dark" aria-labelledby="why-heading">
         <div className="wrap">
-          <SectionHead light id="why-heading" eyebrow="WHY ASIAN AUTOMOBILES" title="Straightforward car care, close to home." />
+          <SectionHead light id="why-heading" eyebrow="Why Asian Automobiles" title="Straightforward car care, close to home." />
           <div className="aa-v10-feature-grid aa-v10-feature-grid-dark">
             {reasons.map((r, i) => (
               <article key={r.title} className="aa-v10-feature-card">
@@ -92,10 +92,12 @@ export function HomeMiddleSections() {
 
       {/* F10 Spare parts */}
       <section className="aa-v10-section aa-v10-soft" aria-labelledby="parts-heading">
-        <div className="wrap aa-v10-text-split">
-          <div className="aa-v10-photo-copy">
-            <span className="eyebrow">SPARE PARTS</span>
+        <div className="wrap aa-split">
+          <div>
+            <span className="eyebrow">Spare parts</span>
             <h2 id="parts-heading">Looking for a part for your car?</h2>
+          </div>
+          <div>
             <p>Tell us your car’s make, model and year and the part you need. We’ll check options in genuine (OEM) and aftermarket parts and let you know about availability.</p>
             <div className="aa-v10-inline-actions">
               <ActionLink href="/spare-parts/" icon={<PackageSearch size={15} />}>Send a parts enquiry</ActionLink>
@@ -107,14 +109,13 @@ export function HomeMiddleSections() {
 
       {/* F11 Service area */}
       <section className="aa-v10-section aa-v10-paper aa-home-area" aria-labelledby="area-heading">
-        <div className="wrap aa-home-area-grid aa-text-only">
-          <div className="aa-home-area-copy">
-            <SectionHead
-              id="area-heading"
-              eyebrow="SERVICE AREA"
-              title="Serving Irinjalakuda and nearby areas."
-              copy={`Our workshop is in Irinjalakuda town, and we welcome car owners from ${businessFacts.serviceArea.slice(0, -1).join(", ")} and ${businessFacts.serviceArea.at(-1)}, and across the Mukundapuram area.`}
-            />
+        <div className="wrap aa-split">
+          <div>
+            <span className="eyebrow">Service area</span>
+            <h2 id="area-heading">Serving Irinjalakuda and nearby areas.</h2>
+          </div>
+          <div>
+            <p>{`Our workshop is in Irinjalakuda town, and we welcome car owners from ${businessFacts.serviceArea.slice(0, -1).join(", ")} and ${businessFacts.serviceArea.at(-1)}, and across the Mukundapuram area.`}</p>
             <div className="aa-v10-inline-actions">
               <DirectionsButton />
             </div>
@@ -132,7 +133,7 @@ export function HomeEndSections() {
       <FaqSection surface="soft" headingId="home-faq-heading" title="Common questions" items={faqs} callTone="ghost" />
       <PageCTA
         headingId="final-cta-heading"
-        eyebrow="NEED HELP?"
+        eyebrow="Need help?"
         title="Need help with your car?"
         copy="Call the workshop and tell us what’s happening. We’ll help you decide the next step."
       >

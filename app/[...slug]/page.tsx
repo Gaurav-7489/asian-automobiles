@@ -44,13 +44,13 @@ function About() {
       <section className="aa-v10-section aa-v10-paper">
         <div className="wrap aa-v10-story-grid">
           <div className="aa-v10-year-card">
-            <span>{businessFacts.establishedConfirmed ? "ESTABLISHED" : "INDEPENDENT"}</span>
-            <strong>{businessFacts.establishedConfirmed ? businessFacts.establishedYear : <>MULTI<br />BRAND</>}</strong>
-            <small>IRINJALAKUDA / KERALA</small>
+            <span>{businessFacts.establishedConfirmed ? "Established" : "Independent"}</span>
+            <strong>{businessFacts.establishedConfirmed ? businessFacts.establishedYear : <>Multi<br />Brand</>}</strong>
+            <small>Irinjalakuda / Kerala</small>
           </div>
           <ScrollRevealSection>
             <SectionHead
-              eyebrow="A LOCAL WORKSHOP"
+              eyebrow="A local workshop"
               title="A local workshop for the car you already drive."
               copy="Asian Automobiles is an independent automobile service centre in Irinjalakuda. We service, maintain and repair passenger cars of many makes, and we help customers source the spare parts their cars need. We are not a car dealership, a used-car showroom or a rental company."
             />
@@ -65,14 +65,14 @@ function About() {
 
       <section className="aa-v10-section aa-v10-soft aa-v13-about-section">
         <div className="wrap">
-          <SectionHead eyebrow="WHAT WE CAN HELP WITH" title="The everyday needs of passenger cars." copy="Not sure whether we handle a particular job? Call us and ask." />
+          <SectionHead eyebrow="What we can help with" title="The everyday needs of passenger cars." copy="Not sure whether we handle a particular job? Call us and ask." />
           <AboutTimeline />
         </div>
       </section>
 
       <section className="aa-v10-section aa-v10-dark">
         <div className="wrap">
-          <SectionHead light eyebrow="HOW WE WORK" title="Good car care starts with understanding the problem, not guessing at it." />
+          <SectionHead light eyebrow="How we work" title="Good car care starts with understanding the problem, not guessing at it." />
           <HoverStatRail
             items={[
               { no: "01", label: "Listen", text: "Tell us what you’ve noticed — a noise, a warning light, weak AC, a car that pulls to one side." },
@@ -85,17 +85,17 @@ function About() {
 
       <section className="aa-v10-section aa-v10-soft">
         <div className="wrap">
-          <SectionHead eyebrow="WHAT YOU CAN EXPECT" title="Behaviours, not promises." />
+          <SectionHead eyebrow="What you can expect" title="Behaviours, not promises." />
           <div className="aa-v10-feature-grid">
-            <FeatureCard no="01" eyebrow="COMMUNICATION" title="Clear communication" copy="We explain things in plain language and answer your questions." icon={<MessageCircle size={19} />} />
-            {explain && <FeatureCard no="02" eyebrow="APPROVAL" title="Your approval first" copy="We discuss the work with you before we start." icon={<ClipboardCheck size={19} />} />}
-            <FeatureCard no={explain ? "03" : "02"} eyebrow="ADVICE" title="Honest advice" copy="We tell you what needs attention now and what can safely wait." icon={<Search size={19} />} />
-            <FeatureCard no={explain ? "04" : "03"} eyebrow="TIME" title="Respect for your time" copy="Call ahead and we’ll plan for your car." icon={<Clock3 size={19} />} />
+            <FeatureCard no="01" eyebrow="Communication" title="Clear communication" copy="We explain things in plain language and answer your questions." icon={<MessageCircle size={19} />} />
+            {explain && <FeatureCard no="02" eyebrow="Approval" title="Your approval first" copy="We discuss the work with you before we start." icon={<ClipboardCheck size={19} />} />}
+            <FeatureCard no={explain ? "03" : "02"} eyebrow="Advice" title="Honest advice" copy="We tell you what needs attention now and what can safely wait." icon={<Search size={19} />} />
+            <FeatureCard no={explain ? "04" : "03"} eyebrow="Time" title="Respect for your time" copy="Call ahead and we’ll plan for your car." icon={<Clock3 size={19} />} />
           </div>
         </div>
       </section>
 
-      <PageCTA eyebrow="BASED IN IRINJALAKUDA" title="Talk to the workshop." copy="You’ll find us on Kattoor Road, near the Government Rest House and Canara Bank. Tell us about your car and what you need.">
+      <PageCTA eyebrow="Based in Irinjalakuda" title="Talk to the workshop." copy="You’ll find us on Kattoor Road, near the Government Rest House and Canara Bank. Tell us about your car and what you need.">
         <CallButton />
         <WhatsAppButton label="WhatsApp us" />
       </PageCTA>
@@ -116,7 +116,7 @@ function Services() {
     >
       <section className="aa-v10-section aa-v10-paper">
         <div className="wrap">
-          <SectionHead eyebrow="START HERE" title="Choose a service, or tell us what you’re noticing." copy="Whether your car is due for a routine service or showing a problem you can’t explain, pick the closest match — or call us and we’ll point you in the right direction." />
+          <SectionHead eyebrow="Start here" title="Choose a service, or tell us what you’re noticing." copy="Whether your car is due for a routine service or showing a problem you can’t explain, pick the closest match — or call us and we’ll point you in the right direction." />
           <ServiceDecisionBoard />
         </div>
       </section>
@@ -124,17 +124,17 @@ function Services() {
       <section className="aa-v10-section aa-v10-soft">
         <div className="wrap">
           <div className="aa-v10-feature-grid aa-v10-feature-grid-wide">
-            <FeatureCard no="01" eyebrow="SERVICING" title="Car service & maintenance" copy="Engine oil change · oil and air filters · fluid checks · general inspection." icon={<Wrench size={19} />} href="/services/car-service-maintenance/" />
-            <FeatureCard no="02" eyebrow="REPAIRS" title="Mechanical repairs" copy="Brakes · clutch · suspension and steering · engine troubleshooting." icon={<Settings2 size={19} />} href="/services/mechanical-repairs/" />
-            <FeatureCard no="03" eyebrow="AIR CONDITIONING" title="Car AC services" copy="Performance check · fault diagnosis · gas recharge · compressor-related repairs." icon={<Wind size={19} />} href="/services/car-ac-service/" />
-            <FeatureCard no="04" eyebrow="WHEELS" title="Wheel alignment & balancing" copy="Wheel alignment · balancing · steering checks · tyre wear assessment." icon={<Gauge size={19} />} href="/services/wheel-alignment-balancing/" />
-            <FeatureCard no="05" eyebrow="TYRES" title="Tyre care" copy="Tyre inspection · pressure checks · wear assessment · tyre-related advice." icon={<Disc3 size={19} />} href="/services/tyre-care/" />
-            <FeatureCard no="06" eyebrow="PARTS" title="Spare parts enquiry" copy="Genuine (OEM) and aftermarket parts for your car — tell us the make, model, year and part." icon={<PackageSearch size={19} />} href="/spare-parts/" />
+            <FeatureCard no="01" eyebrow="Servicing" title="Car service & maintenance" copy="Engine oil change · oil and air filters · fluid checks · general inspection." icon={<Wrench size={19} />} href="/services/car-service-maintenance/" />
+            <FeatureCard no="02" eyebrow="Repairs" title="Mechanical repairs" copy="Brakes · clutch · suspension and steering · engine troubleshooting." icon={<Settings2 size={19} />} href="/services/mechanical-repairs/" />
+            <FeatureCard no="03" eyebrow="Air conditioning" title="Car AC services" copy="Performance check · fault diagnosis · gas recharge · compressor-related repairs." icon={<Wind size={19} />} href="/services/car-ac-service/" />
+            <FeatureCard no="04" eyebrow="Wheels" title="Wheel alignment & balancing" copy="Wheel alignment · balancing · steering checks · tyre wear assessment." icon={<Gauge size={19} />} href="/services/wheel-alignment-balancing/" />
+            <FeatureCard no="05" eyebrow="Tyres" title="Tyre care" copy="Tyre inspection · pressure checks · wear assessment · tyre-related advice." icon={<Disc3 size={19} />} href="/services/tyre-care/" />
+            <FeatureCard no="06" eyebrow="Parts" title="Spare parts enquiry" copy="Genuine (OEM) and aftermarket parts for your car — tell us the make, model, year and part." icon={<PackageSearch size={19} />} href="/spare-parts/" />
           </div>
         </div>
       </section>
 
-      <PageCTA eyebrow="NOT SURE?" title="Not sure which service you need?" copy="Describe the problem on the phone. We’ll tell you what to do next and whether you should bring the car in.">
+      <PageCTA eyebrow="Not sure?" title="Not sure which service you need?" copy="Describe the problem on the phone. We’ll tell you what to do next and whether you should bring the car in.">
         <CallButton />
         <WhatsAppButton label="Describe the problem" />
       </PageCTA>
@@ -157,7 +157,7 @@ function CarService() {
       <section className="aa-v10-section aa-v10-soft">
         <div className="wrap aa-v10-two-col">
           <SectionHead
-            eyebrow="WHAT A PERIODIC SERVICE IS"
+            eyebrow="What a periodic service is"
             title="Planned maintenance at regular intervals."
             copy="A periodic service replaces parts that wear out with normal use, such as engine oil and filters, and checks the systems that keep you safe. Your owner’s manual lists the interval — bring it and we’ll use it as a guide."
           />
@@ -174,14 +174,14 @@ function CarService() {
 
       <section className="aa-v10-section aa-v10-dark">
         <div className="wrap">
-          <SectionHead light eyebrow="HOW A SERVICE WORKS WITH US" title="Call. Bring it in. Inspect. Service. Handover." />
+          <SectionHead light eyebrow="How a service works with us" title="Call. Bring it in. Inspect. Service. Handover." />
           <BlueprintTimeline
             items={[
-              { no: "01", label: "CALL", title: "Call or message us", text: "Tell us your car’s make, model, year and approximate kilometres. We’ll suggest a convenient time." },
-              { no: "02", label: "VISIT", title: "Bring your car in", text: "Mention anything you’ve noticed, however small." },
-              { no: "03", label: "INSPECT", title: explain ? "Inspect and explain" : "Inspection", text: explain ? "We check the car and agree the recommended work with you." : "We check the car against its service needs." },
-              { no: "04", label: "SERVICE", title: "Service", text: "We carry out the agreed work." },
-              { no: "05", label: "HANDOVER", title: "Handover", text: "We return the car and explain what was done." },
+              { no: "01", label: "Call", title: "Call or message us", text: "Tell us your car’s make, model, year and approximate kilometres. We’ll suggest a convenient time." },
+              { no: "02", label: "Visit", title: "Bring your car in", text: "Mention anything you’ve noticed, however small." },
+              { no: "03", label: "Inspect", title: explain ? "Inspect and explain" : "Inspection", text: explain ? "We check the car and agree the recommended work with you." : "We check the car against its service needs." },
+              { no: "04", label: "Service", title: "Service", text: "We carry out the agreed work." },
+              { no: "05", label: "Handover", title: "Handover", text: "We return the car and explain what was done." },
             ]}
           />
         </div>
@@ -197,7 +197,7 @@ function CarService() {
         ]}
       />
 
-      <PageCTA eyebrow="SERVICE DUE?" title="Is your car due for a service?" copy="Call us with your car’s make, model and kilometres and we’ll arrange a time.">
+      <PageCTA eyebrow="Service due?" title="Is your car due for a service?" copy="Call us with your car’s make, model and kilometres and we’ll arrange a time.">
         <CallButton label="Call to book a service" />
         <DirectionsButton />
       </PageCTA>
@@ -217,14 +217,14 @@ function Mechanical() {
     >
       <section className="aa-v10-section aa-v10-paper aa-v11-service-intake">
         <div className="wrap">
-          <SectionHead eyebrow="SYMPTOMS WE CAN LOOK INTO" title="Start with what you notice — when braking, turning, starting or at speed." copy="These are a guide, not a diagnosis." />
+          <SectionHead eyebrow="Symptoms we can look into" title="Start with what you notice — when braking, turning, starting or at speed." copy="These are a guide, not a diagnosis." />
           <ServiceScanner />
         </div>
       </section>
 
       <section className="aa-v10-section aa-v10-soft">
         <div className="wrap aa-v10-two-col">
-          <SectionHead eyebrow="REPAIR WORK WE HANDLE" title="Find the cause before fixing it." copy={explain ? "A noise or vibration can have several causes, so we inspect the car — and test-drive it where needed — then explain what needs repairing before going ahead." : "A noise or vibration can have several causes, so we inspect the car and, where needed, test-drive it to reproduce the problem."} />
+          <SectionHead eyebrow="Repair work we handle" title="Find the cause before fixing it." copy={explain ? "A noise or vibration can have several causes, so we inspect the car — and test-drive it where needed — then explain what needs repairing before going ahead." : "A noise or vibration can have several causes, so we inspect the car and, where needed, test-drive it to reproduce the problem."} />
           <StackList
             items={[
               ["01", "Brake system", "Pads, discs and related components when braking performance or noise changes."],
@@ -240,7 +240,7 @@ function Mechanical() {
         <div className="wrap aa-v10-insurance-bridge">
           <div className="aa-v10-icon-disc"><CircleAlert size={24} /></div>
           <div role="note">
-            <span className="eyebrow">SAFETY FIRST</span>
+            <span className="eyebrow">Safety first</span>
             <h2>If it doesn’t feel safe, don’t drive it.</h2>
             <p>If your brakes feel unsafe, the steering is unusual or a red warning light is on, avoid driving the car. Call us first and we’ll advise on the next step.</p>
           </div>
@@ -258,7 +258,7 @@ function Mechanical() {
         ]}
       />
 
-      <PageCTA eyebrow="NOTICED A PROBLEM?" title="Noticed a problem with your car?" copy="Call and tell us what’s happening.">
+      <PageCTA eyebrow="Noticed a problem?" title="Noticed a problem with your car?" copy="Call and tell us what’s happening.">
         <CallButton />
         <WhatsAppButton label="Send a video on WhatsApp" />
       </PageCTA>
@@ -278,14 +278,14 @@ function AC() {
     >
       <section className="aa-v10-section aa-v10-paper aa-v11-ac-console-section">
         <div className="wrap">
-          <SectionHead eyebrow="COMMON AC PROBLEMS" title="What is the AC doing inside the car?" copy="A gas top-up can restore cooling for a while, but if the system is leaking the problem returns. That is why we check the system first and explain what we find." />
+          <SectionHead eyebrow="Common AC problems" title="What is the AC doing inside the car?" copy="A gas top-up can restore cooling for a while, but if the system is leaking the problem returns. That is why we check the system first and explain what we find." />
           <ClimateConsole />
         </div>
       </section>
 
       <section className="aa-v10-section aa-v10-soft">
         <div className="wrap aa-v10-two-col">
-          <SectionHead eyebrow="WHAT OUR AC SERVICE CAN INCLUDE" title="Check first. Then fix the cause." copy="Call as soon as you notice cooling getting weaker — and before the hottest months or a long family trip." />
+          <SectionHead eyebrow="What our AC service can include" title="Check first. Then fix the cause." copy="Call as soon as you notice cooling getting weaker — and before the hottest months or a long family trip." />
           <StackList
             items={[
               ["01", "Performance check & diagnosis", "How well the system cools, and why it isn’t cooling properly."],
@@ -307,7 +307,7 @@ function AC() {
         ]}
       />
 
-      <PageCTA eyebrow="AC SERVICE" title="AC not cooling like it used to?" copy="Tell us your car’s make, model and what the AC is doing. We’ll advise on the next step.">
+      <PageCTA eyebrow="AC service" title="AC not cooling like it used to?" copy="Tell us your car’s make, model and what the AC is doing. We’ll advise on the next step.">
         <CallButton label="Call about your AC" />
         <WhatsAppButton label="WhatsApp us" />
       </PageCTA>
@@ -327,23 +327,23 @@ function Wheel() {
     >
       <section className="aa-v10-section aa-v10-paper aa-v11-wheel-lab-section">
         <div className="wrap">
-          <SectionHead eyebrow="SMALL ANGLES, BIG DIFFERENCE" title="Signs your wheels need attention." copy="Potholes, speed breakers and kerbs gradually knock a car’s wheels out of their correct angles and balance — affecting steering, tyre life and comfort." />
+          <SectionHead eyebrow="Small angles, big difference" title="Signs your wheels need attention." copy="Potholes, speed breakers and kerbs gradually knock a car’s wheels out of their correct angles and balance — affecting steering, tyre life and comfort." />
           <WheelGeometryLab />
         </div>
       </section>
 
       <section className="aa-v10-section aa-v10-dark">
         <div className="wrap aa-v10-wheel-compare">
-          <SectionHead light eyebrow="ALIGNMENT VS BALANCING" title="Two different problems. Two different checks." />
+          <SectionHead light eyebrow="Alignment vs balancing" title="Two different problems. Two different checks." />
           <div className="aa-v10-compare-grid">
             <div>
-              <span>ALIGNMENT / 01</span>
+              <span>Alignment / 01</span>
               <h3>Where the wheels point.</h3>
               <p>Corrects the angles at which the wheels meet the road. Often needed after a pothole or kerb impact, or suspension and steering work.</p>
               <small>Car pulls / off-centre steering / uneven tyre wear</small>
             </div>
             <div>
-              <span>BALANCING / 02</span>
+              <span>Balancing / 02</span>
               <h3>How the wheel rotates.</h3>
               <p>Spreads the weight of each wheel and tyre evenly using small weights. Often needed after new tyres, a tyre repair or wheel removal.</p>
               <small>Vibration at higher speeds</small>
@@ -362,7 +362,7 @@ function Wheel() {
         ]}
       />
 
-      <PageCTA eyebrow="WHEEL SERVICE" title="Car pulling or steering shaking?" copy="Call us and describe what you’re feeling. We’ll check whether it’s alignment, balancing or something else.">
+      <PageCTA eyebrow="Wheel service" title="Car pulling or steering shaking?" copy="Call us and describe what you’re feeling. We’ll check whether it’s alignment, balancing or something else.">
         <CallButton label="Call to check alignment" />
         <ActionLink href="/services/tyre-care/" tone="ghost">Tyre care</ActionLink>
       </PageCTA>
@@ -382,19 +382,19 @@ function Tyres() {
     >
       <section className="aa-v10-section aa-v10-paper aa-v11-tyre-lab-section">
         <div className="wrap">
-          <SectionHead eyebrow="YOUR CAR’S ONLY CONTACT WITH THE ROAD" title="Read the tyre before guessing the repair." copy="The wear pattern tells us a lot: edges worn suggest alignment or pressure; patchy wear suggests balancing or suspension." />
+          <SectionHead eyebrow="Your car’s only contact with the road" title="Read the tyre before guessing the repair." copy="The wear pattern tells us a lot: edges worn suggest alignment or pressure; patchy wear suggests balancing or suspension." />
           <TyreTreadLab />
         </div>
       </section>
 
       <section className="aa-v10-section aa-v10-soft">
         <div className="wrap">
-          <SectionHead eyebrow="WHAT WE LOOK AT" title="Tread, pressure, sidewalls and age." copy="Monsoon tip: before the rains, check tread and pressure on all four tyres and the spare." />
+          <SectionHead eyebrow="What we look at" title="Tread, pressure, sidewalls and age." copy="Monsoon tip: before the rains, check tread and pressure on all four tyres and the spare." />
           <div className="aa-v10-feature-grid">
-            <FeatureCard no="01" eyebrow="TREAD" title="Tread depth" copy="When the tread is level with the wear indicators in the grooves, it’s time to replace the tyre." />
-            <FeatureCard no="02" eyebrow="PRESSURE" title="Pressure" copy="The correct pressure is usually on a sticker inside the driver’s door." />
-            <FeatureCard no="03" eyebrow="SIDEWALL" title="Sidewall damage" copy="Cuts, cracks or bulges can mean internal damage — get them checked promptly." />
-            <FeatureCard no="04" eyebrow="ALIGNMENT" title="Uneven wear?" copy="Edge wear often points to alignment. See wheel alignment and balancing." href="/services/wheel-alignment-balancing/" />
+            <FeatureCard no="01" eyebrow="Tread" title="Tread depth" copy="When the tread is level with the wear indicators in the grooves, it’s time to replace the tyre." />
+            <FeatureCard no="02" eyebrow="Pressure" title="Pressure" copy="The correct pressure is usually on a sticker inside the driver’s door." />
+            <FeatureCard no="03" eyebrow="Sidewall" title="Sidewall damage" copy="Cuts, cracks or bulges can mean internal damage — get them checked promptly." />
+            <FeatureCard no="04" eyebrow="Alignment" title="Uneven wear?" copy="Edge wear often points to alignment. See wheel alignment and balancing." href="/services/wheel-alignment-balancing/" />
           </div>
         </div>
       </section>
@@ -409,7 +409,7 @@ function Tyres() {
         ]}
       />
 
-      <PageCTA eyebrow="TYRE CARE" title="Worried about your tyres?" copy="Call us with your tyre size (printed on the sidewall, for example 185/65 R15) and we’ll tell you whether it needs attention.">
+      <PageCTA eyebrow="Tyre care" title="Worried about your tyres?" copy="Call us with your tyre size (printed on the sidewall, for example 185/65 R15) and we’ll tell you whether it needs attention.">
         <CallButton label="Call about your tyres" />
         <WhatsAppButton label="WhatsApp a photo" />
       </PageCTA>
@@ -431,14 +431,14 @@ function Parts() {
     >
       <section className="aa-v10-section aa-v10-paper aa-v11-parts-finder-section">
         <div className="wrap">
-          <SectionHead eyebrow="FINDING THE RIGHT PART" title="The same part can differ between years, engines and variants." copy="Availability varies by part and model. We don’t hold every part in stock, but we’ll tell you what we can source." />
+          <SectionHead eyebrow="Finding the right part" title="The same part can differ between years, engines and variants." copy="Availability varies by part and model. We don’t hold every part in stock, but we’ll tell you what we can source." />
           <PartsFinder />
         </div>
       </section>
 
       <section className="aa-v10-section aa-v10-dark">
         <div className="wrap aa-v10-two-col">
-          <SectionHead light eyebrow="DETAILS THAT HELP" title="A few details get the right part first time." copy="Genuine (OEM) parts are made to the original specification; aftermarket parts are often lower cost and quality varies by brand. We’ll explain the options for your part." />
+          <SectionHead light eyebrow="Details that help" title="A few details get the right part first time." copy="Genuine (OEM) parts are made to the original specification; aftermarket parts are often lower cost and quality varies by brand. We’ll explain the options for your part." />
           <HoverStatRail
             items={[
               { no: "01", label: "Make & model", text: "Plus variant — petrol or diesel, manual or automatic." },
@@ -461,7 +461,7 @@ function Parts() {
         ]}
       />
 
-      <PageCTA eyebrow="PREFER TO TALK?" title="Describe the part and we’ll check for you." copy="Or bring the old part to our workshop on Kattoor Road.">
+      <PageCTA eyebrow="Prefer to talk?" title="Describe the part and we’ll check for you." copy="Or bring the old part to our workshop on Kattoor Road.">
         <CallButton label="Call us" />
         <DirectionsButton />
       </PageCTA>
@@ -482,14 +482,14 @@ function Contact() {
     >
       <section className="aa-v10-section aa-v10-paper">
         <div className="wrap">
-          <SectionHead eyebrow="FASTEST ROUTE" title="The quickest way to reach us is a call." />
+          <SectionHead eyebrow="Fastest route" title="The quickest way to reach us is a call." />
           <div className="aa-v10-contact-actions">
-            <a href={phoneTel}><Phone size={21} /><span>CALL</span><b>{businessFacts.phones.primaryDisplay}</b><ArrowUpRight size={18} /></a>
-            <a href={landlineTel}><Phone size={21} /><span>LANDLINE</span><b>{businessFacts.phones.landlineDisplay}</b><ArrowUpRight size={18} /></a>
+            <a href={phoneTel}><Phone size={21} /><span>Call</span><b>{businessFacts.phones.primaryDisplay}</b><ArrowUpRight size={18} /></a>
+            <a href={landlineTel}><Phone size={21} /><span>Landline</span><b>{businessFacts.phones.landlineDisplay}</b><ArrowUpRight size={18} /></a>
             {whatsappEnabled ? (
-              <a href={whatsappLink("Hello Asian Automobiles, ")!} target="_blank" rel="noopener noreferrer"><MessageCircle size={21} /><span>WHATSAPP</span><b>{businessFacts.phones.whatsappDisplay}</b><ArrowUpRight size={18} /></a>
+              <a href={whatsappLink("Hello Asian Automobiles, ")!} target="_blank" rel="noopener noreferrer"><MessageCircle size={21} /><span>WhatsApp</span><b>{businessFacts.phones.whatsappDisplay}</b><ArrowUpRight size={18} /></a>
             ) : (
-              <a href={"mailto:" + businessFacts.email + "?subject=" + encodeURIComponent("Enquiry from website")}><MessageCircle size={21} /><span>EMAIL · NON-URGENT</span><b>{businessFacts.email}</b><ArrowUpRight size={18} /></a>
+              <a href={"mailto:" + businessFacts.email + "?subject=" + encodeURIComponent("Enquiry from website")}><MessageCircle size={21} /><span>Email · non-urgent</span><b>{businessFacts.email}</b><ArrowUpRight size={18} /></a>
             )}
           </div>
         </div>
@@ -498,18 +498,17 @@ function Contact() {
       <section className="aa-v10-section aa-v10-soft">
         <div className="wrap aa-v10-location-grid">
           <MapReveal src={mapsEmbedSrc}>
-            <div className="aa-v10-map-grid" aria-hidden="true" />
-            <div className="aa-v10-map-pin"><MapPin size={26} /><b>ASIAN<br />AUTOMOBILES</b></div>
-            <span className="aa-v10-map-road">KATTOOR ROAD</span>
+            <div className="aa-v10-map-pin"><MapPin size={20} /><b>Asian Automobiles</b></div>
+            <span className="aa-v10-map-road">Kattoor Road</span>
           </MapReveal>
           <div className="aa-v10-address-card">
-            <span className="eyebrow">OUR ADDRESS</span>
+            <span className="eyebrow">Our address</span>
             <h2>V/526, Kattoor Road, Irinjalakuda.</h2>
             <address style={{ fontStyle: "normal" }}><p>Asian Automobiles, {businessFacts.address.full}.</p></address>
             <div className="aa-v10-address-lines">
-              <div><MapPin size={16} /><span><small>LANDMARK</small><b>{businessFacts.address.landmark}</b></span></div>
-              <div><Phone size={16} /><span><small>PHONE</small><b>{businessFacts.phones.primaryDisplay}</b></span></div>
-              <div><Clock3 size={16} /><span><small>WORKING HOURS</small><b>{businessFacts.hours}{businessFacts.sundayClosed ? " · Sunday closed" : ""} · Please call ahead on public holidays</b></span></div>
+              <div><MapPin size={16} /><span><small>Landmark</small><b>{businessFacts.address.landmark}</b></span></div>
+              <div><Phone size={16} /><span><small>Phone</small><b>{businessFacts.phones.primaryDisplay}</b></span></div>
+              <div><Clock3 size={16} /><span><small>Working hours</small><b>{businessFacts.hours}{businessFacts.sundayClosed ? " · Sunday closed" : ""} · Please call ahead on public holidays</b></span></div>
             </div>
             <p className="aa-v10-reference-note">Coming from nearby? We welcome customers from across the Irinjalakuda area, including {businessFacts.serviceArea.join(", ")}.</p>
             <DirectionsButton />
@@ -525,7 +524,7 @@ function Contact() {
             <div className="aa-v10-insurance-bridge">
               <div className="aa-v10-icon-disc"><Phone size={24} /></div>
               <div>
-                <span className="eyebrow">SEND US A MESSAGE</span>
+                <span className="eyebrow">Send us a message</span>
                 <h2>For service, repairs or parts, call the workshop.</h2>
                 <p>Have your car’s make, model and year ready, and tell us what you need. For non-urgent questions, email {businessFacts.email}.</p>
               </div>

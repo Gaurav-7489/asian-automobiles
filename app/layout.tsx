@@ -9,9 +9,8 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { businessFacts, directionsHref } from "@/lib/business-facts";
 import { siteUrl } from "@/lib/site";
 
-// Spec 5.3: Manrope for headings, Inter for body. Self-hosted Latin variable fonts (OFL, Fontsource).
-const manrope = localFont({ src: "./fonts/manrope-latin-wght-normal.woff2", weight: "200 800", display: "swap", variable: "--font-manrope" });
-const inter = localFont({ src: "./fonts/inter-latin-wght-normal.woff2", weight: "100 900", display: "swap", variable: "--font-inter" });
+// One family, following the AutoPulse reference. Self-hosted Geist Latin variable font (OFL, see fonts/GEIST-LICENSE.txt).
+const geist = localFont({ src: "./fonts/geist-latin-wght-normal.woff2", weight: "100 900", display: "swap", variable: "--font-geist" });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -61,7 +60,7 @@ const businessSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${inter.variable}`}>
+    <html lang="en-IN" className={geist.variable}>
       <body>
         <JsonLd data={businessSchema} />
         <a href="#main" className="aa-skip-link">Skip to main content</a>

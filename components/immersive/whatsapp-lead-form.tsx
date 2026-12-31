@@ -19,19 +19,19 @@ function field(data: FormData, name: Field): string {
 
 const modeCopy: Record<LeadMode, { eyebrow: string; title: string; helper: string; button: string }> = {
   service: {
-    eyebrow: "SERVICE REQUEST",
+    eyebrow: "Service request",
     title: "Tell us the basics. We’ll take it from there.",
     helper: "You do not need workshop vocabulary. A simple description is enough.",
     button: "Continue on WhatsApp",
   },
   quote: {
-    eyebrow: "QUOTE REQUEST",
+    eyebrow: "Quote request",
     title: "Describe what needs attention.",
     helper: "For body damage, you can attach photos directly in WhatsApp after this message opens.",
     button: "Start quote on WhatsApp",
   },
   parts: {
-    eyebrow: "PARTS ENQUIRY",
+    eyebrow: "Parts enquiry",
     title: "The right part starts with the right vehicle details.",
     helper: "Model, variant and year help avoid fitment guesswork.",
     button: "Check part availability",

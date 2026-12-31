@@ -24,10 +24,10 @@ export function ServiceScanner() {
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
   const items = [
-    { tag: "MAINTENANCE", title: "Service due", value: "01", note: "Fluids / filters / preventive checks", icon: Wrench },
-    { tag: "SYMPTOM", title: "Noise or vibration", value: "02", note: "Describe when it happens", icon: Gauge },
-    { tag: "HANDLING", title: "Steering / braking", value: "03", note: "Changes in feel deserve inspection", icon: Disc3 },
-    { tag: "CHECK", title: "General inspection", value: "04", note: "Start broad when you are not sure", icon: Check },
+    { tag: "Maintenance", title: "Service due", value: "01", note: "Fluids / filters / preventive checks", icon: Wrench },
+    { tag: "Symptom", title: "Noise or vibration", value: "02", note: "Describe when it happens", icon: Gauge },
+    { tag: "Handling", title: "Steering / braking", value: "03", note: "Changes in feel deserve inspection", icon: Disc3 },
+    { tag: "Check", title: "General inspection", value: "04", note: "Start broad when you are not sure", icon: Check },
   ];
 
   const current = items[active];
@@ -38,8 +38,8 @@ export function ServiceScanner() {
       <div className="aa-v11-scanner-screen">
         <div className="aa-v11-scanner-grid" aria-hidden="true" />
         <div className="aa-v11-scanner-top">
-          <span>VEHICLE / SERVICE INTAKE</span>
-          <b>READY</b>
+          <span>Vehicle / service intake</span>
+          <b>Ready</b>
         </div>
         <AnimatePresence mode="wait" initial={false}>
           <m.div
@@ -94,7 +94,7 @@ export function ClimateConsole() {
     <div className="aa-v11-climate-console">
       <div className="aa-v11-climate-main">
         <div className="aa-v11-climate-header">
-          <span>CLIMATE CONTROL / DIAGNOSTIC VIEW</span>
+          <span>Climate control / diagnostic view</span>
           <Snowflake size={17} />
         </div>
         <div className="aa-v11-climate-display">
@@ -106,7 +106,7 @@ export function ClimateConsole() {
           >
             {current.temp}
           </m.strong>
-          <span>REFERENCE DISPLAY</span>
+          <span>Reference display</span>
         </div>
         <div className="aa-v11-airflow" aria-hidden="true">
           {[1,2,3,4,5].map((n) => (
@@ -221,7 +221,7 @@ function FrontTyreGraphic({
         <>
           <line className="aa-v22-measure-line" x1="350" y1="70" x2="392" y2="520" />
           <path className="aa-v22-arc" d="M350 104 A78 78 0 0 1 371 109" />
-          <text className="aa-v22-label" x="416" y="126">TOE +2.3 mm</text>
+          <text className="aa-v22-label" x="416" y="126">Toe +2.3 mm</text>
         </>
       )}
 
@@ -229,7 +229,7 @@ function FrontTyreGraphic({
         <>
           <line className="aa-v22-measure-line" x1="350" y1="76" x2="370" y2="520" />
           <path className="aa-v22-arc" d="M350 108 A66 66 0 0 1 362 111" />
-          <text className="aa-v22-label" x="398" y="128">OFFSET 4°</text>
+          <text className="aa-v22-label" x="398" y="128">Offset 4°</text>
         </>
       )}
 
@@ -238,31 +238,31 @@ function FrontTyreGraphic({
           <line className="aa-v22-measure-line" x1="350" y1="72" x2="320" y2="522" />
           <path className="aa-v22-arc" d="M350 108 A68 68 0 0 0 334 113" />
           <line className="aa-v22-pointer" x1="242" y1="286" x2="128" y2="286" />
-          <text className="aa-v22-label" x="54" y="278">INNER EDGE</text>
-          <text className="aa-v22-sub" x="54" y="300">CAMBER -1.6°</text>
+          <text className="aa-v22-label" x="54" y="278">Inner edge</text>
+          <text className="aa-v22-sub" x="54" y="300">Camber -1.6°</text>
         </>
       )}
 
       {conditionMode && mode === "even" && (
         <>
           <line className="aa-v22-pointer" x1="478" y1="298" x2="558" y2="298" />
-          <text className="aa-v22-label" x="570" y="302">EVEN</text>
+          <text className="aa-v22-label" x="570" y="302">Even</text>
         </>
       )}
 
       {conditionMode && mode === "edge" && (
         <>
           <line className="aa-v22-pointer" x1="244" y1="252" x2="128" y2="252" />
-          <text className="aa-v22-label" x="56" y="246">EDGE</text>
-          <text className="aa-v22-sub" x="56" y="266">CHECK</text>
+          <text className="aa-v22-label" x="56" y="246">Edge</text>
+          <text className="aa-v22-sub" x="56" y="266">Check</text>
         </>
       )}
 
       {conditionMode && mode === "patch" && (
         <>
           <line className="aa-v22-pointer" x1="430" y1="392" x2="548" y2="392" />
-          <text className="aa-v22-label" x="560" y="386">PATCH</text>
-          <text className="aa-v22-sub" x="560" y="406">WEAR</text>
+          <text className="aa-v22-label" x="560" y="386">Patch</text>
+          <text className="aa-v22-sub" x="560" y="406">Wear</text>
         </>
       )}
     </svg>
@@ -274,27 +274,27 @@ export function WheelGeometryLab() {
 
   const states = {
     pull: {
-      eyebrow: "PULLING",
+      eyebrow: "Pulling",
       title: "Toe angle",
       copy: "The centre line helps show when the tyre points away from straight.",
       metric: "+2.3 mm",
-      metricLabel: "TOE EXAMPLE",
+      metricLabel: "Toe example",
       graphic: "toe" as const,
     },
     center: {
-      eyebrow: "OFF-CENTRE",
+      eyebrow: "Off-centre",
       title: "Steering offset",
       copy: "The reference marker shows a small steering position offset.",
       metric: "4°",
-      metricLabel: "OFFSET EXAMPLE",
+      metricLabel: "Offset example",
       graphic: "offset" as const,
     },
     wear: {
-      eyebrow: "UNEVEN WEAR",
+      eyebrow: "Uneven wear",
       title: "Inner-edge wear",
       copy: "The highlighted tread edge shows where uneven tyre wear can appear.",
       metric: "-1.6°",
-      metricLabel: "CAMBER EXAMPLE",
+      metricLabel: "Camber example",
       graphic: "camber" as const,
     },
   } as const;
@@ -305,8 +305,8 @@ export function WheelGeometryLab() {
     <div className="aa-v11-geometry-lab aa-v22-diagnostic-lab">
       <div className="aa-v22-visual-stage">
         <div className="aa-v22-stage-head">
-          <span>WHEEL / ALIGNMENT VIEW</span>
-          <b>FRONT TREAD</b>
+          <span>Wheel / alignment view</span>
+          <b>Front tread</b>
         </div>
 
         <FrontTyreGraphic
@@ -315,7 +315,7 @@ export function WheelGeometryLab() {
         />
 
         <div className="aa-v22-stage-scale" aria-hidden="true">
-          <span>INNER</span><i /><span>CENTRE</span><i /><span>OUTER</span>
+          <span>Inner</span><i /><span>Centre</span><i /><span>Outer</span>
         </div>
       </div>
 
@@ -336,7 +336,7 @@ export function WheelGeometryLab() {
             <div className="aa-v22-readout">
               <span>{current.metricLabel}</span>
               <b>{current.metric}</b>
-              <small>ILLUSTRATIVE</small>
+              <small>Illustrative</small>
             </div>
           </m.div>
         </AnimatePresence>
@@ -362,27 +362,27 @@ export function TyreTreadLab() {
 
   const states = [
     {
-      label: "EVEN",
+      label: "Even",
       title: "Even-looking wear",
       note: "The tread is wearing consistently across the tyre surface.",
-      metric: "GOOD",
-      metricLabel: "WEAR PATTERN",
+      metric: "Good",
+      metricLabel: "Wear pattern",
       graphic: "even" as const,
     },
     {
-      label: "EDGE",
+      label: "Edge",
       title: "Edge-heavy wear",
       note: "More wear near one edge can be a reason to check tyre condition and wheel geometry.",
-      metric: "EDGE",
-      metricLabel: "CHECK AREA",
+      metric: "Edge",
+      metricLabel: "Check area",
       graphic: "edge" as const,
     },
     {
-      label: "PATCH",
+      label: "Patch",
       title: "Irregular wear",
       note: "Patchy wear can point to an uneven contact pattern that is worth inspecting.",
-      metric: "PATCH",
-      metricLabel: "CHECK AREA",
+      metric: "Patch",
+      metricLabel: "Check area",
       graphic: "patch" as const,
     },
   ] as const;
@@ -393,8 +393,8 @@ export function TyreTreadLab() {
     <div className="aa-v22-diagnostic-lab">
       <div className="aa-v22-visual-stage">
         <div className="aa-v22-stage-head">
-          <span>TYRE / CONDITION VIEW</span>
-          <b>FRONT TREAD</b>
+          <span>Tyre / condition view</span>
+          <b>Front tread</b>
         </div>
 
         <FrontTyreGraphic
@@ -403,7 +403,7 @@ export function TyreTreadLab() {
         />
 
         <div className="aa-v22-stage-scale" aria-hidden="true">
-          <span>INNER</span><i /><span>CENTRE</span><i /><span>OUTER</span>
+          <span>Inner</span><i /><span>Centre</span><i /><span>Outer</span>
         </div>
       </div>
 
@@ -424,7 +424,7 @@ export function TyreTreadLab() {
             <div className="aa-v22-readout">
               <span>{current.metricLabel}</span>
               <b>{current.metric}</b>
-              <small>VISUAL GUIDE</small>
+              <small>Visual guide</small>
             </div>
           </m.div>
         </AnimatePresence>
@@ -462,7 +462,7 @@ export function PartsFinder() {
   return (
     <div className="aa-v11-parts-finder">
       <div className="aa-v11-parts-index">
-        <span>PARTS / CATEGORY INDEX</span>
+        <span>Parts / category index</span>
         {groups.map((group, index) => (
           <button
             type="button"
@@ -490,7 +490,7 @@ export function PartsFinder() {
             exit={{ opacity: 0, x: -12 }}
             transition={{ duration: .3, ease }}
           >
-            <small>0{active + 1} / CATEGORY</small>
+            <small>0{active + 1} / Category</small>
             <h3>{groups[active].label}</h3>
             <div>
               {groups[active].items.map((item) => <span key={item}>{item}</span>)}
