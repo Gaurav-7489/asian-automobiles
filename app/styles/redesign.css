@@ -177,3 +177,19 @@ body {
   font-size: 16px !important;
   line-height: 1.6 !important;
 }
+
+/* Location: give the heading and address room to breathe; keep the arrival panel's icon and text apart. */
+.aa-location-copy h2 {
+  margin-bottom: 20px;
+}
+.aa-location-copy address {
+  margin-bottom: 16px;
+}
+.aa-home-arrival svg {
+  margin-bottom: 4px;
+}
+.aa-home-arrival p svg {
+  margin-bottom: 0;
+  vertical-align: -3px;
+  margin-right: 6px;
+}
