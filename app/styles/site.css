@@ -9354,3 +9354,39 @@ body:has(.aa-studio-hero) .aa-header-cta *{
     gap: 5px !important;
     padding-inline: 6px !important;
     min-width: 0;}}
+
+/* ---------- Typography, following the AutoPulse reference ----------
+   Light display headings in the installed Manrope; regular body copy; quiet navigation;
+   small labels with open tracking. Sizes stay within the 16–18 px body guidance. */
+:root:not(#_) main h1 {
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+:root:not(#_) main h2 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+:root:not(#_) main h3 {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+main p {
+  font-weight: 400;
+  line-height: 1.6;
+}
+.aa-desktop-nav a {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 15px;
+}
+.aa-studio-eyebrow,
+.aa-svc-meta,
+.aa-studio-facts dt,
+.aa-svc-link {
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
