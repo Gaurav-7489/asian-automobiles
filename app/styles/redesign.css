@@ -666,3 +666,14 @@ body:has(.aa-studio-hero) .aa-header-cta * {
 .aa-page-progress > span {
   display: none;
 }
+
+/* Narrow phones: the quick-action labels must fit inside their buttons without clipping. */
+@media (max-width: 360px) {
+  .aa-mobile-actions a {
+    font-size: 10px !important;
+    letter-spacing: 0.04em !important;
+    gap: 5px !important;
+    padding-inline: 6px !important;
+    min-width: 0;
+  }
+}
