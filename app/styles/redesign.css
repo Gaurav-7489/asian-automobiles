@@ -35,3 +35,127 @@ body {
     transform: none !important;
   }
 }
+
+/* Service directory: six published services, three columns desktop / two tablet / one phone. */
+.aa-svc-grid {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+.aa-svc-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #10101018;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+.aa-svc-card:hover,
+.aa-svc-card:focus-within {
+  border-color: var(--brand-accent, #b94d20);
+  box-shadow: 0 10px 28px #10101014;
+}
+.aa-svc-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--brand-ink, #101010);
+}
+.aa-svc-media img {
+  object-fit: cover;
+  transition: transform 260ms ease;
+}
+.aa-svc-card:hover .aa-svc-media img,
+.aa-svc-card:focus-within .aa-svc-media img {
+  transform: scale(1.03);
+}
+.aa-svc-no {
+  position: absolute;
+  left: 16px;
+  bottom: 10px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #ffffffcc;
+}
+.aa-svc-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(20px, 2.2vw, 28px);
+}
+.aa-svc-meta {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #10101099;
+}
+.aa-svc-body h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--brand-ink, #101010);
+}
+.aa-svc-body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #101010cc;
+}
+.aa-svc-link {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-ink, #101010);
+  text-decoration: none;
+}
+.aa-svc-link svg {
+  transition: transform 220ms ease;
+}
+.aa-svc-card:hover .aa-svc-link svg,
+.aa-svc-card:focus-within .aa-svc-link svg {
+  transform: translate(2px, -2px);
+}
+.aa-svc-link:focus-visible {
+  outline: 2px solid var(--brand-accent, #b94d20);
+  outline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  .aa-svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .aa-svc-grid { grid-template-columns: 1fr; margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aa-svc-card, .aa-svc-media img, .aa-svc-link svg { transition: none !important; transform: none !important; }
+}
+
+/* Section reveals: subtle fade and short rise, no blur, never below readable opacity.
+   Replaces the legacy blur reveal in pro-upgrade.css. Content stays visible without animation. */
+@supports (animation-timeline: view()) {
+  .aa-view-reveal {
+    animation: aa-reveal-subtle both cubic-bezier(0.16, 1, 0.3, 1);
+    animation-timeline: view();
+    animation-range: entry 8% cover 30%;
+    filter: none;
+  }
+  @keyframes aa-reveal-subtle {
+    from { opacity: 0.55; transform: translate3d(0, 18px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aa-view-reveal { animation: none !important; }
+}

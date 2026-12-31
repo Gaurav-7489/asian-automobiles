@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
 import { ImmersiveHero } from "@/components/immersive/immersive-hero";
-import { SkiperServiceStack, type StackService } from "@/components/immersive/skiper-service-stack";
+import { ServiceDirectory, type StackService } from "@/components/immersive/service-directory";
 import { serviceCatalog, serviceImage } from "@/lib/service-catalog";
 import { businessFacts, directionsHref, landlineTel, phoneTel } from "@/lib/business-facts";
 import { HomeContactStrip, HomeEndSections, HomeHelpBand, HomeMiddleSections } from "@/components/home-spec-sections";
@@ -49,7 +49,7 @@ export function EditorialHome() {
             </div>
             <span className="aa-count">{services.length} SERVICES</span>
           </div>
-          <SkiperServiceStack services={services} />
+          <ServiceDirectory services={services} />
         </div>
       </section>
 
