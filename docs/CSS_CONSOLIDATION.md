@@ -58,3 +58,27 @@ Full-page screenshots of all 11 routes at 1440 × 900 and 390 × 844 were taken 
 CSS change. They are kept outside the repository, in the session scratchpad, because of
 their size. Any later CSS change should be diffed against them and differences accepted
 only when intended.
+
+## Step 3: regression gate
+
+Captures use one fixed procedure, so runs are comparable:
+
+1. Start the production build (`npm run build && npx next start -p 3123`).
+2. For each route and for widths 1440 × 900 and 390 × 844: load the page with
+   `reducedMotion: reduce`, wait for network idle, inject a style that disables transitions
+   and animations, scroll the page top to bottom and back, wait 800 ms, then take a full-page
+   screenshot.
+3. Compare with the baselines using `docs/visual-gate/visual-diff.py <baseline-dir> <current-dir>`.
+   It reports size changes and any pixel difference larger than 4 px. Smaller differences
+   come from the animated scroll indicator at the right edge and are ignored.
+
+Current state: the baselines were recaptured with this procedure, and the code is unchanged
+since the earlier baseline (no `app`, `components`, `lib`, `tests` or `public` changes).
+The gate reports no differences on unchanged code.
+
+The 22 baseline images are not in the repository. They are regenerated with the procedure
+above, and a regenerated baseline must be taken before any CSS change so that the
+comparison is against the same code.
+
+Consolidation itself has not started. The next step is moving rules into the cascade in
+one legacy file at a time, running the gate after each step.
