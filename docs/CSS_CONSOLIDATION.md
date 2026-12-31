@@ -82,3 +82,24 @@ comparison is against the same code.
 
 Consolidation itself has not started. The next step is moving rules into the cascade in
 one legacy file at a time, running the gate after each step.
+
+## Step 4: removal tests against the gate
+
+Each file was removed from `app/styles/index.css` on its own, the site rebuilt, every route
+captured with the gate procedure and compared with the baselines. The import was then restored.
+
+| File | Result | Decision |
+| --- | --- | --- |
+| `audit-fixes.css` | 22 of 22 captures differ; page heights shrink on most routes | Live. Keep |
+| `connected-flow.css` | 16 captures differ, including layout | Live. Keep |
+| `mobile-attraction.css` | 11 captures differ; mobile page heights grow | Live. Keep |
+| `motion.css` | No differences | Keep anyway: see below |
+
+`motion.css` passes only because the gate disables animations. It holds the homepage headline
+reveal and the navigation progress bar, and the gate cannot see either. A pass here says
+nothing about it. Animation-only files need a separate check, such as a timed capture
+with reduced motion off, before any removal.
+
+Conclusion: none of the four small files can be removed. Dead-code removal is not where the
+savings are. Any further saving comes from merging overlapping rules, which needs
+per-component work and the gate after each step.
