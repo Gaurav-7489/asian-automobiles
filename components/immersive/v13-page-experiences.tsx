@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { bookingHref, serviceCatalog, serviceImage } from "@/lib/service-catalog";
+import { bookingHref, serviceCatalog } from "@/lib/service-catalog";
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -15,13 +14,6 @@ import {
   Wrench,
 } from "lucide-react";
 
-const aboutPhotos = [
-  "/images/photos/hero-workshop.jpg",
-  "/images/photos/oil-service.jpg",
-  "/images/photos/wheel-alignment.jpg",
-  "/images/photos/spare-parts.jpg",
-  "/images/photos/car-profile.jpg",
-];
 
 const serviceIcons = [Wrench, Sparkles, ShieldCheck, CarFront, Gauge, Disc3, PackageSearch];
 const serviceItems = serviceCatalog.map((service, index) => ({
@@ -35,7 +27,6 @@ export function ServiceDecisionBoard(){
   const Icon=item.icon;
   return <div className="aa-v13-service-board">
     <div className="aa-v13-service-stage">
-      <Image key={item.id} className="aa-v13-service-stage-img" src={serviceImage(item)} alt="" fill sizes="(max-width: 900px) 100vw, 60vw" />
       <div className="aa-v13-service-grid" aria-hidden="true" />
       <span className="aa-v13-kicker">CHOOSE A SERVICE / {item.no}</span>
       <div className="aa-v13-service-stage-copy">
@@ -79,10 +70,6 @@ export function AboutTimeline(){
       </button>)}
     </div>
     <div className="aa-v13-about-readout">
-      <div className="aa-v16-about-photo" aria-hidden="true">
-        <Image key={active} src={aboutPhotos[active]} alt="" fill quality={76} sizes="(max-width: 900px) 100vw, 42vw" />
-        <i />
-      </div>
       <div className="aa-v16-about-copy">
       <span>{String(active+1).padStart(2,"0")} / {String(aboutItems.length).padStart(2,"0")}</span>
       <h3>{item.title}</h3>

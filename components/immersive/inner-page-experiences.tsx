@@ -1,19 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { useState } from "react";
 
 const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
-const aaTimelineImages = [
-  "/images/photos/oil-service.jpg",
-  "/images/photos/spare-parts.jpg",
-  "/images/photos/wheel-alignment.jpg",
-  "/images/photos/hero-workshop.jpg",
-  "/images/photos/car-profile.jpg",
-];
 
 export function PageProgressRail() {
   const { scrollYProgress } = useScroll();
@@ -70,10 +62,6 @@ export function BlueprintTimeline({ items }: { items: BlueprintTimelineItem[] })
       </ol>
 
       <div className="aa-blueprint-timeline-stage" aria-live="polite">
-        <div className="aa-v16-timeline-photo" aria-hidden="true">
-          <Image key={active} src={aaTimelineImages[active % aaTimelineImages.length]} alt="" fill quality={76} sizes="(max-width: 900px) 100vw, 64vw" />
-          <i />
-        </div>
         <AnimatePresence mode="wait" initial={false}>
           <m.article
             key={items[active].no}

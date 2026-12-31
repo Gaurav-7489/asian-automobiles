@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -13,11 +12,10 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { serviceCatalog, serviceImage } from "@/lib/service-catalog";
+import { serviceCatalog } from "@/lib/service-catalog";
 import { businessFacts, directionsHref, phoneTel, whatsappEnabled, whatsappLink } from "@/lib/business-facts";
 
 const serviceLinks = serviceCatalog.map((service) => [service.title, service.href, service.meta]);
-const servicePreviewImages = serviceCatalog.map((service) => serviceImage(service));
 
 // Spec 6.2: About · Services ▾ · Spare Parts · Contact
 const navLinks = [
@@ -214,15 +212,7 @@ export function SiteHeader() {
                       </Link>
                     </div>
 
-                    <figure className="aa-mega-preview" aria-hidden="true">
-                      <Image
-                        key={servicePreviewImages[servicePreview]}
-                        src={servicePreviewImages[servicePreview]}
-                        alt=""
-                        fill
-                        quality={66}
-                        sizes="340px"
-                      />
+                    <figure className="aa-mega-preview aa-mega-preview-text" aria-hidden="true">
                       <figcaption>
                         <span>0{servicePreview + 1}</span>
                         <b>{serviceLinks[servicePreview][0]}</b>

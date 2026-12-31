@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { businessFacts, landlineTel, mapsEmbedSrc, phoneTel, whatsappEnabled, whatsappLink } from "@/lib/business-facts";
 import { pageMeta, type PageKey } from "@/lib/page-meta";
@@ -338,14 +337,12 @@ function Wheel() {
           <SectionHead light eyebrow="ALIGNMENT VS BALANCING" title="Two different problems. Two different checks." />
           <div className="aa-v10-compare-grid">
             <div>
-              <Image className="aa-production-compare-photo" src="/images/photos/wheel-alignment.jpg" alt="" fill quality={74} sizes="(max-width: 640px) 100vw, 50vw" />
               <span>ALIGNMENT / 01</span>
               <h3>Where the wheels point.</h3>
               <p>Corrects the angles at which the wheels meet the road. Often needed after a pothole or kerb impact, or suspension and steering work.</p>
               <small>Car pulls / off-centre steering / uneven tyre wear</small>
             </div>
             <div>
-              <Image className="aa-production-compare-photo" src="/images/photos/car-profile.jpg" alt="" fill quality={74} sizes="(max-width: 640px) 100vw, 50vw" />
               <span>BALANCING / 02</span>
               <h3>How the wheel rotates.</h3>
               <p>Spreads the weight of each wheel and tyre evenly using small weights. Often needed after new tyres, a tyre repair or wheel removal.</p>

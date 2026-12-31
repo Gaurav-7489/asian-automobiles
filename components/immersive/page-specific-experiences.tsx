@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { bookingHref } from "@/lib/service-catalog";
 import {
@@ -20,23 +19,6 @@ import { useState } from "react";
 
 const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
-const aaModuleImages = {
-  service: [
-    "/images/photos/oil-service.jpg",
-    "/images/photos/hero-workshop.jpg",
-    "/images/photos/spare-parts.jpg",
-    "/images/photos/car-profile.jpg",
-  ],
-  wheel: "/images/photos/wheel-alignment.jpg",
-  tyre: "/images/photos/tyre-care.jpg",
-  parts: [
-    "/images/photos/engine-detail.jpg",
-    "/images/photos/oil-service.jpg",
-    "/images/photos/spare-parts.jpg",
-    "/images/photos/wheel-alignment.jpg",
-    "/images/photos/hero-workshop.jpg",
-  ],
-};
 
 export function ServiceScanner() {
   const [active, setActive] = useState(0);
@@ -54,10 +36,6 @@ export function ServiceScanner() {
   return (
     <div className="aa-v11-service-scanner">
       <div className="aa-v11-scanner-screen">
-        <div className="aa-v16-module-photo aa-v16-scanner-photo" aria-hidden="true">
-          <Image key={active} src={aaModuleImages.service[active]} alt="" fill quality={74} sizes="(max-width: 900px) 100vw, 60vw" />
-          <i />
-        </div>
         <div className="aa-v11-scanner-grid" aria-hidden="true" />
         <div className="aa-v11-scanner-top">
           <span>VEHICLE / SERVICE INTAKE</span>
@@ -499,10 +477,6 @@ export function PartsFinder() {
         ))}
       </div>
       <div className="aa-v11-parts-stage">
-        <div className="aa-v16-module-photo aa-v16-parts-photo" aria-hidden="true">
-          <Image key={active} src={aaModuleImages.parts[active]} alt="" fill quality={76} sizes="(max-width: 900px) 100vw, 62vw" />
-          <i />
-        </div>
         <div className="aa-v11-parts-orbit" aria-hidden="true">
           <PackageSearch size={44} />
           <i /><i /><i />

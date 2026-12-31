@@ -586,3 +586,83 @@ body:has(.aa-studio-hero) .aa-header-cta * {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
+
+/* Mega-menu preview is a text caption now (number and title of the hovered service). */
+.aa-mega-preview-text {
+  position: relative;
+  min-height: 0;
+  height: auto;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 20px;
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+}
+.aa-mega-preview-text::before,
+.aa-mega-preview-text::after {
+  display: none;
+}
+.aa-mega-preview-text figcaption {
+  position: static;
+  display: grid;
+  gap: 8px;
+}
+.aa-mega-preview-text figcaption span {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #ffffffa6;
+}
+.aa-mega-preview-text figcaption b {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #f5f5f5;
+}
+
+/* No truncation: show full paragraphs and small text (no line clamps on inner pages). */
+.aa-inner-v10 p,
+.aa-inner-v10 small,
+.aa-inner-v10 .aa-v10-feature-card p,
+.aa-inner-v10 .aa-v10-feature-card small {
+  -webkit-line-clamp: none !important;
+  -webkit-box-orient: horizontal !important;
+  display: block !important;
+  overflow: visible !important;
+}
+
+/* Hero actions: compact rectangular buttons in a row, not stretched blocks. */
+.aa-inner-v10 .aa-v10-hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 0;
+}
+.aa-inner-v10 .aa-v10-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
+  width: auto;
+  height: auto;
+  grid-template-columns: none;
+}
+.aa-inner-v10 .aa-v10-hero-actions > * {
+  flex: 0 0 auto;
+  width: auto !important;
+  min-height: 48px;
+  height: auto !important;
+  padding: 0 20px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 0;
+}
+
+/* Page progress rail: decorative line only. Its PAGE / END labels are hidden because they
+   sit on light and dark sections alike and cannot meet contrast on both. */
+.aa-page-progress > span {
+  display: none;
+}
