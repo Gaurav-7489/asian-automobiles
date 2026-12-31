@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
-import { ImmersiveHero } from "@/components/immersive/immersive-hero";
+import { HeroTransition, ImmersiveHero } from "@/components/immersive/immersive-hero";
 import { ServiceDirectory, type StackService } from "@/components/immersive/service-directory";
 import { serviceCatalog, serviceImage } from "@/lib/service-catalog";
 import { businessFacts, directionsHref, landlineTel, phoneTel } from "@/lib/business-facts";
@@ -16,6 +16,7 @@ export function EditorialHome() {
   return (
     <main id="main" tabIndex={-1} className="aa-home aa-home-v3 aa-home-v8">
       <ImmersiveHero />
+      <HeroTransition />
       <HomeContactStrip />
 
       <section className="aa-proof-v3 aa-section-dark aa-workshop-story" aria-label="Workshop introduction">
