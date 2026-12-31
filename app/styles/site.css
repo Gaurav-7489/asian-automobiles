@@ -7,12 +7,15 @@
 
 
 
+
 @import "tailwindcss";
 
 
 
 
+
 /* ===== tokens.css ===== */
+
 
 
 
@@ -65,6 +68,7 @@
 
 
 
+
 /* ===== globals.css ===== */
 :root{--ink:var(--brand-ink);--paper:var(--brand-paper);--cream:var(--brand-surface);--line:#0000001c;--muted:#00000082;--accent:var(--brand-accent);--scroll-progress:0%;--hero-progress:0;}
 *{box-sizing:border-box;}
@@ -83,13 +87,10 @@ a{color:inherit;text-decoration:none;}
 .back{display:inline-flex;align-items:center;gap:8px;margin-bottom:55px;font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:#00000066;}
 .form input,.form textarea{outline:none;font-size:14px;text-transform:none;letter-spacing:0;}
 .form>small{display:block;margin-top:10px;color:#00000055;font-size:9px;}
-@media(max-width:980px){.header nav{display:none;}
-.split{grid-template-columns:1fr;}
-.photo{min-height:430px;}}
-@media(max-width:650px){.wrap{width:calc(100% - 28px);}
-.section{padding:100px 0;}
-.display{font-size:16vw;}}
-@media(prefers-reduced-motion:reduce){.photo img{animation:none!important;transition:none!important;}}
+@media(max-width:980px){}
+@media(max-width:650px){.wrap{width:calc(100% - 28px);}}
+@media(prefers-reduced-motion:reduce){}
+
 
 
 
@@ -101,7 +102,8 @@ a{color:inherit;text-decoration:none;}
 .form input,.form textarea{border:1px solid #00000022;background:var(--brand-paper);padding:15px 14px;min-height:48px;transition:border-color .2s,box-shadow .2s;}
 .form input:focus,.form textarea:focus{border-color:#00000077;box-shadow:0 0 0 3px #00000008;}
 .form button:hover{transform:translateY(-2px);background:var(--brand-charcoal);}
-@media(max-width:650px){.form{padding:20px;}}
+@media(max-width:650px){}
+
 
 
 
@@ -111,9 +113,11 @@ a{color:inherit;text-decoration:none;}
 
 
 
+
 /* Better keyboard focus without changing the visual language. */
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   outline:2px solid var(--accent);outline-offset:4px;}
+
 
 
 
@@ -132,14 +136,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .symptom:hover{background:var(--brand-paper);}
 .tread span:nth-child(2),.tread span:nth-child(4){height:115%;transform:rotate(-28deg);}
 @media(max-width:900px){.creative-head{padding-top:120px;}
-.creative-heading{margin-top:60px;}
-.tread{min-height:320px;}}
+.creative-heading{margin-top:60px;}}
 @media(max-width:600px){.creative-head{padding:105px 0 60px;}
 .creative-heading{margin-top:50px;}
 .creative-heading h1{font-size:17vw;}
-.creative-heading p{font-size:15px;}
-.wheel{width:65px;height:130px;}}
-@media(prefers-reduced-motion:reduce){.symptom{transition:none;}}
+.creative-heading p{font-size:15px;}}
+@media(prefers-reduced-motion:reduce){}
+
 
 
 
@@ -149,17 +152,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 
 
+
 /* FINAL PROFESSIONAL NAV — restrained black/white system */
 .header nav a:hover{color:var(--brand-paper)!important;background:#ffffff00;}
 .header nav a:before{
   left:10px;right:10px;bottom:2px;height:1px;
   background:var(--brand-paper)!important;}
-@media(max-width:1100px){.header nav{gap:0;}
-.header nav a{padding:9px 7px;font-size:7px;}}
-@media(max-width:980px){.header{padding:12px 0;}
-.brand{border-right:0;padding-right:0;}
-.menu{display:grid;place-items:center;}}
-@media(min-width:981px){.menu{display:none;}}
+@media(max-width:1100px){}
+@media(max-width:980px){}
+@media(min-width:981px){}
+
 
 
 
@@ -198,6 +200,7 @@ html{scroll-behavior:smooth;}
 
 
 
+
 /* shared navigation */
 .aa-header{position:fixed;z-index:1500;left:0;right:0;top:0;padding:20px 0;color:var(--brand-paper);transition:padding .35s cubic-bezier(.16,1,.3,1),color .35s;}
 .aa-header:before{content:"";position:absolute;z-index:-1;left:20px;right:20px;top:12px;height:64px;border:1px solid transparent;border-radius:4px;background:transparent;transition:.35s cubic-bezier(.16,1,.3,1);}
@@ -220,7 +223,9 @@ html{scroll-behavior:smooth;}
 
 
 
+
 /* hero */
+
 
 
 
@@ -230,7 +235,9 @@ html{scroll-behavior:smooth;}
 
 
 
+
 /* intro */
+
 
 
 
@@ -242,7 +249,9 @@ html{scroll-behavior:smooth;}
 
 
 
+
 /* proof */
+
 
 
 
@@ -252,7 +261,9 @@ html{scroll-behavior:smooth;}
 
 
 
+
 /* split repair */
+
 
 
 
@@ -262,7 +273,9 @@ html{scroll-behavior:smooth;}
 
 
 
+
 /* final */
+
 
 
 
@@ -279,6 +292,7 @@ html{scroll-behavior:smooth;}
 .aa-footer-wordmark{padding-top:26px;border-top:1px solid rgba(255,255,255,.13);font-weight:600;color:rgba(255,255,255,.96);white-space:nowrap;}
 .aa-footer-bottom{display:flex;justify-content:space-between;gap:20px;margin-top:42px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:8px;letter-spacing:.15em;color:rgba(255,255,255,.43);}
 .aa-footer-bottom a{display:flex;align-items:center;gap:6px;color:var(--brand-paper);}
+
 
 
 
@@ -312,6 +326,7 @@ body:not(:has(.aa-home)) .aa-header{background:linear-gradient(to bottom,rgb(var
 
 
 
+
 /* secondary pages — same editorial language as the new homepage */
 .creative-page{background:var(--aa-paper);color:var(--aa-black);font-family:var(--font-inter),Arial,sans-serif;}
 .creative-head{position:relative;overflow:hidden;min-height:68svh;padding:170px 0 92px;background:var(--brand-ink);color:var(--brand-paper);}
@@ -336,6 +351,7 @@ body:not(:has(.aa-home)) .aa-header{background:linear-gradient(to bottom,rgb(var
 
 
 
+
 /* =========================================================
    IMMERSIVE V3 — Skiper/21st interaction language, original build
    ========================================================= */
@@ -348,6 +364,7 @@ body:not(:has(.aa-home)) .aa-header{background:linear-gradient(to bottom,rgb(var
 
 
 
+
 /* immersive first viewport */
 .aa-hero2-top>span:last-child{text-align:right;}
 .aa-hero2-primary:hover{box-shadow:0 12px 44px rgb(var(--brand-accent-rgb) / .22);}
@@ -356,7 +373,9 @@ body:not(:has(.aa-home)) .aa-header{background:linear-gradient(to bottom,rgb(var
 
 
 
+
 /* velocity line / 21st-style perpetual motion, cheap CSS only */
+
 
 
 
@@ -370,10 +389,12 @@ body:not(:has(.aa-home)) .aa-header{background:linear-gradient(to bottom,rgb(var
 
 
 
+
   @keyframes aa-view-reveal{
     from{opacity:.12;transform:translate3d(0,42px,0) scale(.985);filter:blur(7px)}
     to{opacity:1;transform:none;filter:none}
   }}
+
 
 
 
@@ -392,9 +413,11 @@ body:not(:has(.aa-home)) .aa-header{background:linear-gradient(to bottom,rgb(var
 
 
 
+
   @keyframes aa-stack-card{
     to{transform:scale(.94);filter:brightness(.72)}
   }}
+
 
 
 
@@ -405,12 +428,15 @@ body:not(:has(.aa-home)) .aa-header{background:linear-gradient(to bottom,rgb(var
 
 
 
+
 /* 3D perspective typography — Skiper text-scroll direction */
 
 
 
 
+
 /* pointer-reactive dark stages */
+
 
 
 
@@ -421,39 +447,19 @@ body:not(:has(.aa-home)) .aa-header{background:linear-gradient(to bottom,rgb(var
 
 
 
+
 /* performance containment for below-fold regions */
-@media(max-width:1000px){.aa-hero2{height:132svh;}
-.aa-hero2-top{grid-template-columns:1fr 1fr;}
-.aa-hero2-status{display:none;}
-.aa-hero2-copy h1{font-size:clamp(5rem,15vw,9rem);}
-.aa-skip-card{grid-template-columns:1fr;min-height:76vh;}
-.aa-skip-card-copy{min-height:360px;}
-.aa-skip-card-media{min-height:46vh;}}
-@media(max-width:700px){.aa-hero2{height:118svh;}
-.aa-hero2-shell{padding-top:92px;}
-.aa-hero2-top{grid-template-columns:1fr;}
-.aa-hero2-top>span:last-child{display:none;}
-.aa-hero2-copy{padding-bottom:18px;}
-.aa-hero2-copy h1{font-size:clamp(4.35rem,20vw,7.2rem);line-height:.79;}
-.aa-hero2-bottom{grid-template-columns:1fr;gap:24px;}
-.aa-hero2-bottom p{max-width:390px;font-size:12px;}
-.aa-hero2-actions{justify-content:space-between;}
-.aa-hero2-primary{height:48px;}
-.aa-hero2-circle{width:48px;height:48px;}
-.aa-hero2-scroll{min-height:42px;padding-inline:0;}
-.aa-skip-stack{margin-top:45px;}
-.aa-skip-card{top:78px;border-radius:8px;margin-bottom:10vh;}
-.aa-skip-card-copy{padding:24px;min-height:330px;}
-.aa-skip-card h3{font-size:clamp(2.8rem,13vw,4.3rem);}
-.aa-skip-card p{font-size:12px;}
-.aa-skip-card-media{min-height:40vh;}}
+@media(max-width:1000px){}
+@media(max-width:700px){}
 @media(prefers-reduced-motion:reduce){.aa-view-reveal,
 .aa-skip-card{animation:none!important;transform:none!important;filter:none!important;}}
 
 
 
 
+
 /* spring physics variables are driven by one shared rAF loop */
+
 
 
 
@@ -560,7 +566,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* transform-only page progress; no scroll JS */
+
 
 
 
@@ -584,7 +592,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* replace always-running marquee with a static, useful trust rail */
+
 
 
 
@@ -609,13 +619,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 .aa-mobile-actions a{display:flex;align-items:center;justify-content:center;gap:7px;border-right:1px solid rgba(255,255,255,.11);font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
 .aa-mobile-actions a:last-child{border-right:0;}
 .aa-mobile-actions a:nth-child(2){background:var(--aa-accent);color:var(--brand-on-accent);}}
-@media(max-width:820px){body{padding-bottom:68px;}
-.aa-hero2{height:100svh;}
-.aa-hero2-shell{padding-top:86px;}
-.aa-skip-card{margin-bottom:14px;}}
+@media(max-width:820px){body{padding-bottom:68px;}}
 @media(max-width:560px){.aa-header-v4 .aa-brand-mark{width:35px;height:35px;}
-.aa-header-v4 .aa-brand-name b{font-size:8px;}
-.aa-skip-card-media{min-height:320px;}}
+.aa-header-v4 .aa-brand-name b{font-size:8px;}}
 @media(prefers-reduced-motion:reduce),(update:slow){html{scroll-behavior:auto!important;}
 .aa-view-reveal,
 .aa-skip-card{animation:none!important;transform:none!important;}}
@@ -624,14 +630,17 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* retain Skiper / 21st interaction character without full-page repaint costs */
-@media(prefers-reduced-motion:reduce),(update:slow){.aa-hero2-orb{display:none;}}
+@media(prefers-reduced-motion:reduce),(update:slow){}
+
 
 
 
 
 
 /* final production compositor cleanup */
+
 
 
 
@@ -647,7 +656,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* Cursor should feel precise, not like a loading indicator */
+
 
 
 
@@ -664,9 +675,11 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* Minimal hero: fewer UI layers, stronger composition */
 .aa-hero2-minimal .aa-hero2-top-minimal>span:last-child{
   text-align:right;}
+
 
 
 
@@ -771,7 +784,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* Home process: Skiper-style cursor-follow preview */
+
 
 
 
@@ -828,6 +843,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* Scroll reveals across all secondary pages, CSS-only where supported */
 @supports(animation-timeline:view()){.immersive-page .creative-body>section>.wrap{
     animation:aa-page-section-reveal both var(--aa-ease-premium);
@@ -836,10 +852,12 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
   @keyframes aa-page-section-reveal{
     from{opacity:.2;transform:translate3d(0,30px,0)}
     to{opacity:1;transform:none}
   }}
+
 
 
 
@@ -884,7 +902,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* Give real images a subtle physical response */
+
 
 
 
@@ -908,26 +928,17 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
     min-height:68svh!important;}
 .immersive-page .creative-heading h1{
     font-size:clamp(3.8rem,12vw,7rem)!important;}}
-@media(max-width:820px){.aa-hero2-minimal{
-    height:100svh;}
-.aa-hero2-minimal .aa-hero2-top-minimal{
-    grid-template-columns:1fr;}
-.aa-hero2-minimal .aa-hero2-status{
-    display:none!important;}}
+@media(max-width:820px){}
 @media(max-width:560px){.aa-section{
     padding-block:78px;}
 .aa-shell{
     width:calc(100% - 24px)!important;}
-.aa-hero2-minimal .aa-hero2-copy h1{
-    font-size:clamp(4.1rem,19vw,6.6rem);}
 .immersive-page .creative-wrap,
   .immersive-page .creative-body>section>.wrap{
     width:calc(100% - 24px)!important;}
 .immersive-page .creative-heading p{
     font-size:13px!important;}}
-@media(pointer:coarse),(prefers-reduced-motion:reduce),(update:slow){.aa-hero2-orb{
-    display:none;}
-.immersive-page :is(
+@media(pointer:coarse),(prefers-reduced-motion:reduce),(update:slow){.immersive-page :is(
     .command-card,
     .symptom,
     .diagnostic-flow>div,
@@ -947,6 +958,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* =========================================================
    V6 — unified buttery motion pipeline
    Keep every interaction; remove timing conflicts.
@@ -960,13 +972,16 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* Magnetic transforms are driven frame-by-frame in JS.
    Never ask CSS transitions to interpolate the same transform. */
 
 
 
 
+
 /* Keep active compositor layers isolated and cheap. */
+
 
 
 
@@ -991,11 +1006,13 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* Scroll-linked layers stay on the compositor. */
 @supports(animation-timeline:view()){.aa-view-reveal,
 .immersive-page .creative-body>section>.wrap,
 .aa-skip-card{
     animation-timing-function:linear!important;}}
+
 
 
 
@@ -1010,7 +1027,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* Heavy image surfaces should only scale; no filter/blur work. */
+
 
 
 
@@ -1024,9 +1043,11 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 
 
+
 /* =========================================================
    V7 — hard responsive contract / all-device layout
    ========================================================= */
+
 
 
 
@@ -1076,6 +1097,7 @@ svg{
 
 
 
+
 /* Kill accidental viewport expansion from long labels/URLs/copy. */
 .aa-home p,
 .aa-home h1,
@@ -1086,6 +1108,7 @@ svg{
 .creative-page h2,
 .creative-page h3{
   overflow-wrap:break-word;}
+
 
 
 
@@ -1115,6 +1138,7 @@ svg{
 
 
 
+
 /* Tablet / small laptop content. */
 @media(max-width:980px){.aa-shell{
     width:min(100% - 36px,1380px)!important;}
@@ -1133,6 +1157,7 @@ svg{
   .immersive-page .creative-wrap{
     width:min(100% - 36px,1280px)!important;
     max-width:100%;}}
+
 
 
 
@@ -1182,52 +1207,8 @@ body{
 
 
 
+
   /* Hero can grow if a short phone needs more vertical room. */
-.aa-hero2,
-  .aa-hero2-minimal{
-    width:100%!important;
-    max-width:100%!important;
-    height:auto;
-    min-height:100svh!important;
-    overflow:hidden;}
-.aa-hero2-sticky{
-    position:relative;
-    width:100%!important;
-    min-height:100svh;
-    height:auto;
-    overflow:hidden!important;}
-.aa-hero2-media{
-    inset:0;
-    width:100%;
-    height:100%;
-    transform:none!important;}
-.aa-hero2-media img{
-    object-position:61% center;}
-.aa-hero2-orb{
-    display:none;}
-.aa-hero2-shell{
-    width:calc(100% - 28px)!important;
-    max-width:100%!important;
-    min-height:100svh!important;
-    height:auto!important;
-    margin-inline:auto!important;
-    padding:92px 0 30px!important;}
-.aa-hero2-top-minimal{
-    grid-template-columns:1fr;
-    padding-bottom:14px;}
-.aa-hero2-status{
-    display:none!important;}
-.aa-hero2-copy{
-    margin-top:auto;
-    padding-bottom:20px!important;
-    transform:none!important;
-    opacity:1!important;}
-.aa-hero2-eyebrow{
-    gap:10px;
-    font-size:8px;}
-.aa-hero2-eyebrow span:first-child{
-    width:32px;
-    height:32px;}
 .aa-hero2-minimal .aa-hero2-copy h1,
   .aa-hero2-copy h1{
     max-width:100%!important;
@@ -1235,37 +1216,6 @@ body{
     font-size:clamp(3.65rem,15.8vw,5.65rem);
     line-height:.82;
     letter-spacing:-.075em;}
-.aa-hero2-line{
-    max-width:100%;}
-.aa-hero2-bottom{
-    display:grid;
-    grid-template-columns:minmax(0,1fr)!important;
-    gap:22px!important;
-    margin-top:26px;}
-.aa-hero2-bottom p{
-    max-width:34rem!important;
-    font-size:13px!important;
-    line-height:1.62;}
-.aa-hero2-actions{
-    justify-content:flex-start;
-    gap:10px!important;
-    min-width:0;}
-.aa-hero2-primary{
-    min-width:0!important;
-    height:50px;
-    padding-inline:18px;
-    font-size:8.5px;}
-.aa-hero2-circle{
-    flex:0 0 50px;
-    width:50px;
-    height:50px;}
-.aa-hero2-scroll-minimal{
-    grid-template-columns:auto minmax(0,1fr);
-    gap:14px;
-    min-height:46px!important;}
-.aa-hero2-scroll-minimal span{
-    font-size:7px;
-    white-space:nowrap;}
 .aa-section{
     padding-block:78px;}
 .aa-section-dark{
@@ -1274,32 +1224,7 @@ body{
     max-width:100%!important;
     font-size:clamp(3rem,13.5vw,4.9rem)!important;
     line-height:.91!important;}
-.aa-skip-stack{
-    width:100%;
-    padding-bottom:0;}
-.aa-skip-card{
-    position:relative;
-    top:auto;
-    width:100%;
-    max-width:100%;
-    min-height:0!important;
-    margin:0 0 18px;
-    grid-template-columns:minmax(0,1fr)!important;
-    transform:none!important;
-    filter:none!important;}
-.aa-skip-card-copy{
-    min-height:0;
-    padding:24px!important;}
-.aa-skip-card h3{
-    max-width:100%!important;
-    margin:58px 0 20px!important;
-    font-size:clamp(2.55rem,11.5vw,4.25rem)!important;
-    line-height:.9;}
-.aa-skip-card p{
-    max-width:100%!important;
-    font-size:12.5px;}
-.aa-skip-card-media{
-    min-height:clamp(270px,78vw,420px)!important;}
+
 
 
 
@@ -1343,6 +1268,7 @@ body{
 
 
 
+
 /* Regular phone widths */
 @media(max-width:560px){.aa-shell,
 .aa-hero2-shell,
@@ -1358,27 +1284,17 @@ body{
     height:36px;}
 .aa-header-v5 .aa-brand-name b{
     font-size:8.5px;}
-.aa-hero2-shell{
-    padding-top:84px!important;
-    padding-bottom:26px!important;}
 .aa-hero2-minimal .aa-hero2-copy h1,
   .aa-hero2-copy h1{
     font-size:clamp(3.35rem,15.6vw,4.95rem);}
-.aa-hero2-bottom p{
-    font-size:12.5px!important;}
-.aa-hero2-primary{
-    padding-inline:16px;}
 .aa-home h2{
     font-size:clamp(2.8rem,13vw,4.2rem)!important;}
 .aa-section,
   .aa-section-dark{
     padding-block:68px;}
-.aa-skip-card-copy{
-    padding:22px!important;}
-.aa-skip-card h3{
-    font-size:clamp(2.35rem,11.2vw,3.7rem)!important;}
 .immersive-page .creative-heading h1{
     font-size:clamp(3rem,14vw,4.8rem)!important;}}
+
 
 
 
@@ -1389,25 +1305,11 @@ body{
 .aa-hero2-minimal .aa-hero2-copy h1,
   .aa-hero2-copy h1{
     font-size:clamp(3rem,15vw,4rem);}
-.aa-hero2-actions{
-    gap:8px!important;}
-.aa-hero2-primary{
-    height:48px;
-    padding-inline:14px;
-    font-size:7.8px;
-    letter-spacing:.1em;}
-.aa-hero2-circle{
-    flex-basis:48px;
-    width:48px;
-    height:48px;}
-.aa-hero2-scroll-minimal{
-    grid-template-columns:minmax(0,1fr);
-    gap:9px;
-    padding-top:14px;}
 .aa-mobile-actions a{
     gap:4px!important;}
 .immersive-page .creative-heading h1{
     font-size:clamp(2.7rem,13.8vw,4rem)!important;}}
+
 
 
 
@@ -1421,7 +1323,9 @@ body{
 
 
 
+
 /* ===== design-v8.css ===== */
+
 
 
 
@@ -1464,6 +1368,7 @@ body{
 
 
 
+
 /* HERO */
 .aa-hero-v8 .aa-hero2-media:after{
   content:"";
@@ -1478,12 +1383,15 @@ body{
 
 
 
+
 /* TRUST RAIL — compact engineering readout */
 
 
 
 
+
 /* INTRO */
+
 
 
 
@@ -1507,7 +1415,9 @@ body{
 
 
 
+
 /* NEED EXPLORER */
+
 
 
 
@@ -1520,7 +1430,9 @@ body{
 
 
 
+
 /* TYPOGRAPHY STAGE */
+
 
 
 
@@ -1530,7 +1442,9 @@ body{
 
 
 
+
 /* FACILITIES */
+
 
 
 
@@ -1540,12 +1454,15 @@ body{
 
 
 
+
 /* INSURANCE */
 
 
 
 
+
 /* REVIEWS */
+
 
 
 
@@ -1582,7 +1499,9 @@ body{
 
 
 
+
 /* FINAL CTA */
+
 
 
 
@@ -1609,12 +1528,9 @@ body{
 
 
 
+
 /* Tablet */
-@media(max-width:1080px){.aa-hero-v8 .aa-hero2-copy h1{
-    font-size:clamp(4.8rem,12.2vw,8.8rem);}
-.aa-hero-v8 .aa-hero2-line:nth-child(2){
-    padding-left:0;}
-.aa-location-grid{
+@media(max-width:1080px){.aa-location-grid{
     grid-template-columns:minmax(0,1fr);}
 .aa-location-copy{
     max-width:720px;}}
@@ -1622,68 +1538,22 @@ body{
 
 
 
+
 /* Mobile + touch composition */
 @media(max-width:820px){.aa-home-v8 .aa-section,
   .aa-home-v8 .aa-section-dark{
-    padding-block:76px;}
-.aa-hero-v8{
-    height:auto;
-    min-height:100svh!important;}
-.aa-hero-v8 .aa-hero2-sticky{
-    min-height:100svh;}
-.aa-hero-v8 .aa-hero2-media{
-    min-height:100%;}
-.aa-hero-v8 .aa-hero2-media img{
-    object-position:63% center;}
-.aa-hero-v8 .aa-hero2-copy{
-    padding-bottom:16px!important;}
-.aa-hero-v8 .aa-hero2-copy h1{
-    font-size:clamp(3.8rem,16.5vw,6rem);
-    line-height:.8;}
-.aa-hero-v8 .aa-hero2-line:nth-child(2){
-    padding-left:0;}
-.aa-hero-v8 .aa-hero2-bottom{
-    grid-template-columns:minmax(0,1fr);
-    gap:22px;}
-.aa-hero-v8-meta{
-    grid-template-columns:1fr;
-    gap:5px;
-    padding-block:10px;}
-.aa-hero-v8-meta span:nth-child(2),
-  .aa-hero-v8-meta span:nth-child(3){
-    display:none;}
-.aa-home-v8 .aa-skip-card{
-    min-height:0;
-    grid-template-columns:minmax(0,1fr);
-    margin-bottom:16px;}
-.aa-home-v8 .aa-skip-card-copy{
-    min-height:320px;
-    padding:24px!important;}
-.aa-home-v8 .aa-skip-card-media{
-    min-height:390px!important;}
-.aa-home-v8 .aa-skip-card h3{
-    font-size:clamp(2.8rem,12vw,4.4rem);}}
-@media(max-width:560px){.aa-hero-v8 .aa-hero2-copy h1{
-    font-size:clamp(3.25rem,16vw,4.8rem);}
-.aa-hero-v8 .aa-hero2-bottom p{
-    font-size:12.5px;}
-.aa-home-v8 h2,
+    padding-block:76px;}}
+@media(max-width:560px){.aa-home-v8 h2,
 .aa-location-copy h2{
     font-size:clamp(2.9rem,13vw,4.35rem)!important;}
-.aa-home-v8 .aa-skip-card-copy{
-    min-height:285px;
-    padding:22px!important;}
-.aa-home-v8 .aa-skip-card-media{
-    min-height:320px!important;}
 .aa-location-actions{
     align-items:stretch;
     flex-direction:column;}
 .aa-location-actions>*{
     justify-content:center;}}
-@media(pointer:coarse),(prefers-reduced-motion:reduce){.aa-hero-v8 .aa-hero2-orb{
-    display:none;}
-.aa-home-v8 .aa-skip-card:hover .aa-skip-card-media img{
+@media(pointer:coarse),(prefers-reduced-motion:reduce){.aa-home-v8 .aa-skip-card:hover .aa-skip-card-media img{
     transform:none!important;}}
+
 
 
 
@@ -1708,9 +1578,6 @@ body{
     overflow:hidden;
     border-left:1px solid rgba(255,255,255,.1);
     background:var(--brand-ink);}
-.aa-header-v5 .aa-mega-preview img{
-    object-fit:cover;
-    animation:aa-mega-preview-in .34s var(--aa-v8-ease) both;}
 .aa-header-v5 .aa-mega-preview:after{
     content:"";
     position:absolute;
@@ -1741,6 +1608,7 @@ body{
 
 
 
+
   @keyframes aa-mega-preview-in{
     from{opacity:.25;transform:scale(1.025)}
     to{opacity:1;transform:scale(1)}
@@ -1749,7 +1617,9 @@ body{
 
 
 
+
 /* ===== inner-pages-v9.css ===== */
+
 
 
 
@@ -1766,6 +1636,7 @@ body{
   --v9-line-light:rgba(255,255,255,.14);
   --v9-ease:cubic-bezier(.16,1,.3,1);
   overflow:clip;}
+
 
 
 
@@ -1798,6 +1669,7 @@ body{
   inset:0;
   background:var(--brand-paper);
   transform-origin:top;}
+
 
 
 
@@ -1866,6 +1738,7 @@ body{
 
 
 
+
 /* section rhythm */
 .immersive-page-v9 .creative-body>section{
   position:relative;}
@@ -1881,7 +1754,9 @@ body{
 
 
 
+
 /* ABOUT */
+
 
 
 
@@ -1984,7 +1859,9 @@ body{
 
 
 
+
 /* SERVICES HUB */
+
 
 
 
@@ -1997,7 +1874,9 @@ body{
 
 
 
+
 /* ACCIDENT / INSURANCE */
+
 
 
 
@@ -2007,7 +1886,9 @@ body{
 
 
 
+
 /* FACILITY / GALLERY captions */
+
 
 
 
@@ -2058,12 +1939,15 @@ body{
 
 
 
+
 /* REVIEWS */
 
 
 
 
+
 /* CONTACT */
+
 
 
 
@@ -2115,7 +1999,9 @@ body{
 
 
 
+
 /* FORMS — 21st-style animated form feel without extra JS */
+
 
 
 
@@ -2176,6 +2062,7 @@ body{
 
 
 
+
 /* =========================================================
    V9 CONTRAST HARDENING — inner pages only
    Keeps the homepage untouched while resolving legacy color
@@ -2192,6 +2079,7 @@ body{
 .immersive-page-v9 .creative-body{
   color:var(--v9-text);
   background:var(--v9-paper);}
+
 
 
 
@@ -2221,6 +2109,7 @@ body{
 
 
 
+
 /* Explicit foregrounds for intentionally dark sections. */
 .immersive-page-v9 .creative-heading>p{
   color:rgba(255,255,255,.72);}
@@ -2230,7 +2119,9 @@ body{
 
 
 
+
 /* About / light editorial copy. */
+
 
 
 
@@ -2241,7 +2132,9 @@ body{
 
 
 
+
 /* Service hub: retain readable metadata both before and during hover. */
+
 
 
 
@@ -2260,12 +2153,15 @@ body{
 
 
 
+
 /* Dark section supporting copy. */
 
 
 
 
+
 /* Insurance: the note is a light card nested in a dark claims section. */
+
 
 
 
@@ -2276,7 +2172,9 @@ body{
 
 
 
+
 /* Contact / forms: raise low-opacity utility text and placeholders. */
+
 
 
 
@@ -2305,7 +2203,9 @@ body{
 
 
 
+
 /* ===== responsive-fixes.css ===== */
+
 
 
 
@@ -2317,6 +2217,7 @@ body{
 .aa-header-v5 .aa-header-actions,
 .aa-header-v5 .aa-brand{
   min-width: 0;}
+
 
 
 
@@ -2358,11 +2259,13 @@ body{
 
 
 
+
 /* Small laptops / tablets get the shorter production header. */
 @media (min-width: 821px) and (max-width: 1320px){.aa-header-v5 .aa-nav-main,
   .aa-header-v5.is-scrolled .aa-nav-main{
     height: 70px !important;
     background: rgb(var(--brand-ink-rgb) / .975);}}
+
 
 
 
@@ -2380,6 +2283,7 @@ body{
 button,
   a{
     -webkit-tap-highlight-color: transparent;}}
+
 
 
 
@@ -2408,6 +2312,7 @@ button,
 
 
 
+
 /* Prevent long content from forcing horizontal overflow on inner pages. */
 .creative-page :is(
   .command-card,
@@ -2420,6 +2325,7 @@ button,
 ){
   min-width: 0;
   overflow-wrap: anywhere;}
+
 
 
 
@@ -2439,12 +2345,14 @@ html, body{
 
 
 
+
 /* Prevent the desktop mega menu from being wider than the viewport. */
 @media (min-width: 1321px){.aa-header-v5 .aa-mega{
     width: min(1040px, calc(100vw - 40px));
     max-width: calc(100vw - 40px);
     right: auto;
     transform: translateX(-50%) !important;}}
+
 
 
 
@@ -2464,6 +2372,7 @@ html, body{
 
 
 
+
 /* Tablet / small laptop: always use the compact header. */
 @media (max-width: 1100px){.aa-shell,
   .aa-hero-v8 .aa-hero2-shell{
@@ -2475,13 +2384,10 @@ html, body{
 
 
 
+
 /* Tablets: keep hero typography inside the viewport and stop giant line offsets. */
-@media (min-width: 561px) and (max-width: 1100px){.aa-hero-v8 .aa-hero2-copy h1{
-    font-size: clamp(4.3rem, 11.5vw, 8rem);}
-.aa-hero-v8 .aa-hero2-line:nth-child(2){ padding-left: 0;}
-.aa-hero-v8 .aa-hero2-bottom{
-    grid-template-columns: minmax(0, 1fr) auto !important;
-    max-width: 760px;}}
+@media (min-width: 561px) and (max-width: 1100px){}
+
 
 
 
@@ -2490,46 +2396,8 @@ html, body{
 @media (max-width: 560px){.aa-shell,
   .aa-hero-v8 .aa-hero2-shell{
     width: calc(100% - 28px) !important;}
-.aa-hero-v8{
-    min-height: 100svh !important;
-    height: 112svh;}
-.aa-hero-v8 .aa-hero2-sticky{ min-height: 100svh;}
-.aa-hero-v8 .aa-hero2-shell{ padding-top: 92px !important;}
-.aa-hero-v8 .aa-hero2-copy{ padding-bottom: 8px !important;}
-.aa-hero-v8 .aa-hero2-copy h1{
-    max-width: 100% !important;
-    font-size: clamp(3.4rem, 16vw, 5.8rem);
-    line-height: .82;
-    overflow-wrap: normal;
-    word-break: normal;}
-.aa-hero-v8 .aa-hero2-line,
-  .aa-hero-v8 .aa-hero2-line:nth-child(2){
-    padding-left: 0;}
-.aa-hero-v8 .aa-hero2-bottom{
-    display: grid;
-    grid-template-columns: 1fr !important;
-    gap: 18px !important;
-    max-width: 100%;
-    margin-top: 22px;}
-.aa-hero-v8 .aa-hero2-bottom p{
-    max-width: 100% !important;
-    font-size: 12px !important;
-    line-height: 1.55;}
-.aa-hero-v8 .aa-hero2-actions{
-    width: 100%;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 52px;
-    gap: 8px;}
-.aa-hero-v8 .aa-hero2-primary{
-    min-width: 0 !important;
-    width: 100%;}
-.aa-hero-v8 .aa-hero-v8-grid{ background-size: 26vw 26vw;}
-.aa-hero-v8 .aa-hero2-orb{ width: 220px; height: 220px;}
-.aa-hero-v8 .aa-hero2-media img{ object-position: 64% center;}
-.aa-hero-v8-meta{
-    grid-template-columns: 1fr;
-    gap: 5px;}
 .aa-hero-v8-meta span:not(:first-child){ display: none;}}
+
 
 
 
@@ -2540,9 +2408,8 @@ html, body{
     width: calc(100% - 20px) !important;}
 .aa-header-v5 .aa-brand-name b{
     max-width: 44vw !important;
-    font-size: 7px;}
-.aa-hero-v8 .aa-hero2-copy h1{
-    font-size: clamp(3rem, 15.5vw, 4.6rem);}}
+    font-size: 7px;}}
+
 
 
 
@@ -2556,10 +2423,12 @@ html, body{
 
 
 
+
 /* Safe-area support for iPhones with notches/home indicators. */
 @supports (padding: max(0px)){.aa-header-v5 .aa-header-inner{
     padding-left: max(0px, env(safe-area-inset-left));
     padding-right: max(0px, env(safe-area-inset-right));}}
+
 
 
 
@@ -2569,7 +2438,9 @@ html, body{
 
 
 
+
 /* ===== inner-pages-v10.css ===== */
+
 
 
 
@@ -2607,6 +2478,7 @@ html, body{
 .aa-inner-v10 .aa-v10-paper{background:var(--v10-paper);color:var(--v10-ink);}
 .aa-inner-v10 .aa-v10-soft{background:var(--v10-paper-2);color:var(--v10-ink);}
 .aa-inner-v10 .aa-v10-dark{background:var(--v10-black);color:var(--brand-paper);}
+
 
 
 
@@ -2686,6 +2558,7 @@ html, body{
 
 
 
+
 /* BUTTONS */
 .aa-v10-button{
   min-height:46px;
@@ -2730,6 +2603,7 @@ html, body{
 
 
 
+
 /* SECTION HEAD */
 .aa-v10-section-head{
   max-width:930px;
@@ -2762,6 +2636,7 @@ html, body{
   color:rgba(255,255,255,.52)!important;}
 .aa-v10-section-head.is-light h2{color:var(--brand-paper);}
 .aa-v10-section-head.is-light p{color:rgba(255,255,255,.68);}
+
 
 
 
@@ -2830,6 +2705,7 @@ html, body{
 
 
 
+
 /* STORY */
 .aa-v10-story-grid{
   display:grid;
@@ -2864,6 +2740,7 @@ html, body{
   flex-wrap:wrap;
   gap:8px;
   align-items:center;}
+
 
 
 
@@ -2911,6 +2788,7 @@ html, body{
 
 
 
+
 /* DARK INTERACTIVE CONTENT */
 .aa-inner-v10 .aa-v10-dark .aa-blueprint-timeline{
   border-color:var(--v10-line-light);
@@ -2943,6 +2821,7 @@ html, body{
 
 
 
+
 /* PHOTO SPLIT */
 .aa-v10-photo-split:hover .aa-v10-photo-frame img{transform:scale(1.025);}
 .aa-v10-photo-copy{
@@ -2966,6 +2845,7 @@ html, body{
   color:var(--v10-muted);
   font-size:13px;
   line-height:1.7;}
+
 
 
 
@@ -3004,12 +2884,14 @@ html, body{
 
 
 
+
 /* DENTING / VISUAL */
 .aa-v10-reference-note{
   margin:16px 0 0;
   color:#666666;
   font-size:10px;
   line-height:1.55;}
+
 
 
 
@@ -3058,7 +2940,9 @@ html, body{
 
 
 
+
 /* TYRES */
+
 
 
 
@@ -3068,7 +2952,9 @@ html, body{
 
 
 
+
 /* REVIEWS */
+
 
 
 
@@ -3201,6 +3087,7 @@ html, body{
 
 
 
+
 /* FAQ */
 .aa-v10-faq-layout{
   display:grid;
@@ -3239,6 +3126,7 @@ html, body{
 .aa-inner-v10 .aa-motion-faq article>button:hover,
 .aa-inner-v10 .aa-motion-faq article.is-open>button{
   background:rgba(0,0,0,.04);}
+
 
 
 
@@ -3284,12 +3172,15 @@ html, body{
 
 
 
+
 /* INSURANCE */
 
 
 
 
+
 /* BOOKING */
+
 
 
 
@@ -3326,10 +3217,12 @@ html, body{
 
 
 
+
 /* GLOBAL V10 ACCESSIBILITY */
 .aa-inner-v10 :is(a,button,input,select,textarea):focus-visible{
   outline:2px solid var(--v10-accent);
   outline-offset:3px;}
+
 
 
 
@@ -3381,9 +3274,7 @@ html, body{
 .aa-v10-contact-actions{
     grid-template-columns:minmax(0,1fr);}
 .aa-v10-contact-actions>a{
-    min-height:170px;}
-.aa-v10-lead-copy{
-    min-height:460px;}}
+    min-height:170px;}}
 @media(max-width:640px){.aa-inner-v10 .wrap,
   .aa-inner-v10 .aa-v10-hero-wrap{
     width:calc(100% - 24px)!important;}
@@ -3418,12 +3309,7 @@ html, body{
 .aa-v10-compare-grid>div{
     padding:24px;}
 .aa-v10-compare-grid h3{
-    font-size:clamp(2.6rem,12vw,4rem);}
-.aa-v10-lead-form{
-    padding:24px 18px;}
-.aa-v10-lead-copy{
-    min-height:400px;
-    padding:30px 22px;}}
+    font-size:clamp(2.6rem,12vw,4rem);}}
 @media(pointer:coarse),(prefers-reduced-motion:reduce),(update:slow){.aa-inner-v10 *,
   .aa-inner-v10 *::before,
   .aa-inner-v10 *::after{
@@ -3444,12 +3330,14 @@ html, body{
 
 
 
+
 /* Inner-page-only desktop WhatsApp action. The homepage remains visually unchanged. */
 .aa-v10-whatsapp-float:hover{
   transform:translateY(-3px);
   background:var(--v10-accent);
   color:var(--brand-on-accent);}
-@media(max-width:820px){.aa-v10-whatsapp-float{display:none;}}
+@media(max-width:820px){}
+
 
 
 
@@ -3460,7 +3348,9 @@ html, body{
 
 
 
+
 /* ===== inner-pages-v11.css ===== */
+
 
 
 
@@ -3477,6 +3367,7 @@ html, body{
   --v11-steel:var(--brand-surface);
   --v11-rubber:var(--brand-charcoal);
   --v11-green:var(--brand-accent);}
+
 
 
 
@@ -3554,6 +3445,7 @@ html, body{
   background:
     linear-gradient(transparent,transparent),
     var(--brand-ink);}
+
 
 
 
@@ -3647,6 +3539,7 @@ html, body{
   opacity:.58;}
 .aa-v11-scanner-menu small{display:block;margin-bottom:5px;}
 .aa-v11-scanner-menu b{font-size:16px;font-weight:560;letter-spacing:-.025em;}
+
 
 
 
@@ -3760,7 +3653,9 @@ html, body{
 
 
 
+
 /* ---------------- ACCIDENT ---------------- */
+
 
 
 
@@ -3777,9 +3672,11 @@ html, body{
 
 
 
+
 /* ---------------- TYRE TREAD LAB ---------------- */
 .aa-v11-tyre-lab-section{
   background:var(--brand-paper);}
+
 
 
 
@@ -3860,12 +3757,15 @@ html, body{
 
 
 
+
 /* ---------------- INSURANCE CLAIM DECK ---------------- */
 
 
 
 
+
 /* ---------------- PER-PAGE SECTION SIGNATURES ---------------- */
+
 
 
 
@@ -3885,9 +3785,11 @@ html, body{
 
 
 
+
 /* Services: bento-like command surface */
 .theme-services .aa-v10-feature-grid-wide{grid-template-columns:repeat(2,minmax(0,1fr));}
 .theme-services .aa-v10-feature-card{min-height:240px;}
+
 
 
 
@@ -3904,7 +3806,9 @@ html, body{
 
 
 
+
 /* Paint: image-first, swatch language */
+
 
 
 
@@ -3919,6 +3823,7 @@ html, body{
 
 
 
+
 /* Tyres: rubber palette */
 .theme-tyre .aa-v10-feature-grid{
   gap:8px;
@@ -3929,6 +3834,7 @@ html, body{
   background:var(--brand-paper);}
 .theme-tyre .aa-v10-feature-card:hover{
   background:var(--brand-ink);}
+
 
 
 
@@ -3948,7 +3854,9 @@ html, body{
 
 
 
+
 /* Facilities: technical blueprint */
+
 
 
 
@@ -3958,7 +3866,9 @@ html, body{
 
 
 
+
 /* Reviews: ledger / editorial quote language */
+
 
 
 
@@ -3973,12 +3883,15 @@ html, body{
 
 
 
+
 /* FAQ: quieter, reading-first */
 
 
 
 
+
 /* Booking: form product */
+
 
 
 
@@ -4042,7 +3955,9 @@ html, body{
 
 
 
+
 /* ---------------- GALLERY CONTACT SHEET ---------------- */
+
 
 
 
@@ -4071,6 +3986,7 @@ html, body{
 
 
 
+
 /* About / horizontal history axis */
 .aa-v11-hero-about .aa-v11-theme-core:before{
   content:"";
@@ -4085,6 +4001,7 @@ html, body{
 
 
 
+
 /* Services / radar */
 .aa-v11-hero-services .aa-v11-theme-core:before,
 .aa-v11-hero-services .aa-v11-theme-core:after{
@@ -4095,6 +4012,7 @@ html, body{
 .aa-v11-hero-services .aa-v11-theme-core:before{inset:28px;}
 .aa-v11-hero-services .aa-v11-theme-core:after{inset:62px;}
 .aa-v11-hero-services .aa-v11-theme-core i:nth-child(1){transform:rotate(10deg) translateX(68px);}
+
 
 
 
@@ -4115,6 +4033,7 @@ html, body{
 
 
 
+
 /* AC / concentric climate control + airflow */
 .aa-v11-hero-ac .aa-v11-theme-core:before{
   content:"";
@@ -4127,12 +4046,15 @@ html, body{
 
 
 
+
 /* Accident / impact cross */
 
 
 
 
+
 /* Paint / four finish samples */
+
 
 
 
@@ -4154,8 +4076,10 @@ html, body{
 
 
 
+
 /* Tyre / tread strips */
 .aa-v11-hero-tyre .aa-v11-theme-core i:nth-child(1){left:-22px;top:22px;transform:rotate(32deg);}
+
 
 
 
@@ -4174,7 +4098,9 @@ html, body{
 
 
 
+
 /* Insurance / stacked documents */
+
 
 
 
@@ -4184,12 +4110,15 @@ html, body{
 
 
 
+
 /* Gallery / stacked frames */
 
 
 
 
+
 /* Reviews / quote rules */
+
 
 
 
@@ -4210,7 +4139,9 @@ html, body{
 
 
 
+
 /* FAQ / question orbit */
+
 
 
 
@@ -4220,7 +4151,9 @@ html, body{
 
 
 
+
 /* ===== responsive-contrast-v12.css ===== */
+
 
 
 
@@ -4293,6 +4226,7 @@ a{
 
 
 
+
 /* ---------- SHARED CONTAINERS ---------- */
 .aa-shell,
 .aa-inner-v10 .wrap{
@@ -4325,7 +4259,9 @@ a{
 
 
 
+
 /* ---------- COLOR / CONTRAST GUARANTEES ---------- */
+
 
 
 
@@ -4373,6 +4309,7 @@ a{
 
 
 
+
 /* Light surfaces */
 :is(
   .aa-v10-paper,
@@ -4390,6 +4327,7 @@ a{
   .aa-v10-soft
 ) p{
   color:var(--aa-v12-muted);}
+
 
 
 
@@ -4425,6 +4363,7 @@ a{
 
 
 
+
 /* Form contrast */
 .aa-v10-lead-form label>span{
   color:var(--brand-charcoal);}
@@ -4446,6 +4385,7 @@ a{
   outline:none;}
 .aa-v10-lead-form>small{
   color:#575757!important;}
+
 
 
 
@@ -4483,6 +4423,7 @@ a{
 
 
 
+
 /* Mega menu: force readable contrast regardless of older theme rules. */
 .aa-header-v5 .aa-mega{
   box-shadow:0 28px 90px rgba(0,0,0,.36);}
@@ -4497,6 +4438,7 @@ a{
   color:var(--brand-paper)!important;}
 .aa-header-v5 .aa-mega-book :is(span,b,svg){
   color:var(--brand-on-accent);}
+
 
 
 
@@ -4516,6 +4458,7 @@ a{
 .aa-mobile-actions a:last-child span,
 .aa-mobile-actions a:last-child svg{
   color:var(--brand-ink);}
+
 
 
 
@@ -4542,6 +4485,7 @@ a{
 
 
 
+
 /* ---------- INNER PAGE HERO ---------- */
 .aa-inner-v10 .aa-v10-head{
   width:100%;
@@ -4562,6 +4506,7 @@ a{
   color:rgba(255,255,255,.76);}
 .aa-v10-hero-actions{
   max-width:100%;}
+
 
 
 
@@ -4595,6 +4540,7 @@ a{
 
 
 
+
 /* Timeline / FAQ contrast */
 .aa-blueprint-timeline-nav button{
   color:var(--brand-paper);}
@@ -4610,6 +4556,7 @@ a{
   color:var(--brand-ink);}
 .aa-motion-faq-answer p{
   color:#565656!important;}
+
 
 
 
@@ -4644,6 +4591,7 @@ a{
 
 
 
+
 /* ---------- HOMEPAGE HARDENING ---------- */
 .aa-home{
   overflow:hidden;}
@@ -4663,6 +4611,7 @@ a{
   color:rgba(255,255,255,.72);}
 .aa-home .aa-kicker-light{
   color:rgba(255,255,255,.65);}
+
 
 
 
@@ -4689,6 +4638,7 @@ a{
 
 
 
+
 /* ---------- TABLET ---------- */
 @media (max-width:900px){.aa-shell,
   .aa-inner-v10 .wrap,
@@ -4711,8 +4661,6 @@ a{
 .aa-inner-v10 .creative-heading>p{
     max-width:620px!important;
     font-size:14px!important;}
-.aa-v11-hero-art{
-    min-height:210px!important;}
 .aa-inner-v10 .aa-v10-hero-actions{
     width:100%;}
 .aa-inner-v10 .aa-v10-hero-actions .aa-v10-button{
@@ -4730,12 +4678,7 @@ a{
     grid-template-columns:minmax(0,1fr)!important;}
 .aa-v10-compare-grid{
     grid-template-columns:minmax(0,1fr);}
-.aa-v10-photo-frame{
-    min-height:clamp(320px,60vw,540px);}
-.aa-v10-lead-copy{
-    border-right:0;
-    border-left:0;
-    border-bottom:1px solid rgba(255,255,255,.14);}
+
 
 
 
@@ -4761,6 +4704,7 @@ a{
 
 
 
+
   /* Homepage */
 .aa-home .aa-location-grid{
     grid-template-columns:minmax(0,1fr)!important;}
@@ -4771,6 +4715,7 @@ a{
     grid-column:1/-1;}
 .aa-footer-wordmark{
     font-size:clamp(4rem,15vw,9rem);}}
+
 
 
 
@@ -4837,8 +4782,7 @@ a{
     font-weight:850;
     letter-spacing:.08em;
     text-transform:uppercase;}
-.aa-v10-whatsapp-float{
-    display:none;}
+
 
 
 
@@ -4864,15 +4808,6 @@ a{
     margin-top:20px!important;
     font-size:13px!important;
     line-height:1.62!important;}
-.aa-v11-hero-art{
-    min-height:170px!important;}
-.aa-v11-hero-art>strong{
-    max-width:86%;
-    font-size:1.15rem;}
-.aa-v11-hero-art>small{
-    max-width:82%;
-    white-space:normal;
-    line-height:1.35;}
 .aa-inner-v10 .aa-v10-hero-actions{
     display:grid;
     grid-template-columns:minmax(0,1fr);}
@@ -4903,8 +4838,6 @@ a{
     min-height:230px!important;}
 .aa-v10-feature-card h3{
     font-size:clamp(1.8rem,8vw,2.6rem);}
-.aa-v10-photo-frame{
-    min-height:72vw;}
 .aa-v10-inline-actions{
     display:grid;
     grid-template-columns:minmax(0,1fr);}
@@ -4916,22 +4849,13 @@ a{
 
 
 
+
   /* Forms */
-.aa-v10-lead-copy,
-  .aa-v10-lead-form{
-    padding:26px 20px;}
-.aa-v10-lead-copy h2{
-    font-size:clamp(2.5rem,11vw,3.8rem);}
-.aa-v10-lead-form{
-    grid-template-columns:minmax(0,1fr);
-    gap:16px;}
 .aa-v10-form-wide,
   .aa-v10-submit,
   .aa-v10-lead-form>small{
     grid-column:auto;}
-.aa-v10-submit{
-    width:100%;
-    min-height:52px;}
+
 
 
 
@@ -4981,6 +4905,7 @@ a{
 
 
 
+
   /* Homepage */
 .aa-home .aa-section,
   .aa-home .aa-section-dark{
@@ -5015,6 +4940,7 @@ a{
 
 
 
+
   /* Footer */
 .aa-footer{
     padding-bottom:calc(80px + env(safe-area-inset-bottom));}
@@ -5036,6 +4962,7 @@ a{
     grid-template-columns:minmax(0,1fr);
     gap:10px;
     text-align:left;}}
+
 
 
 
@@ -5080,6 +5007,7 @@ a{
 
 
 
+
 /* ---------- LANDSCAPE PHONES / SHORT WEBVIEWS ---------- */
 @media (max-height:560px) and (orientation:landscape){body{
     padding-bottom:0;}
@@ -5093,6 +5021,7 @@ a{
     font-size:clamp(2.9rem,8vw,5.2rem)!important;}
 .aa-v11-hero-art{
     min-height:150px!important;}}
+
 
 
 
@@ -5126,9 +5055,11 @@ a{
 
 
 
+
 /* ---------- HIGH CONTRAST / SYSTEM FORCED COLORS ---------- */
 @media (forced-colors:active){:focus-visible{
     outline:2px solid Highlight;}}
+
 
 
 
@@ -5149,13 +5080,16 @@ a{
 
 
 
+
 /* 404 is part of the responsive surface too. */
 
 
 
 
 
+
 /* ---------- TARGETED CONTRAST + RESPONSIVE GAPS FOUND IN AUDIT ---------- */
+
 
 
 
@@ -5181,7 +5115,9 @@ a{
 
 
 
+
 /* The services overview intentionally contains one dark tile. */
+
 
 
 
@@ -5222,7 +5158,9 @@ a{
 
 
 
+
 /* ===== inner-pages-v13.css ===== */
+
 
 
 
@@ -5248,6 +5186,7 @@ a{
 
 
 
+
 /* -----------------------------
    CONTRAST RESET: LIGHT SURFACES
    ----------------------------- */
@@ -5269,6 +5208,7 @@ a{
   .aa-v10-soft
 ) :is(.eyebrow,.aa-v10-feature-meta,.aa-v10-card-top,small){
   color:#646464;}
+
 
 
 
@@ -5304,6 +5244,7 @@ a{
   .aa-v13-booking-journey-section
 ) :is(.eyebrow,.aa-v10-feature-meta,.aa-v10-card-top,small){
   color:var(--v13-white-soft)!important;}
+
 
 
 
@@ -5359,6 +5300,7 @@ a{
 
 
 
+
 /* Active light controls inside dark islands */
 .aa-inner-v10 :is(
   .aa-v11-scanner-menu,
@@ -5380,6 +5322,7 @@ a{
 
 
 
+
 /* Timeline contrast */
 .aa-inner-v10 .aa-blueprint-timeline-nav{
   background:var(--brand-ink);
@@ -5391,6 +5334,7 @@ a{
   color:var(--brand-paper)!important;}
 .aa-inner-v10 .aa-blueprint-timeline-stage p{
   color:rgba(255,255,255,.74)!important;}
+
 
 
 
@@ -5409,7 +5353,9 @@ a{
 
 
 
+
 /* Image overlay contrast */
+
 
 
 
@@ -5418,6 +5364,7 @@ a{
 .aa-inner-v10 .aa-v10-paper .aa-v10-reference-note,
 .aa-inner-v10 .aa-v10-soft .aa-v10-reference-note{
   color:#5c5c5c!important;}
+
 
 
 
@@ -5432,6 +5379,7 @@ a{
 
 
 
+
 /* Address / FAQ / form readability */
 .aa-inner-v10 .aa-v10-address-card{
   color:var(--brand-ink);}
@@ -5439,6 +5387,7 @@ a{
   color:var(--brand-ink)!important;}
 .aa-inner-v10 .aa-v10-lead-copy :is(h2,b,strong,span,svg,a){
   color:var(--brand-paper)!important;}
+
 
 
 
@@ -5528,6 +5477,7 @@ a{
   max-width:420px;
   font-size:13px;
   line-height:1.7;}
+
 
 
 
@@ -5652,9 +5602,11 @@ a{
 
 
 
+
 /* =========================================================
    BODY / PAINT — damage guide
    ========================================================= */
+
 
 
 
@@ -5666,9 +5618,11 @@ a{
 
 
 
+
 /* =========================================================
    REVIEWS — integrity board
    ========================================================= */
+
 
 
 
@@ -5707,6 +5661,7 @@ a{
 
 
 
+
 /* =========================================================
    FAQ — route cards + stronger accordion
    ========================================================= */
@@ -5714,9 +5669,11 @@ a{
 
 
 
+
 /* =========================================================
    BOOKING / QUOTE — stepper
    ========================================================= */
+
 
 
 
@@ -5729,6 +5686,7 @@ a{
 .theme-wheel .aa-v11-geometry-lab,
 .theme-parts .aa-v11-parts-finder{
   box-shadow:0 24px 80px rgba(0,0,0,.12);}
+
 
 
 
@@ -5823,9 +5781,11 @@ a{
 
 
 
+
 /* =========================================================
    CONTRAST HOTSPOTS — nested dark states inside light sections
    ========================================================= */
+
 
 
 
@@ -5842,7 +5802,9 @@ a{
 
 
 
+
 /* Services overview contains a deliberately dark card before hover. */
+
 
 
 
@@ -5856,8 +5818,10 @@ a{
 
 
 
+
 /* Gallery's main visual section is intentionally dark even though it uses
    the generic .aa-v10-paper class. */
+
 
 
 
@@ -5874,12 +5838,14 @@ a{
 
 
 
+
 /* Buttons and form submit states. */
 .aa-inner-v10 .aa-v10-submit:hover{
   background:var(--v13-accent);
   color:var(--brand-on-accent);}
 .aa-inner-v10 .aa-v10-submit:hover :is(span,svg){
   color:var(--brand-on-accent);}
+
 
 
 
@@ -5892,11 +5858,13 @@ a{
 
 
 
+
 /* Hero support copy was still too faint on some page themes. */
 .aa-inner-v10 .aa-v10-head .back{
   color:rgba(255,255,255,.8)!important;}
 .aa-inner-v10 .aa-v10-head .creative-heading>.eyebrow{
   color:rgba(255,255,255,.82)!important;}
+
 
 
 
@@ -5912,6 +5880,7 @@ a{
   .aa-v10-address-lines small
 ){
   color:#575757!important;}
+
 
 
 
@@ -5936,7 +5905,9 @@ a{
 
 
 
+
 /* ===== contrast-v14.css ===== */
+
 
 
 
@@ -5960,6 +5931,7 @@ a{
 
 
 
+
 /* Base text must never inherit a nearly-transparent accidental color. */
 body{
   color:var(--aa-v14-ink);}
@@ -5972,10 +5944,12 @@ textarea{
 
 
 
+
 /* Strong, consistent keyboard focus on every surface. */
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{
   outline:3px solid var(--aa-v14-accent)!important;
   outline-offset:3px!important;}
+
 
 
 
@@ -6026,6 +6000,7 @@ textarea{
 
 
 
+
 /* =========================================================
    INNER PAGE HERO — always dark
    ========================================================= */
@@ -6037,6 +6012,7 @@ textarea{
   color:rgba(255,255,255,.82)!important;}
 .aa-inner-v10 .aa-v10-head .creative-heading>p{
   color:rgba(255,255,255,.82);}
+
 
 
 
@@ -6087,6 +6063,7 @@ textarea{
   small
 ){
   color:#585858!important;}
+
 
 
 
@@ -6196,7 +6173,9 @@ textarea{
 
 
 
+
 /* Gallery is intentionally dark even though it reuses the paper wrapper. */
+
 
 
 
@@ -6236,6 +6215,7 @@ textarea{
 
 
 
+
 /* Touch devices should never get stuck in a desktop hover palette. */
 @media (hover:none), (pointer:coarse){.aa-inner-v10 :is(.aa-v10-paper,.aa-v10-soft) :is(.aa-v10-signal-card,.aa-v10-feature-card):hover{
     color:var(--aa-v14-ink);}
@@ -6248,6 +6228,7 @@ textarea{
     color:var(--brand-paper);}
 .aa-inner-v10 .aa-v10-feature-grid-dark .aa-v10-feature-card:hover :is(h3,h4,b,strong,p,small,span,svg,.aa-v10-feature-meta){
     color:var(--brand-paper)!important;}}
+
 
 
 
@@ -6312,6 +6293,7 @@ textarea{
 
 
 
+
 /* Keyboard focus gets the same champagne fill as hover, so the ink label above stays readable */
 .aa-inner-v10 :is(
   .aa-v11-scanner-menu,
@@ -6323,6 +6305,7 @@ textarea{
   .aa-v13-review-tabs
 ) button:focus-visible{
   background:var(--brand-accent);}
+
 
 
 
@@ -6344,6 +6327,7 @@ textarea{
 
 
 
+
 /* These labels also sit at 0.7 opacity; .74 (not the shared .66) keeps them above 4.5:1 on racing green */
 .aa-inner-v10 .aa-blueprint-timeline .aa-blueprint-timeline-nav button :is(span,small){
   color:rgb(var(--brand-paper-rgb) / .74)!important;}
@@ -6356,6 +6340,7 @@ textarea{
 
 
 
+
 /* =========================================================
    BUTTONS / LINKS
    ========================================================= */
@@ -6363,6 +6348,7 @@ textarea{
 .aa-v10-button-primary,
 .aa-light-button{
   color:var(--brand-on-accent)!important;}
+
 
 
 
@@ -6399,6 +6385,7 @@ textarea{
   color:var(--brand-on-accent);}
 .aa-inner-v10 .aa-v10-submit:is(:hover,:focus-visible) :is(span,svg){
   color:var(--brand-on-accent);}
+
 
 
 
@@ -6441,6 +6428,7 @@ textarea{
 
 
 
+
 /* =========================================================
    IMAGE OVERLAYS / FOOTER / MOBILE ACTIONS
    ========================================================= */
@@ -6463,6 +6451,7 @@ textarea{
 
 
 
+
 /* Preserve readable system high-contrast mode. */
 @media (forced-colors:active){:where(a,button,input,select,textarea,[tabindex]):focus-visible{
     outline:2px solid Highlight!important;}
@@ -6477,11 +6466,13 @@ textarea{
 
 
 
+
 /* =========================================================
    V14.1 — SCREENSHOT-VERIFIED CONTRAST HOTFIXES
    Fix components whose surface changes on hover but descendants
    retained colors from an earlier cascade layer.
    ========================================================= */
+
 
 
 
@@ -6492,9 +6483,11 @@ textarea{
 
 
 
+
 /* Denting / painting cards:
    always pair the white hover typography with an actually dark surface.
    This prevents pale beige / blue / tan cards from ending up white-on-light. */
+
 
 
 
@@ -6514,6 +6507,7 @@ textarea{
 
 
 
+
 /* About / approach rail:
    lime active row is a light surface — never leave white text on it. */
 @media (hover:hover) and (pointer:fine){.aa-inner-v10.theme-about .aa-v10-dark .aa-hover-stat-rail>div:hover,
@@ -6527,6 +6521,7 @@ textarea{
   .aa-inner-v10.theme-about .aa-v10-dark .aa-hover-stat-rail>div:focus-within :is(p,small,span){
     color:rgb(var(--brand-ink-rgb) / .7)!important;
     opacity:1!important;}}
+
 
 
 
@@ -6550,7 +6545,9 @@ textarea{
 
 
 
+
 /* ===== production.css ===== */
+
 
 
 
@@ -6629,11 +6626,13 @@ textarea{
 
 
 
+
 @keyframes aaV15PhotoDrift{
   0%{transform:scale(1.025) translate3d(0,0,0)}
   50%{transform:scale(1.065) translate3d(-.8%,.5%,0)}
   100%{transform:scale(1.04) translate3d(.6%,-.45%,0)}
 }
+
 
 
 
@@ -6644,6 +6643,7 @@ textarea{
 
 
 
+
 @keyframes aaV15ViewReveal{
   from{opacity:.28;transform:translate3d(0,28px,0) scale(.985)}
   to{opacity:1;transform:translate3d(0,0,0) scale(1)}
@@ -6651,19 +6651,12 @@ textarea{
 
 
 
+
 @keyframes aaV15LinePulse{
   0%,100%{opacity:.3}
   50%{opacity:.78}
 }
-@media (prefers-reduced-motion:no-preference){.aa-v15-hero-photo-main img{
-    animation:aaV15PhotoDrift 12s cubic-bezier(.45,0,.2,1) infinite alternate;}
-.aa-v15-hero-thumb:first-child img{
-    animation:aaV15ThumbDrift 10s ease-in-out infinite alternate;}
-.aa-v15-hero-thumb:last-child img{
-    animation:aaV15ThumbDrift 13s ease-in-out -4s infinite alternate-reverse;}
-.aa-v15-photo-hero .aa-v11-theme-core i{
-    animation:aaV15LinePulse 3.8s ease-in-out infinite;}
-@supports (animation-timeline:view()){.aa-inner-v10 :is(
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.aa-inner-v10 :is(
       .aa-v10-signal-card,
       .aa-v10-feature-card,
       .aa-v13-service-board,
@@ -6807,9 +6800,7 @@ textarea{
 @media (max-width:1100px){.aa-v10-hero-layout{
     gap:36px!important;}
 .aa-v11-page .aa-v11-hero-side{
-    min-width:0;}
-.aa-v15-photo-hero{
-    min-height:320px;}}
+    min-width:0;}}
 @media (max-width:820px){.aa-v10-head{
     padding-bottom:64px;}
 .aa-v10-hero-layout{
@@ -6817,61 +6808,10 @@ textarea{
     gap:34px!important;}
 .aa-v10-hero-side{
     width:100%;}
-.aa-v15-photo-hero{
-    width:100%;
-    min-height:390px;
-    border-radius:0;}
-.aa-v15-hero-photo-main{
-    inset:0;}
-.aa-v15-hero-photo-stack{
-    top:auto;
-    left:auto;
-    right:12px;
-    bottom:12px;
-    width:min(42%,180px);
-    height:106px;
-    grid-template-columns:1fr 1fr;
-    grid-template-rows:1fr;
-    border:1px solid rgba(255,255,255,.24);
-    background:rgba(0,0,0,.35);
-    backdrop-filter:blur(10px);}
-.aa-v15-hero-scrim{
-    background:
-      linear-gradient(90deg,rgb(var(--brand-ink-rgb) / .72),rgb(var(--brand-ink-rgb) / .12) 76%),
-      linear-gradient(0deg,rgb(var(--brand-ink-rgb) / .78),transparent 58%);}
-.aa-v15-photo-hero>.aa-v15-photo-index{
-    right:16px;
-    top:16px;}
-.aa-v15-photo-hero>strong{
-    max-width:82%;
-    font-size:clamp(1.55rem,6vw,2.2rem);}
-.aa-v15-photo-hero>small{
-    max-width:56%;
-    line-height:1.45;}
-.aa-v15-photo-hero>.aa-v15-theme-core{
-    opacity:.34;}
 .aa-inner-v10 .aa-v10-section{
     padding-top:88px!important;
     padding-bottom:88px!important;}}
-@media (max-width:560px){.aa-v15-photo-hero{
-    min-height:360px;}
-.aa-v15-hero-photo-main img,
-  .aa-v15-hero-thumb img{
-    filter:saturate(.98) contrast(1.03) brightness(.88);}
-.aa-v15-hero-photo-stack{
-    width:156px;
-    height:92px;
-    right:10px;
-    bottom:10px;}
-.aa-v15-photo-hero>strong{
-    left:16px;
-    top:16px;}
-.aa-v15-photo-hero>small{
-    left:16px;
-    bottom:18px;
-    max-width:48%;
-    font-size:7px;}
-.aa-inner-v10 .aa-v10-section{
+@media (max-width:560px){.aa-inner-v10 .aa-v10-section{
     padding-top:74px!important;
     padding-bottom:74px!important;}
 .aa-v10-feature-grid,
@@ -6879,13 +6819,9 @@ textarea{
     gap:10px!important;}
 .aa-mobile-actions{
     padding-bottom:max(8px,env(safe-area-inset-bottom))!important;}}
-@media (min-width:1440px){.aa-v15-photo-hero{
-    min-height:390px;}}
-@media (prefers-reduced-motion:reduce){.aa-v15-hero-photo-main img,
-  .aa-v15-hero-thumb img,
-  .aa-v15-photo-hero .aa-v11-theme-core i{
-    animation:none!important;
-    transform:none!important;}}
+@media (min-width:1440px){}
+@media (prefers-reduced-motion:reduce){}
+
 
 
 
@@ -6902,6 +6838,7 @@ textarea{
   --aa-v16-panel:var(--brand-ink);
   --aa-v16-line:rgba(255,255,255,.16);
   --aa-v16-soft:rgba(255,255,255,.72);}
+
 
 
 
@@ -6928,6 +6865,7 @@ textarea{
   background:
     linear-gradient(90deg,rgb(var(--brand-ink-rgb) / .93) 0%,rgb(var(--brand-ink-rgb) / .66) 48%,rgb(var(--brand-ink-rgb) / .42) 100%),
     linear-gradient(0deg,rgb(var(--brand-ink-rgb) / .9),transparent 64%);}
+
 
 
 
@@ -6966,6 +6904,7 @@ textarea{
   padding-left:26px!important;
   background:var(--aa-v16-accent);
   color:var(--brand-on-accent);}
+
 
 
 
@@ -7024,12 +6963,15 @@ textarea{
 
 
 
+
 /* ACCIDENT INTAKE */
 
 
 
 
+
 /* BODY DAMAGE GUIDE */
+
 
 
 
@@ -7041,6 +6983,7 @@ textarea{
   overflow:hidden;
   border-radius:8px;
   box-shadow:0 28px 80px rgba(0,0,0,.16);}
+
 
 
 
@@ -7084,7 +7027,9 @@ textarea{
 
 
 
+
 /* TYRE LAB */
+
 
 
 
@@ -7129,6 +7074,7 @@ textarea{
 
 
 
+
 /* ABOUT TIMELINE */
 .aa-v13-about-timeline{
   min-height:520px;
@@ -7168,7 +7114,9 @@ textarea{
 
 
 
+
 /* GALLERY CATEGORY INDEX */
+
 
 
 
@@ -7229,6 +7177,7 @@ textarea{
 
 
 
+
 @keyframes aaV16SlowPush{
   from{transform:scale(1.025) translate3d(0,0,0)}
   to{transform:scale(1.07) translate3d(-.6%,.4%,0)}
@@ -7236,6 +7185,7 @@ textarea{
 @media(prefers-reduced-motion:reduce){.aa-v16-module-photo img,
 .aa-v16-about-photo img,
 .aa-v16-timeline-photo img{animation:none!important;transform:none!important;}}
+
 
 
 
@@ -7259,10 +7209,8 @@ textarea{
 .aa-production-404>div{
   width:min(900px,100%);}
 .aa-production-404 a :is(span,svg){color:var(--brand-ink);}
-@media(max-width:640px){.aa-production-404{
-    min-height:calc(100svh - 68px);
-    align-items:center;
-    padding-bottom:calc(110px + env(safe-area-inset-bottom));}}
+@media(max-width:640px){}
+
 
 
 
@@ -7277,9 +7225,11 @@ textarea{
 
 
 
+
 /* =========================================================
    V21 — SIMPLE FRONT TREAD CONDITION GUIDE
    ========================================================= */
+
 
 
 
@@ -7526,7 +7476,9 @@ textarea{
 
 
 
+
 /* ===== connected-flow.css ===== */
+
 
 
 
@@ -7546,6 +7498,7 @@ textarea{
 
 
 
+
 /* Keep interactive choices and form fields fully readable while scrolling. */
 .aa-inner-v10 .aa-v10-section:has(.aa-v10-lead-shell, .aa-v13-service-board) > .wrap{ animation: none !important; opacity: 1 !important; transform: none !important;}
 @media (prefers-reduced-motion: reduce){.aa-inner-v10 .creative-body > section > .wrap{ animation: none !important; opacity: 1 !important; transform: none !important;}}
@@ -7557,8 +7510,7 @@ textarea{
 .aa-home-arrival > svg{ color: var(--brand-accent); margin-bottom: 24px;}
 .aa-home-arrival h3{ color: var(--brand-paper); font-size: clamp(28px, 3vw, 42px); line-height: 1.15; margin-block: 20px;}
 .aa-home-arrival .aa-text-link{ color: var(--brand-accent-soft);}
-@media (max-width: 800px){.aa-home-workshop-grid{ grid-template-columns: 1fr;}
-.aa-home-workshop-photo{ min-height: 320px;}}
+@media (max-width: 800px){.aa-home-workshop-grid{ grid-template-columns: 1fr;}}
 .aa-home .aa-workshop-story{ content-visibility: visible; contain-intrinsic-size: none; padding-top: clamp(72px, 8vw, 112px);}
 .aa-home .aa-location-copy h2{ font-size: clamp(2.7rem, 5vw, 5.2rem) !important;}
 .aa-home .aa-location-copy h2 em{ color: var(--brand-surface);}
@@ -7566,7 +7518,9 @@ textarea{
 
 
 
+
 /* ===== responsive-layout.css ===== */
+
 
 
 
@@ -7609,6 +7563,7 @@ textarea{
 .aa-home .aa-section-head .aa-count{
   flex-shrink: 0;
   padding-top: 6px;}
+
 
 
 
@@ -7662,6 +7617,7 @@ textarea{
   font-size: clamp(1.5rem, 2.2vw, 2.25rem);
   line-height: 1.12;
   letter-spacing: -.035em;}
+
 
 
 
@@ -7737,6 +7693,7 @@ textarea{
 
 
 
+
 /* Homepage: readable line masks and natural card heights. */
 .aa-home .aa-workshop-story .aa-home-workshop-copy h2 em{ color: var(--brand-surface);}
 .aa-home .aa-location-grid{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);}
@@ -7749,6 +7706,7 @@ textarea{
   font-size: clamp(1.75rem, 7.8vw, 7rem);
   line-height: 1.1;
   white-space: normal;}
+
 
 
 
@@ -7780,12 +7738,9 @@ textarea{
 @media (max-width: 800px){.aa-home .aa-location-grid,
   .aa-home .aa-home-workshop-grid{ grid-template-columns: minmax(0, 1fr);}
 .aa-home .aa-section-head{ flex-direction: column; gap: 16px;}
-.aa-home .aa-skip-card-media{ min-height: 260px; aspect-ratio: 16 / 10;}
-.aa-home .aa-home-workshop-photo{ min-height: 320px;}
 .aa-inner-v10 .aa-v10-hero-side{ grid-template-columns: minmax(0, 1fr);}
 .aa-inner-v10 .aa-v10-hero-actions{ grid-template-columns: repeat(2, minmax(0, 1fr));}
 .aa-inner-v10 .aa-v10-hero-actions > *{ width: 100%;}
-.aa-inner-v10 .aa-v15-photo-hero{ min-height: 260px !important;}
 .aa-inner-v10 .aa-v13-about-line{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;}
 .aa-inner-v10 .aa-v13-about-line::before{ display: none;}
 .aa-inner-v10 .aa-v13-about-line button{
@@ -7802,13 +7757,9 @@ textarea{
 .aa-inner-v10 .aa-v10-hero-actions{ grid-template-columns: minmax(0, 1fr);}
 .aa-inner-v10 .aa-v11-scanner-menu{ grid-template-columns: minmax(0, 1fr);}
 .aa-inner-v10 .aa-v13-about-line{ grid-template-columns: repeat(2, minmax(0, 1fr));}
-.aa-home .aa-hero-v8{ height: auto;}
-.aa-home .aa-hero2-shell{ padding-block: 96px 100px !important;}
-.aa-home .aa-hero2-copy h1{ font-size: clamp(2.75rem, 13vw, 4.5rem);}
-.aa-home .aa-hero2-bottom p{ font-size: 15px !important;}
 .aa-home .aa-home-arrival{ padding: 24px;}
-.aa-home .aa-skip-card h3{ margin-top: 28px;}
 .aa-footer .aa-footer-bottom{ flex-wrap: wrap; line-height: 1.6;}}
+
 
 
 
@@ -7821,7 +7772,9 @@ textarea{
 
 
 
+
 /* Compact navigation unfolds by intent, rather than exposing a long directory. */
+
 
 
 
@@ -7829,19 +7782,8 @@ textarea{
 /* Native sticky cards stack on touch screens too. The measured pin point
    allows short viewports and enlarged text to scroll through the whole card. */
 .aa-home .aa-services-v3{ overflow: visible; content-visibility: visible; contain: none;}
-@media (max-width: 1320px){.aa-home .aa-skip-card{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;}
-.aa-home .aa-skip-card-copy{ padding: clamp(20px, 3vw, 32px) !important;}
-.aa-home .aa-skip-card h3{ margin: 24px 0 16px !important; font-size: clamp(1.6rem, 10cqi, 3rem) !important;}
-.aa-home .aa-skip-card p{ margin-bottom: 22px; font-size: 14px; line-height: 1.6;}
-.aa-home .aa-skip-card-media{ min-height: 330px !important; aspect-ratio: auto;}
-.aa-home .aa-skip-card-copy > a{ margin-top: auto;}}
-@media (max-width: 560px){.aa-home .aa-skip-card{ grid-template-columns: minmax(0, 1fr) !important;}
-.aa-home .aa-skip-card-copy{ padding: 18px 20px !important;}
-.aa-home .aa-skip-card-media{ order: -1; min-height: clamp(100px, 18svh, 170px) !important; aspect-ratio: auto;}
-.aa-home .aa-skip-card-no{ font-size: 5rem; right: 16px;}
-.aa-home .aa-skip-card-meta{ padding-bottom: 10px; font-size: 8px; gap: 10px;}
-.aa-home .aa-skip-card h3{ margin: 18px 0 12px !important; font-size: clamp(1.5rem, 9cqi, 2.1rem) !important;}
-.aa-home .aa-skip-card p{ font-size: 13px; margin-bottom: 16px;}}
+@media (max-width: 1320px){}
+@media (max-width: 560px){}
 @supports (animation-timeline: view()){@media (prefers-reduced-motion: no-preference){.aa-home .aa-skip-card:not(:last-child){
       animation: aa-responsive-stack linear both !important;
       animation-timeline: view() !important;
@@ -7849,13 +7791,16 @@ textarea{
 
 
 
+
   @keyframes aa-responsive-stack { to { scale: .96; } }}
-@media (prefers-reduced-motion: reduce){.aa-home .aa-skip-card{ position: relative; top: auto; scale: 1 !important;}}
+@media (prefers-reduced-motion: reduce){}
+
 
 
 
 
 /* ===== mobile-attraction.css ===== */
+
 
 
 
@@ -7866,17 +7811,13 @@ textarea{
  */
 @media (max-width: 600px){
   /* Homepage: every specification section stays visible on phones (spec 4.4, 7.H). */
-.aa-home .aa-hero-v8,
-  .aa-home .aa-hero2-sticky{ overflow: visible;}
 .aa-home .aa-services-v3{ padding-block: 62px 54px !important;}
 .aa-home .aa-services-v3 .aa-section-head{ margin-bottom: 24px;}
 .aa-home .aa-services-v3 .aa-section-head h2{
     font-size: clamp(2.15rem, 10vw, 3.3rem) !important;
     line-height: 1.08 !important;
     letter-spacing: -.055em;}
-.aa-home .aa-skip-card{ border-radius: 8px;}
-.aa-home .aa-skip-card-media{ min-height: 140px !important;}
-.aa-home .aa-skip-card-copy{ min-height: 0;}
+
 
 
 
@@ -7885,6 +7826,7 @@ textarea{
 .aa-inner-v10 :is(.aa-v10-photo-hero, .aa-v15-photo-hero){
     border-radius: 8px;
     overflow: hidden;}
+
 
 
 
@@ -7900,6 +7842,7 @@ textarea{
 
 
 
+
   /* Show one prominent stage without overpowering small devices. */
 .aa-inner-v10 :is(.aa-v22-visual-stage, .aa-v13-damage-stage, .aa-v13-about-readout){
     min-height: clamp(270px, 78vw, 390px);}
@@ -7908,7 +7851,8 @@ textarea{
     padding: 22px;}
 .aa-inner-v10 :is(.aa-v22-tabs button, .aa-v13-about-line button){ min-height: 50px;}
 .aa-footer .aa-footer-wordmark{ font-size: clamp(2rem, 9vw, 3.5rem);}}
-@media (prefers-reduced-motion: reduce){.aa-home .aa-skip-card{ animation: none !important;}}
+@media (prefers-reduced-motion: reduce){}
+
 
 
 
@@ -7920,15 +7864,9 @@ textarea{
   .aa-home .aa-hero-v8-meta,
   .aa-home .aa-hero2-scroll,
   .aa-home .aa-hero2-eyebrow{ display: none !important;}
-.aa-home .aa-hero2-bottom p{
-    max-width: 34ch !important;
-    font-size: 14px !important;
-    line-height: 1.5;}
-.aa-home .aa-hero2-copy h1{ max-width: 100%;}
 .aa-home .aa-section-head .aa-count{ display: none;}
 .aa-home .aa-skip-card p{ display: none;}
-.aa-home .aa-skip-card h3{ margin: 14px 0 20px !important;}
-.aa-home .aa-skip-card-meta span:last-child{ font-size: 9px;}
+
 
 
 
@@ -7945,6 +7883,7 @@ textarea{
 .aa-inner-v10 :is(.aa-v10-feature-card, .aa-v10-signal-card) p{
     font-size: 13px;
     line-height: 1.45;}
+
 
 
 
@@ -7966,7 +7905,9 @@ textarea{
 
 
 
+
 /* ===== spec-design-system.css ===== */
+
 
 
 
@@ -7981,6 +7922,7 @@ textarea{
  * Type (5.3): Manrope for headings, Inter for everything else.
  * Shape (5.4): 4px buttons/inputs, 8px cards. Effects (5.1, 5.7): no glows, no parallax, no cursor effects.
  */
+
 
 
 
@@ -8009,6 +7951,7 @@ textarea{
 
 
 
+
 /* ---------- Typography ---------- */
 :root:not(#_) body,
 :root:not(#_) :is(button, input, select, textarea){ font-family: var(--font-inter), Arial, sans-serif;}
@@ -8020,9 +7963,11 @@ textarea{
 
 
 
+
 /* Eyebrows: accessible orange on light, soft orange on dark (burnt orange is 3.8:1 on carbon) */
 :root:not(#_) :is(.aa-v10-paper, .aa-v10-soft, .aa-section:not(.aa-section-dark)) :is(.eyebrow:not(.light), .aa-kicker:not(.aa-kicker-light)){ color: var(--brand-accent-strong) !important;}
 :root:not(#_) :is(.aa-v10-dark, .aa-section-dark, .aa-v10-endcap, .aa-v10-head, .aa-hero2) :is(.eyebrow, .aa-kicker){ color: var(--brand-accent-soft) !important;}
+
 
 
 
@@ -8036,8 +7981,10 @@ textarea{
 
 
 
+
 /* ---------- Shape: 4px buttons ---------- */
 :root:not(#_) :is(.aa-v10-button, .aa-header-cta, .aa-hero2-primary, .aa-light-button, .aa-outline-button, .aa-v10-contact-actions > a, .aa-connected-action){ border-radius: 4px;}
+
 
 
 
@@ -8050,7 +7997,9 @@ textarea{
 
 
 
+
 /* ---------- Small numbers and labels (were 1.6–4.4:1) ---------- */
+
 
 
 
@@ -8064,9 +8013,11 @@ textarea{
 
 
 
+
 /* Home section heading accent and count */
 :root:not(#_) .aa-section-head h2 em{ color: #636363;}
 :root:not(#_) .aa-count{ color: #535353;}
+
 
 
 
@@ -8077,14 +8028,17 @@ textarea{
 
 
 
+
 /* Contact action labels follow their card colour (light card, dark card and dark hover) */
 :root:not(#_) .aa-v10-contact-actions a > span{ color: inherit !important; opacity: 0.85 !important;}
 
 
 
 
+
 /* Map pin label on the accent */
 :root:not(#_) .aa-v10-map-pin b{ color: var(--brand-on-accent) !important;}
+
 
 
 
@@ -8100,12 +8054,14 @@ textarea{
 
 
 
+
 /* Same labels on the orange active state */
 :root:not(#_) .aa-v11-scanner-menu button.is-active > span,
 :root:not(#_) .aa-v11-scanner-menu button.is-active small,
 :root:not(#_) .aa-v11-climate-modes button.is-active > span,
 :root:not(#_) .aa-v11-parts-index button.is-active > span,
 :root:not(#_) .aa-v22-tabs button.is-active :is(span, small){ color: var(--brand-on-accent) !important; opacity: 1 !important;}
+
 
 
 
@@ -8120,7 +8076,9 @@ textarea{
 
 
 
+
 /* ---------- Footer ---------- */
+
 
 
 
@@ -8133,7 +8091,9 @@ textarea{
 
 
 
+
 /* ---------- Mobile menu ---------- */
+
 
 
 
@@ -8143,7 +8103,9 @@ textarea{
 
 
 
+
 /* ---------- Mobile bottom action bar ---------- */
+
 
 
 
@@ -8161,11 +8123,13 @@ textarea{
 
 
 
+
 /* ---------- General mobile readability ---------- */
 @media (max-width: 720px){
   /* Tiny uppercase eyebrows were 8–9px */
 :root:not(#_) .eyebrow, :root:not(#_) .aa-kicker{ font-size: 11px;}
 :root:not(#_) .aa-v10-section-head p, :root:not(#_) .aa-v10-stack-list p, :root:not(#_) .aa-v10-feature-card p{ font-size: 15px; line-height: 1.6;}
+
 
 
 
@@ -8176,7 +8140,9 @@ textarea{
 
 
 
+
 /* ---------- Desktop services dropdown ---------- */
+
 
 
 
@@ -8189,7 +8155,9 @@ textarea{
 
 
 
+
 /* Mobile menu direct links: older rules sized the inner text at ~9px */
+
 
 
 
@@ -8211,11 +8179,13 @@ textarea{
 
 
 
+
 /* Skip link (spec 25.2): first focusable element, visible on focus */
 :root:not(#_) .aa-skip-link{
   position: absolute; left: 16px; top: -100px; z-index: 1000; padding: 12px 18px; border-radius: 4px;
   background: var(--brand-accent); color: var(--brand-on-accent); font-weight: 600; text-decoration: none;}
 :root:not(#_) .aa-skip-link:focus{ top: 12px; outline: 2px solid var(--brand-paper); outline-offset: 2px;}
+
 
 
 
@@ -8233,7 +8203,9 @@ textarea{
 
 
 
+
 /* ===== audit-fixes.css ===== */
+
 
 
 
@@ -8246,10 +8218,12 @@ textarea{
 
 
 
+
 /* ---------- 1. A failed image must never leave a void or leak its alt text ---------- */
 :root:not(#_) :is(.aa-hero2-media, .aa-home-workshop-photo, .aa-v10-photo-frame, .aa-skip-card-media, .aa-skip-card figure){
   background-color: var(--brand-ink);}
 :root:not(#_) img{ color: transparent;}
+
 
 
 
@@ -8267,10 +8241,12 @@ textarea{
 
 
 
+
 /* ---------- 3. Homepage sections had zero vertical padding (content touched neighbours) ---------- */
 :root:not(#_) .aa-home .aa-v10-section:not(.aa-home-strip):not(.aa-home-band):not(.aa-v10-endcap){
   padding-top: clamp(64px, 8vw, 112px) !important;
   padding-bottom: clamp(64px, 8vw, 112px) !important;}
+
 
 
 
@@ -8288,6 +8264,7 @@ textarea{
 :root:not(#_) .aa-desktop-nav :is(a, button), :root:not(#_) .aa-header-phone span{ font-size: 11.5px;}
 :root:not(#_) .aa-mega-link span:first-child{ font-size: 10px;}
 :root:not(#_) .aa-mega-link small{ font-size: 10.5px;}
+
 
 
 
@@ -8312,7 +8289,9 @@ textarea{
 
 
 
+
 /* ===== polish.css ===== */
+
 
 
 
@@ -8327,10 +8306,12 @@ textarea{
 
 
 
+
 /* =====================================================================
    1. Mobile menu
    ===================================================================== */
 .aa-mnav{ display: none;}
+
 
 
 
@@ -8355,6 +8336,7 @@ textarea{
 .aa-menu-icon i:last-child{ top: 10px; width: 14px; left: auto; right: 0;}
 .aa-header.is-open .aa-menu-icon i:first-child{ top: 5px; transform: rotate(45deg);}
 .aa-header.is-open .aa-menu-icon i:last-child{ top: 5px; width: 20px; transform: rotate(-45deg);}
+
 
 
 
@@ -8418,6 +8400,7 @@ textarea{
 
 
 
+
   /* Services accordion */
 .aa-mnav-sub{ display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--aa-ease);}
 .aa-mnav-group.is-expanded .aa-mnav-sub{ grid-template-rows: 1fr;}
@@ -8434,6 +8417,7 @@ textarea{
 
 
 
+
   /* Staggered entrance */
 .aa-mnav-list > li{ opacity: 0; transform: translateY(18px);}
 .aa-header.is-open .aa-mnav-list > li{
@@ -8444,6 +8428,7 @@ textarea{
 .aa-header.is-open .aa-mnav-foot{
     opacity: 1; transform: none;
     transition: opacity 0.6s ease 0.5s, transform 0.7s var(--aa-ease) 0.5s;}
+
 
 
 
@@ -8471,9 +8456,11 @@ textarea{
 
 
 
+
   /* The floating quick bar and WhatsApp button must not sit on top of the open menu */
 .aa-header.is-open ~ .aa-mobile-actions,
   .aa-header.is-open ~ .aa-v10-whatsapp-float{ display: none;}}
+
 
 
 
@@ -8494,6 +8481,7 @@ textarea{
 
 
 
+
 /* =====================================================================
    3. About: the "MULTI-BRAND" card no longer breaks mid-word
    ===================================================================== */
@@ -8504,6 +8492,7 @@ textarea{
   overflow-wrap: normal;
   word-break: keep-all;
   hyphens: none;}
+
 
 
 
@@ -8519,6 +8508,7 @@ textarea{
 
 
 
+
 /* =====================================================================
    5. Inner pages + homepage sections: minimal, readable, consistent rhythm
    ===================================================================== */
@@ -8526,8 +8516,10 @@ textarea{
 
 
 
+
 /* Quieter hero chrome */
 :root:not(#_) .aa-inner-v10 :is(.creative-compass, .aa-v15-photo-index, .aa-v10-reference-note){ display: none;}
+
 
 
 
@@ -8551,9 +8543,11 @@ textarea{
 
 
 
+
 /* Hero heading and intro */
 :root:not(#_) .aa-inner-v10 .creative-heading h1{ text-wrap: balance;}
 :root:not(#_) .aa-inner-v10 .creative-heading p{ max-width: 46ch; line-height: 1.6;}
+
 
 
 
@@ -8574,11 +8568,13 @@ textarea{
 
 
 
+
 /* Photos: slow, quiet zoom on hover */
 :root:not(#_) .aa-inner-v10 :is(.aa-v10-photo-frame, .aa-v15-hero-photo-main) img,
 :root:not(#_) .aa-home :is(.aa-home-workshop-photo, .aa-skip-card-media) img{ transition: transform 1.2s var(--aa-ease);}
 @media (hover: hover){:root:not(#_) .aa-inner-v10 :is(.aa-v10-photo-frame, .aa-v15-hero-photo-main):hover img,
   :root:not(#_) .aa-home :is(.aa-home-workshop-photo, .aa-skip-card-media):hover img{ transform: scale(1.04);}}
+
 
 
 
@@ -8592,9 +8588,11 @@ textarea{
 
 
 
+
 /* FAQ: comfortable tap targets and readable answers */
 :root:not(#_) .aa-motion-faq button{ min-height: 64px;}
 :root:not(#_) .aa-motion-faq-answer p{ font-size: 15px; line-height: 1.65; max-width: 56ch;}
+
 
 
 
@@ -8606,16 +8604,15 @@ textarea{
 
 
 
+
 /* =====================================================================
    6. Visual rail (image tiles under the page hero) — replaces dead space with imagery
    ===================================================================== */
 :root:not(#_) .aa-visual-rail-section{ padding: clamp(28px, 4vw, 56px) 0 0; background: transparent;}
 .aa-visual-rail figure::after{ content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(var(--brand-ink-rgb) / 0.85), rgb(var(--brand-ink-rgb) / 0) 55%); pointer-events: none;}
 @media (hover: hover){.aa-visual-rail li:hover img{ transform: scale(1.05);}}
-@media (max-width: 900px){.aa-visual-rail{ display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px;}
-.aa-visual-rail::-webkit-scrollbar{ display: none;}
-.aa-visual-rail li{ flex: 0 0 80%; scroll-snap-align: start;}
-.aa-visual-rail figure{ aspect-ratio: 4 / 3.3;}}
+@media (max-width: 900px){.aa-visual-rail::-webkit-scrollbar{ display: none;}}
+
 
 
 
@@ -8628,10 +8625,12 @@ textarea{
 
 
 
+
 /* Inner-page rhythm: less dead space between sections */
 :root:not(#_) .aa-inner-v10 .aa-v10-section:not(.aa-v10-endcap){
   padding-top: clamp(52px, 7vw, 96px) !important;
   padding-bottom: clamp(52px, 7vw, 96px) !important;}
+
 
 
 
@@ -8644,6 +8643,7 @@ textarea{
     animation-timeline: view();
     animation-range: entry 0% entry 55%;}}
 @media (prefers-reduced-motion: reduce){:root:not(#_) .aa-inner-v10 :is(.aa-visual-rail li, .aa-v10-feature-card, .aa-v10-photo-frame, .aa-v10-section-head){ animation: none !important;}}
+
 
 
 
@@ -8669,6 +8669,7 @@ textarea{
 
 
 
+
 /* =====================================================================
    8. Service chooser: the stage shows the selected service instead of an empty panel
    ===================================================================== */
@@ -8679,8 +8680,10 @@ textarea{
 
 
 
+
 @keyframes aa-stage-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 0.5; transform: none; } }
-@media (prefers-reduced-motion: reduce){.aa-v13-service-stage-img{ animation: none;}}
+@media (prefers-reduced-motion: reduce){}
+
 
 
 
@@ -8694,9 +8697,11 @@ textarea{
 
 
 
+
 /* One cinematic grade for every photograph (overrides the legacy `filter:none!important`
    rules; identical at rest and on hover, so no existing transition is altered). */
 :root:not(#_) :is(main, .aa-header) img:not([src$=".svg"]){ filter: var(--brand-photo-grade) !important;}
+
 
 
 
@@ -8707,8 +8712,10 @@ textarea{
 
 
 
+
 /* Hero location strip: 38% white (3.6:1) raised to the secondary-on-dark tone */
 :root:not(#_) .aa-hero-v8-meta span{ color: rgb(var(--brand-paper-rgb) / 0.66);}
+
 
 
 
@@ -8721,7 +8728,9 @@ textarea{
 
 
 
+
 /* ===== motion.css ===== */
+
 
 
 
@@ -8732,12 +8741,15 @@ textarea{
 
 
 
+
 /* Homepage headline reveal. Runs from the first paint instead of after hydration, so the
    above-the-fold headline is never hidden while the JS bundle loads. */
 
 
 
+
 @keyframes aa-hero-line-in { from { transform: translateY(105%); } to { transform: none; } }
+
 
 
 
@@ -8751,9 +8763,10 @@ html[data-navigating] .aa-nav-progress{ animation: aa-nav-progress 8s cubic-bezi
 
 
 
+
 @keyframes aa-nav-progress { from { transform: scaleX(0); } 4% { transform: scaleX(.3); } to { transform: scaleX(.94); } }
-@media (prefers-reduced-motion: reduce){.aa-hero2-line > i{ animation: none;}
-html[data-navigating] .aa-nav-progress{ animation: aa-nav-progress-static 0s .15s both;}
+@media (prefers-reduced-motion: reduce){html[data-navigating] .aa-nav-progress{ animation: aa-nav-progress-static 0s .15s both;}
+
 
 
 
@@ -8762,7 +8775,9 @@ html[data-navigating] .aa-nav-progress{ animation: aa-nav-progress-static 0s .15
 
 
 
+
 /* ===== redesign.css ===== */
+
 
 
 
@@ -8771,6 +8786,7 @@ html[data-navigating] .aa-nav-progress{ animation: aa-nav-progress-static 0s .15
  * Solid, legible hero type; no outlined words; one place for the redesign's overrides.
  * Colours come from tokens.css only.
  */
+
 
 
 
@@ -8785,10 +8801,12 @@ html[data-navigating] .aa-nav-progress{ animation: aa-nav-progress-static 0s .15
 
 
 
+
 /* Keep the page inside the viewport width (no sideways scroll on narrow phones). */
 html,
 body{
   overflow-x: clip;}
+
 
 
 
@@ -8798,6 +8816,7 @@ body{
   .aa-hero2-line:nth-child(n) > i{
     animation: none !important;
     transform: none !important;}}
+
 
 
 
@@ -8882,6 +8901,7 @@ body{
 
 
 
+
 /* Section reveals: subtle fade and short rise, no blur, never below readable opacity.
    Replaces the legacy blur reveal in pro-upgrade.css. Content stays visible without animation. */
 @supports (animation-timeline: view()){.aa-view-reveal{
@@ -8892,11 +8912,13 @@ body{
 
 
 
+
   @keyframes aa-reveal-subtle {
     from { opacity: 0.55; transform: translate3d(0, 18px, 0); }
     to { opacity: 1; transform: none; }
   }}
 @media (prefers-reduced-motion: reduce){.aa-view-reveal{ animation: none !important;}}
+
 
 
 
@@ -8917,6 +8939,7 @@ body{
 
 
 
+
 /* Location: give the heading and address room to breathe; keep the arrival panel's icon and text apart. */
 .aa-location-copy h2{
   margin-bottom: 20px;}
@@ -8928,6 +8951,7 @@ body{
   margin-bottom: 0;
   vertical-align: -3px;
   margin-right: 6px;}
+
 
 
 
@@ -8946,11 +8970,13 @@ body{
 
 
 
+
 /* Mobile action bar: reserve space under the page so it never covers content or form controls. */
 @media (max-width: 760px){main#main{
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);}}
 @media (max-width: 760px){html{
     scroll-padding-bottom: 104px;}}
+
 
 
 
@@ -8999,10 +9025,12 @@ body{
 
 
 
+
 @keyframes aa-studio-settle {
   from { opacity: 0.55; transform: translate(-50%, 14px); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
+
 
 
 
@@ -9086,6 +9114,7 @@ body{
 
 
 
+
 /* Homepage-only header: transparent over the studio, rectangular white enquiry action. */
 body:has(.aa-studio-hero) .aa-header{
   background: transparent;
@@ -9097,6 +9126,7 @@ body:has(.aa-studio-hero) .aa-header-cta{
 body:has(.aa-studio-hero) .aa-header-cta:hover{
   background: #ffffff;
   color: #b94d20;}
+
 
 
 
@@ -9123,16 +9153,9 @@ body:has(.aa-studio-hero) .aa-header-cta:hover{
 
 
 
+
   /* Phones: vehicle and facts sit in normal flow, so nothing overlaps or hides behind the action bar. */
-.aa-studio-car{
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    width: 100%;
-    margin: 36px 0 0;
-    aspect-ratio: 4 / 3;
-    animation-name: aa-studio-settle-mobile;}
+
 
 
 
@@ -9146,10 +9169,7 @@ body:has(.aa-studio-hero) .aa-header-cta:hover{
     right: auto;
     bottom: auto;
     margin-top: 40px;
-    padding-bottom: 120px;}
-.aa-studio-shadow{
-    left: 10%;
-    right: 10%;}}
+    padding-bottom: 120px;}}
 @media (prefers-reduced-motion: reduce){.aa-studio-car,
   .aa-studio-title,
   .aa-studio-eyebrow{
@@ -9158,10 +9178,12 @@ body:has(.aa-studio-hero) .aa-header-cta:hover{
 
 
 
+
 /* Homepage header CTA: force dark text on the white action (legacy rules colour inner spans). */
 body:has(.aa-studio-hero) .aa-header-cta,
 body:has(.aa-studio-hero) .aa-header-cta *{
   color: #101010 !important;}
+
 
 
 
@@ -9193,12 +9215,14 @@ body:has(.aa-studio-hero) .aa-header-cta *{
 
 
 
+
 /* Service card number: plain text inside the card body (no image overlay). */
 .aa-svc-body .aa-svc-no{
   position: static;
   font-size: 12px;
   letter-spacing: 0.14em;
   color: #b94d20;}
+
 
 
 
@@ -9236,6 +9260,7 @@ body:has(.aa-studio-hero) .aa-header-cta *{
 
 
 
+
 /* Mega-menu preview is a text caption now (number and title of the hovered service). */
 .aa-mega-preview-text{
   position: relative;
@@ -9267,6 +9292,7 @@ body:has(.aa-studio-hero) .aa-header-cta *{
 
 
 
+
 /* No truncation: show full paragraphs and small text (no line clamps on inner pages). */
 .aa-inner-v10 p,
 .aa-inner-v10 small,
@@ -9276,6 +9302,7 @@ body:has(.aa-studio-hero) .aa-header-cta *{
   -webkit-box-orient: horizontal !important;
   display: block !important;
   overflow: visible !important;}
+
 
 
 
@@ -9310,10 +9337,12 @@ body:has(.aa-studio-hero) .aa-header-cta *{
 
 
 
+
 /* Page progress rail: decorative line only. Its PAGE / END labels are hidden because they
    sit on light and dark sections alike and cannot meet contrast on both. */
 .aa-page-progress > span{
   display: none;}
+
 
 
 
