@@ -4,13 +4,13 @@ import { ImmersiveHero } from "@/components/immersive/immersive-hero";
 import { ActionLink } from "@/components/ui/action-link";
 import { ServiceDirectory, type StackService } from "@/components/immersive/service-directory";
 import { ServiceDesk } from "@/components/immersive/service-desk";
-import { serviceCatalog } from "@/lib/service-catalog";
+import { serviceCatalog, serviceImage, serviceImageAlt } from "@/lib/service-catalog";
 import { businessFacts, directionsHref, landlineTel, phoneTel } from "@/lib/business-facts";
 import { HomeEndSections, HomeHelpBand, HomeMiddleSections } from "@/components/home-spec-sections";
 
 const services: StackService[] = serviceCatalog.map((service, index) => ({
   no: String(index + 1).padStart(2, "0"), meta: service.meta, title: service.title,
-  text: service.description, href: service.href,
+  text: service.description, href: service.href, image: serviceImage(service), imageAlt: serviceImageAlt(service),
 }));
 
 export function EditorialHome() {

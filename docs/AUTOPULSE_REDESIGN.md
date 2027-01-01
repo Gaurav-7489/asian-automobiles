@@ -15,7 +15,11 @@ The existing business-facts and service-catalogue sources remain authoritative. 
 - `app/styles/site.css`: opt-outs for the studio photographs and explicit typography variables to prevent the shared heading rules from compressing smaller hero text.
 - `public/images/studio/README.md`: exact reference-asset sources.
 
-The car has one short entrance on desktop. Phone scrolling stays native, with no parallax, wheel interception or looping animation. The images remain visible when motion is disabled. The mobile call, booking and directions actions use the existing contact destinations.
+The car uses small pointer-driven perspective and translation changes on fine-pointer devices, with a gentle zoom settling during the first part of a native scroll. The original image and aligned shadow stay together. Movement is scheduled only in response to events, pauses outside the viewport, and makes no React state updates per frame. Touch scrolling stays native. Reduced-motion users receive a static composition.
+
+The scrolled navigation uses a compact translucent backdrop with blur and saturation, keeping the page visible underneath. The expanded phone menu retains an opaque background. Browsers without backdrop-filter support receive a readable solid fallback.
+
+The six service cards now use the service-specific photographs already present in the repository. An intersection observer triggers a single masked image movement on entry; pointer hover adds a small image zoom. Card text stays in normal flow. Reduced motion disables both movements. The photographs illustrate the services and are not newly introduced claims about the actual workshop. The mobile call, booking and directions actions use the existing contact destinations.
 
 ## Local validation
 

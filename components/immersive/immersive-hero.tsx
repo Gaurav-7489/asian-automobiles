@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowDown, Phone } from "lucide-react";
 import { ActionLink } from "@/components/ui/action-link";
 import { businessFacts, phoneTel } from "@/lib/business-facts";
+import { StudioMotion } from "./studio-motion";
 
 /** The original studio, shadow and vehicle stay aligned as separate responsive layers. */
 export function ImmersiveHero() {
@@ -17,10 +18,10 @@ export function ImmersiveHero() {
             <span className="aa-ap-tagline">for every drive.</span>
           </h1>
         </div>
-        <div className="aa-ap-stage">
+        <StudioMotion>
           <Image src="/images/studio/studio-shadow.png" alt="" fill sizes="(max-width: 760px) 130vw, 1360px" quality={75} className="aa-ap-shadow" data-studio-layer="shadow" />
           <Image src="/images/studio/studio-car.png" alt="Dark graphite sedan in a softly lit studio" fill priority sizes="(max-width: 760px) 130vw, 1360px" quality={80} className="aa-ap-car" data-studio-layer="car" />
-        </div>
+        </StudioMotion>
         <div className="aa-ap-bottom aa-shell">
           <dl className="aa-ap-facts">
             <div><dt>Workshop</dt><dd>{businessFacts.positioning.businessType}</dd></div>

@@ -27,6 +27,19 @@ export function serviceImage(service: Service) {
   return `/images/photos/${service.photo}.jpg`;
 }
 
+export function serviceImageAlt(service: Service) {
+  const descriptions: Record<Service["photo"], string> = {
+    "oil-service": "Engine oil being poured into a car during maintenance",
+    "mechanical-repair": "A mechanic working with tools on an engine",
+    "engine-bay": "A technician inspecting a car's engine bay",
+    "wheel-alignment": "A technician working on a car wheel",
+    "tyre-care": "Tyres arranged for inspection and care",
+    "spare-parts": "Automotive parts organised on workshop shelves",
+    "body-care": "A car being cleaned by hand",
+  };
+  return descriptions[service.photo];
+}
+
 /** There is no booking system: every "book" action leads to the contact page enquiry. */
 export function bookingHref(id?: string) {
   const service = findService(id);
