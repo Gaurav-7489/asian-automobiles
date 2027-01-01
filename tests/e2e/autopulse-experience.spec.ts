@@ -8,7 +8,7 @@ test("the studio hero uses locally hosted reference assets and respects reduced 
   await expect(hero.locator('img[data-studio-layer="car"]')).toHaveAttribute("src", /studio-car\.png/);
   await expect(hero.locator('img[data-studio-layer="background"]')).toHaveAttribute("src", /studio-background\.jpg/);
   await expect(hero.locator(".aa-ap-car")).toHaveCSS("animation-name", "none");
-  await expect(hero.locator('a[href="tel:+919349002038"]')).toBeVisible();
+  await expect(page.locator('a[href="tel:+919349002038"]:visible')).toHaveCount(1);
   expect(await page.locator('img[src*="framerusercontent.com"]').count()).toBe(0);
   await hero.getByRole("link", { name: "Explore our services" }).click();
   await expect(page.locator(".aa-header")).toHaveClass(/is-scrolled/);
@@ -21,26 +21,18 @@ test("the studio hero uses locally hosted reference assets and respects reduced 
   await expect.poll(sectionOffset).toBeLessThanOrEqual(64);
 });
 
-test("the public service desk carries a real selected service into the enquiry", async ({ page }, testInfo) => {
+test("the public photo directory leads directly to the selected service", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  const scope = page.getByRole("region", { name: "Interactive service desk" });
-  if (testInfo.project.name === "mobile-chromium") {
-    await scope.getByRole("combobox", { name: "Choose a service", exact: true }).selectOption("car-ac-service");
-  } else {
-    const choice = scope.getByRole("button", { name: /Car AC services/ });
-    await choice.focus();
-    await page.keyboard.press("Space");
-    await expect(choice).toHaveAttribute("aria-pressed", "true");
-  }
-  const panel = scope.getByRole("region", { name: "Selected service" });
-  await expect(panel.getByRole("heading")).toHaveText("Car AC services");
-  await expect(panel.getByRole("link", { name: "Explore service" })).toHaveAttribute("href", "/services/car-ac-service/");
-  const enquiry = panel.getByRole("link", { name: "Start enquiry" });
-  await expect(enquiry).toHaveAttribute("href", "/contact/?service=car-ac-service#enquiry");
-  await expect(scope.locator('option[value="denting-painting"]')).toHaveCount(0);
-  await enquiry.click();
-  await expect(page).toHaveURL(/\/contact\/\?service=car-ac-service#enquiry$/);
-  await expect(page.locator("#enquiry")).toContainText("call the workshop");
+  const scope = page.getByRole("region", { name: "Service directory" });
+  await expect(scope.locator(".aa-svc-card")).toHaveCount(6);
+  const card = scope.locator(".aa-svc-card", { hasText: "Car AC services" });
+  await expect(card.locator("img")).toHaveCount(1);
+  await expect(card.getByRole("link", { name: "Explore service" })).toHaveAttribute("href", "/services/car-ac-service/");
+  await expect(scope.locator('a[href*="denting-painting"]')).toHaveCount(0);
+  await card.getByRole("link", { name: "Explore service" }).click();
+  await expect(page).toHaveURL(/\/services\/car-ac-service\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Car AC service and repair");
+  await expect(page.locator('main a[href*="/contact/"]')).toHaveCount(0);
 });
 
 test("the hero keeps useful information visible without horizontal overflow", async ({ page }) => {

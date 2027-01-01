@@ -2,62 +2,75 @@ import { expect, test } from "./fixtures";
 
 const route = "/services/car-service-maintenance/";
 
-test("service imagery: the car hero loads alongside the original booking details", async ({ page }) => {
+test("service imagery: the car hero loads without repeated booking panels", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(route, { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Car service and maintenance in Irinjalakuda");
   const image = page.locator(".aa-service-hero-media img");
   await expect(image).toHaveAttribute("src", /car-profile\.jpg/);
   await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0)).toBe(true);
-  await expect(page.locator(".aa-v10-hero-actions").getByRole("link", { name: "Call to book a service" })).toHaveAttribute("href", "tel:+919349002038");
+  await expect(page.locator(".aa-v10-hero-actions, .aa-v10-endcap, .aa-v10-service-connections")).toHaveCount(0);
+  await expect(page.locator('main a[href*="/contact/"]')).toHaveCount(0);
   await expect(page.locator(".aa-service-hero-media .aa-svc-photo")).toHaveCSS("animation-name", "none");
 });
 
-test("service imagery: each process choice shows its own related photo and description", async ({ page }) => {
+test("service imagery: all four process photos remain unobstructed with captions below", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(route, { waitUntil: "networkidle" });
-  const steps = page.getByRole("list", { name: "Service process steps" });
-  const preview = page.getByRole("region", { name: "Service process preview" });
+  const process = page.getByRole("group", { name: "Service process", exact: true });
   const scenes = [
-    ["Call or message us", "mechanic-inspection"],
     ["Bring your car in", "hero-workshop"],
-    ["Inspect and explain", "engine-bay"],
-    ["Service", "oil-service"],
-    ["Handover", "car-profile"],
+    ["Inspect & explain", "engine-bay"],
+    ["Carry out the service", "oil-service"],
+    ["Ready for handover", "car-profile"],
   ];
-  await expect(steps.getByRole("button")).toHaveCount(5);
-  for (let index = 0; index < scenes.length; index++) {
-    const [title, file] = scenes[index];
-    const button = steps.getByRole("button").nth(index);
-    await button.click();
-    await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(preview.getByRole("heading")).toHaveText(title);
-    const photo = preview.getByRole("img");
-    await expect(photo).toHaveCount(1);
-    await expect(photo).toHaveAttribute("src", new RegExp(`${file}\\.jpg`));
-    await expect.poll(() => photo.evaluate(img => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0)).toBe(true);
-    const duration = await preview.locator(".aa-process-scene.is-active").evaluate(el => parseFloat(getComputedStyle(el).transitionDuration));
-    expect(duration).toBeLessThanOrEqual(.001);
+  await expect(process.locator("figure")).toHaveCount(4);
+  for (const [index, [title, file]] of scenes.entries()) {
+    const card = process.locator("figure").nth(index);
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.getByRole("heading")).toHaveText(title);
+    const image = card.getByRole("img");
+    await expect(image).toHaveAttribute("src", new RegExp(`${file}\\.jpg`));
+    await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0)).toBe(true);
+    const geometry = await card.evaluate(el => {
+      const image = el.querySelector(".aa-photo-card-media")!.getBoundingClientRect();
+      const caption = el.querySelector("figcaption")!;
+      return { imageBottom: image.bottom, captionTop: caption.getBoundingClientRect().top, position: getComputedStyle(caption).position };
+    });
+    expect(geometry.captionTop).toBeGreaterThanOrEqual(geometry.imageBottom);
+    expect(geometry.position).toBe("static");
+    await expect(card.locator("figcaption p")).toHaveCount(0);
   }
+  // Service-specific questions stay available without expanding paragraphs by default.
+  const question = page.getByRole("button", { name: /How often should my car be serviced/ });
+  await expect(question).toHaveAttribute("aria-expanded", "false");
+  await question.click();
+  await expect(question).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".aa-motion-faq-answer")).toContainText("owner’s manual");
 });
 
-test("service imagery: photos and process choices fit narrow and wide screens", async ({ page }, testInfo) => {
+test("service imagery: every service has photos and fits narrow and wide screens", async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
   test.skip(testInfo.project.name !== "desktop-chromium", "The responsive matrix runs once");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const width of [320, 390, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto(route, { waitUntil: "networkidle" });
-    await page.evaluate(() => document.fonts.ready);
-    const issues = await page.evaluate(() => {
-      const results: string[] = [];
-      for (const element of document.querySelectorAll<HTMLElement>(".creative-heading, .aa-service-hero-media, .aa-photo-process, .aa-photo-process button, .aa-photo-process h3, .aa-photo-process p")) {
-        const box = element.getBoundingClientRect();
-        if (box.left < -1 || box.right > innerWidth + 1) results.push(`${element.className || element.tagName} extends outside the viewport`);
-        if (element.scrollWidth > element.clientWidth + 2) results.push(`${element.tagName} clips its contents`);
-      }
-      if (document.documentElement.scrollWidth > innerWidth) results.push("The page scrolls horizontally");
-      return results;
-    });
-    expect(issues, `Layout at ${width}px`).toEqual([]);
+  for (const path of [route, "/services/mechanical-repairs/", "/services/car-ac-service/", "/services/wheel-alignment-balancing/", "/services/tyre-care/", "/spare-parts/"]) {
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator(".aa-service-hero-media img")).toHaveCount(1);
+      expect(await page.locator(".aa-photo-card").count()).toBeGreaterThanOrEqual(2);
+      const issues = await page.evaluate(() => {
+        const results: string[] = [];
+        for (const el of document.querySelectorAll<HTMLElement>(".creative-heading, .aa-service-hero-media, .aa-photo-card, .aa-photo-card figcaption")) {
+          const box = el.getBoundingClientRect();
+          if (box.left < -1 || box.right > innerWidth + 1) results.push(`${el.className || el.tagName} extends outside the viewport`);
+          if (el.scrollWidth > el.clientWidth + 2) results.push(`${el.tagName} clips its contents`);
+        }
+        if (document.documentElement.scrollWidth > innerWidth) results.push("The page scrolls horizontally");
+        return results;
+      });
+      expect(issues, `${path} at ${width}px`).toEqual([]);
+    }
   }
 });

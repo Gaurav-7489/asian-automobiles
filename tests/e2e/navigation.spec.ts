@@ -10,7 +10,7 @@ const routes = [
   ["/services/car-ac-service/", "Car AC service and repair"],
   ["/services/wheel-alignment-balancing/", "Wheel alignment and balancing"],
   ["/services/tyre-care/", "Tyre care for safer driving"],
-  ["/spare-parts/", "Spare parts enquiry"],
+  ["/spare-parts/", "Spare parts for your car"],
   ["/contact/", "Contact and location"],
   ["/privacy-policy/", "Privacy Policy"],
 ] as const;
@@ -38,14 +38,14 @@ test("desktop journeys navigate client-side, and back/forward work", async ({ pa
   await expect(page).toHaveURL(/\/services\/$/);
   await expect(page.locator("h1")).toHaveText("Our car services");
 
-  await page.locator(".aa-v10-feature-card", { hasText: "Tyre care" }).click();
+  await page.locator(".aa-svc-card", { hasText: "Tyre care" }).getByRole("link", { name: "Explore service" }).click();
   await expect(page).toHaveURL(/\/services\/tyre-care\/$/);
   await expect(page.locator("h1")).toHaveText("Tyre care for safer driving");
 
   await nav.getByRole("button", { name: "Services", exact: true }).hover();
-  await page.locator(".aa-mega").getByRole("link", { name: /Spare parts enquiry/ }).click();
+  await page.locator(".aa-mega").getByRole("link", { name: /Spare parts/ }).click();
   await expect(page).toHaveURL(/\/spare-parts\/$/);
-  await expect(page.locator("h1")).toHaveText("Spare parts enquiry");
+  await expect(page.locator("h1")).toHaveText("Spare parts for your car");
 
   await page.getByRole("link", { name: /Book service/ }).first().click();
   await expect(page).toHaveURL(/\/contact\/#enquiry$/);
@@ -59,7 +59,7 @@ test("desktop journeys navigate client-side, and back/forward work", async ({ pa
   await expect(page.locator("h1")).toHaveText("Tyre care for safer driving");
   await page.goForward();
   await expect(page).toHaveURL(/\/spare-parts\/$/);
-  await expect(page.locator("h1")).toHaveText("Spare parts enquiry");
+  await expect(page.locator("h1")).toHaveText("Spare parts for your car");
   await expectSameDocument(page);
   await expect(page.locator("html")).not.toHaveAttribute("data-navigating", /.*/);
 });
@@ -118,7 +118,7 @@ test("internal links are prefetched so navigation is instant", async ({ page }, 
 
   // Warm navigation: from click until the new page's heading is on screen.
   const timings: number[] = [];
-  for (const [label, heading] of [["About", "About Asian Automobiles"], ["Spare Parts", "Spare parts enquiry"], ["Contact", "Contact and location"]] as const) {
+  for (const [label, heading] of [["About", "About Asian Automobiles"], ["Spare Parts", "Spare parts for your car"], ["Contact", "Contact and location"]] as const) {
     await page.waitForLoadState("networkidle");
     const start = Date.now();
     await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: label }).click();

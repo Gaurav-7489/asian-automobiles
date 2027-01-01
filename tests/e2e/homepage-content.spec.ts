@@ -19,13 +19,14 @@ test("homepage presents unique services and images with working destinations", a
   const counts = new Map<string, number>();
   for (const path of await imagePaths("img")) counts.set(path, (counts.get(path) ?? 0) + 1);
   expect([...counts].filter(([, n]) => n > 2), "Photo repeated on the homepage").toEqual([]);
-  // Some home sections are trimmed on phones by design, so check the links exist rather than visibility.
+  // Unique supporting stories remain accessible on every screen size.
   await expect(main.locator('a[href="/about/"]', { hasText: "More about us" })).toHaveCount(1);
   await expect(main.locator('a[href="/spare-parts/"]', { hasText: "Looking for a part?" })).toHaveCount(1);
-  await expect(main.locator('a[href="/contact/"]', { hasText: "Contact the workshop" })).toHaveCount(1);
-  if (await main.locator(".aa-home-workshop-grid").isVisible()) {
-    await main.locator(".aa-home-workshop-grid").screenshot({ path: testInfo.outputPath("homepage-workshop.png") });
-    await main.locator(".aa-location-grid").screenshot({ path: testInfo.outputPath("homepage-visit.png") });
+  await expect(main.locator('a[href*="/contact/"]')).toHaveCount(0);
+  await expect(main.locator(".aa-home-photo-feature")).toHaveCount(2);
+  for (const [index, feature] of (await main.locator(".aa-home-photo-feature").all()).entries()) {
+    await expect(feature).toBeVisible();
+    await feature.screenshot({ path: testInfo.outputPath(`homepage-photo-story-${index}.png`) });
   }
   const width = await page.evaluate(() => ({ content: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth }));
   expect(width.content).toBeLessThanOrEqual(width.viewport + 2);

@@ -10,7 +10,7 @@ const allServices = [
   { id: "wheel-alignment-balancing", title: "Wheel alignment & balancing", meta: "Steering / geometry", description: "Fix pulling, steering vibration and uneven tyre wear.", href: "/services/wheel-alignment-balancing/", mode: "service", photo: "wheel-alignment", related: ["tyre-care", "mechanical-repairs", "car-service-maintenance"], published: true },
   { id: "tyre-care", title: "Tyre care", meta: "Tread / pressure / wear", description: "Tyre checks, pressure and wear assessment, and tyre-related advice.", href: "/services/tyre-care/", mode: "service", photo: "tyre-care", related: ["wheel-alignment-balancing", "car-service-maintenance", "mechanical-repairs"], published: true },
   { id: "denting-painting", title: "Denting & painting", meta: "Panels / paint", description: "Dent, scratch and paint repair for everyday damage.", href: "/services/denting-painting/", mode: "quote", photo: "body-care", related: ["car-service-maintenance"], published: false },
-  { id: "spare-parts", title: "Spare parts enquiry", meta: "OEM / aftermarket", description: "Ask about genuine (OEM) and aftermarket parts for your car.", href: "/spare-parts/", mode: "parts", photo: "spare-parts", related: ["mechanical-repairs", "car-service-maintenance"], published: true },
+  { id: "spare-parts", title: "Spare parts", meta: "OEM / aftermarket", description: "Genuine (OEM) and aftermarket parts matched to your car.", href: "/spare-parts/", mode: "parts", photo: "spare-parts", related: ["mechanical-repairs", "car-service-maintenance"], published: true },
 ] as const;
 
 export type Service = (typeof allServices)[number];

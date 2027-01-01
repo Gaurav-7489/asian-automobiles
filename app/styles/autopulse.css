@@ -24,7 +24,7 @@
 .aa-ap-stage img { object-fit: contain; object-position: center; }
 .aa-ap-car { animation: aa-ap-settle 800ms cubic-bezier(.2,.7,.2,1) both; }
 .aa-ap-bottom { position: absolute; z-index: 3; inset: auto 0 26px; }
-.aa-ap-facts { display: grid; grid-template-columns: 1.4fr 1fr 1.4fr 1fr; gap: 24px; margin: 0; }
+.aa-ap-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; max-width: 680px; }
 .aa-ap-facts > div { min-width: 0; padding-right: 24px; border-right: 1px solid rgb(255 255 255 / .26); }
 .aa-ap-facts > div:last-child { padding-right: 0; border-right: 0; }
 .aa-ap-facts dt { margin-bottom: 8px; font-size: 13px; color: #f2f2f2; }
@@ -34,7 +34,7 @@
 .aa-ap-scroll svg { transition: transform 180ms ease; }
 .aa-ap-scroll:hover svg { transform: translateY(3px); }
 .aa-ap-intro.aa-section-dark { padding-block: 40px; border-bottom: 1px solid #ffffff24; }
-.aa-ap-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px 64px; }
+.aa-ap-intro-grid { display: block; }
 .aa-ap-intro-grid > p { margin: 0; max-width: 62ch; color: #e2e2e2; }
 .aa-ap-intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .aa-ap-home-header:not(.is-scrolled):not(.is-open) .aa-nav-main { background: transparent; box-shadow: none; border-color: rgb(255 255 255 / .15); }

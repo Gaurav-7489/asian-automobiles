@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { ArrowDown, Phone } from "lucide-react";
-import { ActionLink } from "@/components/ui/action-link";
-import { businessFacts, phoneTel } from "@/lib/business-facts";
+import { ArrowDown } from "lucide-react";
+import { businessFacts } from "@/lib/business-facts";
 import { StudioMotion } from "./studio-motion";
 
 /** The original studio, shadow and vehicle stay aligned as separate responsive layers. */
@@ -26,8 +25,6 @@ export function ImmersiveHero() {
           <dl className="aa-ap-facts">
             <div><dt>Workshop</dt><dd>{businessFacts.positioning.businessType}</dd></div>
             <div><dt>Location</dt><dd>{businessFacts.address.locality}, {businessFacts.address.region}</dd></div>
-            <div><dt>Hours</dt><dd>{businessFacts.hours}{businessFacts.sundayClosed ? "; Sunday closed" : ""}</dd></div>
-            <div><dt>Contact</dt><dd><a href={phoneTel}>{businessFacts.phones.primaryDisplay}</a></dd></div>
           </dl>
           <a className="aa-ap-scroll" href="#services"><span>Explore our services</span><ArrowDown size={16} /></a>
         </div>
@@ -38,10 +35,6 @@ export function ImmersiveHero() {
             Servicing, repairs, AC, wheel alignment, tyre care and spare parts for cars of many makes —
             from our workshop on Kattoor Road, {businessFacts.address.locality}.
           </p>
-          <div className="aa-ap-intro-actions">
-            <ActionLink href="/contact/#enquiry">Book service</ActionLink>
-            <ActionLink href={phoneTel} tone="ghost" icon={<Phone size={16} />}>Call the workshop</ActionLink>
-          </div>
         </div>
       </section>
     </>

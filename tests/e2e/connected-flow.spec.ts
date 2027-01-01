@@ -6,18 +6,19 @@ const services = [
   ["car-ac-service", "/services/car-ac-service/", "Car AC services"],
   ["wheel-alignment-balancing", "/services/wheel-alignment-balancing/", "Wheel alignment & balancing"],
   ["tyre-care", "/services/tyre-care/", "Tyre care"],
-  ["spare-parts", "/spare-parts/", "Spare parts enquiry"],
+  ["spare-parts", "/spare-parts/", "Spare parts"],
 ];
 
-test("service discovery links every published service to its page and the contact enquiry", async ({ page }) => {
+test("service discovery shows one photographic card per published service", async ({ page }) => {
   await page.goto("/services/", { waitUntil: "domcontentloaded" });
-  const board = page.locator(".aa-v13-service-board");
-  await expect(board.locator("button")).toHaveCount(services.length);
-  for (const [id, route, title] of services) {
-    await board.getByRole("button", { name: new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) }).click();
-    await expect(board.getByRole("link", { name: "Explore service" })).toHaveAttribute("href", route);
-    await expect(board.getByRole("link", { name: "Start enquiry" })).toHaveAttribute("href", `/contact/?service=${id}#enquiry`);
+  const directory = page.getByRole("region", { name: "Service directory" });
+  await expect(directory.locator(".aa-svc-card")).toHaveCount(services.length);
+  for (const [, route, title] of services) {
+    const card = directory.locator(".aa-svc-card").filter({ has: page.getByRole("heading", { name: title, exact: true }) });
+    await expect(card.locator("img")).toHaveCount(1);
+    await expect(card.getByRole("link", { name: "Explore service" })).toHaveAttribute("href", route);
   }
+  await expect(page.locator('main a[href*="/contact/"]')).toHaveCount(0);
 });
 
 test("unconfirmed WhatsApp number: no wa.me links anywhere, call fallback on contact", async ({ page }) => {
@@ -29,7 +30,7 @@ test("unconfirmed WhatsApp number: no wa.me links anywhere, call fallback on con
     }
   }
   await page.goto("/contact/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("#enquiry")).toContainText("call the workshop");
+  await expect(page.locator('#enquiry a[href="tel:+919349002038"]')).toBeVisible();
 });
 
 test("no unverified claims on any page", async ({ page }) => {

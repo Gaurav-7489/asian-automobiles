@@ -109,8 +109,8 @@ export type MotionFaqItem = {
   answer: string;
 };
 
-export function MotionFaq({ items }: { items: MotionFaqItem[] }) {
-  const [open, setOpen] = useState(0);
+export function MotionFaq({ items, defaultOpen = 0 }: { items: MotionFaqItem[]; defaultOpen?: number }) {
+  const [open, setOpen] = useState(defaultOpen);
   const reduceMotion = useReducedMotion();
 
   return (
