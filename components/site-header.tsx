@@ -126,7 +126,7 @@ export function SiteHeader() {
     <>
       <header
         ref={headerRef}
-        className={`aa-header aa-header-v4 aa-header-v5 ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "is-open" : ""} ${servicesOpen ? "is-services-open" : ""}`}
+        className={`aa-header aa-header-v4 aa-header-v5 ${innerPage ? "" : "aa-ap-home-header"} ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "is-open" : ""} ${servicesOpen ? "is-services-open" : ""}`}
       >
         <div className="aa-nav-main">
           <div className="aa-shell aa-header-inner">

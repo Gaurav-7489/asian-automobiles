@@ -8696,7 +8696,7 @@ textarea{
 
 /* One cinematic grade for every photograph (overrides the legacy `filter:none!important`
    rules; identical at rest and on hover, so no existing transition is altered). */
-:root:not(#_) :is(main, .aa-header) img:not([src$=".svg"]){ filter: var(--brand-photo-grade) !important;}
+:root:not(#_) :is(main, .aa-header) img:not([src$=".svg"]):not([data-studio-layer]){ filter: var(--brand-photo-grade) !important;}
 
 
 
@@ -9380,14 +9380,14 @@ body:has(.aa-studio-hero) .aa-header-cta *{
 
 /* No capitals, no heavy weights, no wide tracking */
 :root:not(#_) body :is(header, main, footer, nav) :is(a, b, strong, small, span, p, dt, dd, button, li, i, em, div) {
-  text-transform: none !important;
+  text-transform: var(--aa-text-transform, none) !important;
   letter-spacing: -.005em !important;
 }
 :root:not(#_) body :is(b, strong, small, .aa-v10-feature-meta span, .aa-v10-stack-list span, .aa-brand-mark) { font-weight: 500 !important; }
-:root:not(#_) main :is(h1, h2, h3) :is(span, em, b) { letter-spacing: inherit !important; font-weight: inherit; }
+:root:not(#_) main :is(h1, h2, h3) :is(span, em, b) { letter-spacing: var(--aa-inline-tracking, inherit) !important; font-weight: inherit; }
 
 /* Headings */
-:root:not(#_) main h1 { font-size: var(--t-page) !important; font-weight: 300 !important; letter-spacing: -.045em !important; line-height: 1.02 !important; }
+:root:not(#_) main h1 { font-size: var(--t-page) !important; font-weight: 300 !important; letter-spacing: var(--aa-heading-tracking, -.045em) !important; line-height: var(--aa-heading-line, 1.02) !important; }
 :root:not(#_) main h2:not(.aa-sr-only) { font-size: var(--t-section) !important; font-weight: 300 !important; letter-spacing: -.035em !important; line-height: 1.08 !important; text-wrap: balance; }
 :root:not(#_) main h3 { font-size: var(--t-card) !important; font-weight: 300 !important; letter-spacing: -.025em !important; line-height: 1.15 !important; }
 :root:not(#_) main h1.aa-studio-title { line-height: .9 !important; }

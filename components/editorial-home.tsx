@@ -3,9 +3,10 @@ import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
 import { ImmersiveHero } from "@/components/immersive/immersive-hero";
 import { ActionLink } from "@/components/ui/action-link";
 import { ServiceDirectory, type StackService } from "@/components/immersive/service-directory";
+import { ServiceDesk } from "@/components/immersive/service-desk";
 import { serviceCatalog } from "@/lib/service-catalog";
 import { businessFacts, directionsHref, landlineTel, phoneTel } from "@/lib/business-facts";
-import { HomeContactStrip, HomeEndSections, HomeHelpBand, HomeMiddleSections } from "@/components/home-spec-sections";
+import { HomeEndSections, HomeHelpBand, HomeMiddleSections } from "@/components/home-spec-sections";
 
 const services: StackService[] = serviceCatalog.map((service, index) => ({
   no: String(index + 1).padStart(2, "0"), meta: service.meta, title: service.title,
@@ -16,7 +17,20 @@ export function EditorialHome() {
   return (
     <main id="main" tabIndex={-1} className="aa-home aa-home-v3 aa-home-v8">
       <ImmersiveHero />
-      <HomeContactStrip />
+
+      <section id="services" className="aa-services-v3 aa-section" aria-label="Service directory">
+        <div className="aa-shell">
+          <div className="aa-section-head">
+            <div>
+              <span className="aa-kicker">What we do</span>
+              <h2>Everything your car needs.<br /><em>From one workshop.</em></h2>
+            </div>
+            <span className="aa-count">{services.length} services</span>
+          </div>
+          <ServiceDesk />
+          <ServiceDirectory services={services} />
+        </div>
+      </section>
 
       <section className="aa-proof-v3 aa-section-dark aa-workshop-story" aria-label="Workshop introduction">
         <div className="aa-shell aa-home-workshop-grid aa-split">
@@ -34,20 +48,6 @@ export function EditorialHome() {
       </section>
 
       <HomeHelpBand />
-
-      <section id="services" className="aa-services-v3 aa-section" aria-label="Service directory">
-        <div className="aa-shell">
-          <div className="aa-section-head">
-            <div>
-              <span className="aa-kicker">What we do</span>
-              <h2 className="aa-view-reveal">Everything your car needs.<br /><em>From one workshop.</em></h2>
-            </div>
-            <span className="aa-count">{services.length} services</span>
-          </div>
-          <ServiceDirectory services={services} />
-        </div>
-      </section>
-
 
       <HomeMiddleSections />
 
