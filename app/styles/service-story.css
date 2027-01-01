@@ -1,0 +1,38 @@
+/* Car-service imagery stays scoped to the illustrated hero and process. */
+.aa-service-hero { --t-page: clamp(2.5rem, 5.3vw, 4.75rem); }
+.aa-inner-v10 .aa-service-hero .aa-v10-hero-side { width: 100%; max-width: none; }
+.aa-service-hero-media { position: relative; width: 100%; aspect-ratio: 3 / 2; margin: 0; overflow: hidden; border: 1px solid #ffffff24; background: #202226; }
+.aa-service-hero-media img { object-fit: cover; transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) and (pointer: fine) {
+  .aa-service-hero-media:hover img { transform: scale(1.025); }
+}
+.aa-process-gallery { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.aa-process-scene { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 420ms ease; pointer-events: none; }
+.aa-process-scene.is-active { opacity: 1; }
+.aa-process-scene img { object-fit: cover; }
+.aa-process-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(0 0 0 / .06) 12%, rgb(0 0 0 / .12) 42%, rgb(0 0 0 / .6)); pointer-events: none; }
+.aa-photo-process .aa-blueprint-timeline-stage > article { background: rgb(16 16 16 / .85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+@media (min-width: 1101px) {
+  .aa-inner-v10 .aa-service-hero .aa-v10-hero-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) !important; gap: clamp(32px, 4vw, 56px) !important; }
+}
+@media (max-width: 1100px) {
+  .aa-service-hero .aa-v10-hero-side { align-items: flex-start; }
+  .aa-service-hero-media { aspect-ratio: 16 / 9; max-height: 480px; }
+  .aa-photo-process .aa-blueprint-timeline-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .aa-photo-process .aa-blueprint-timeline-nav button { min-height: 84px; grid-template-columns: 20px minmax(0, 1fr); padding: 14px 12px !important; }
+  .aa-photo-process .aa-blueprint-timeline-nav button b, .aa-photo-process .aa-blueprint-timeline-nav button > i { display: none; }
+}
+@media (max-width: 640px) {
+  .aa-service-hero-media { aspect-ratio: 3 / 2; }
+  .aa-photo-process .aa-blueprint-timeline-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .aa-photo-process .aa-blueprint-timeline-nav > li { display: block; grid-column: span 2; }
+  .aa-photo-process .aa-blueprint-timeline-nav > li:nth-last-child(-n + 2) { grid-column: span 3; }
+  .aa-photo-process .aa-blueprint-timeline-nav button { width: 100%; min-height: 64px; gap: 8px; padding: 12px 8px !important; }
+  .aa-photo-process .aa-blueprint-timeline-stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(240px, auto); min-height: 0; align-content: start; justify-content: normal; }
+  .aa-photo-process .aa-process-gallery { position: relative; inset: auto; grid-row: 1; width: 100%; aspect-ratio: 16 / 10; }
+  .aa-photo-process .aa-process-shade { display: none; }
+  .aa-photo-process .aa-blueprint-timeline-stage > article { grid-row: 2; min-width: 0; margin: 0; padding: 22px; border: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aa-process-scene, .aa-service-hero-media img { transition: none; transform: none !important; }
+}

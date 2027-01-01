@@ -23,6 +23,8 @@ The six service cards now use the service-specific photographs already present i
 
 ## Local validation
 
+The car-service page also includes an optional photographic hero and a five-scene service process. The image changes with the existing process selection, while the original instructions remain intact. On phones, compact process controls keep all five choices visible. Photographs load locally through the image optimiser; inactive process images are hidden from assistive technology. The image-led editorial direction references https://forgeautomotive.co.uk/ and uses the project's existing illustrative car and workshop photographs.
+
 Run `npm run typecheck`, `npm run build` and `npm run test:smoke`. The Playwright suite includes reference-image loading, reduced motion, keyboard and phone service selection, contact routing, mobile menu operation, colour contrast, security headers and the existing eleven-page responsive matrix.
 
 `package-lock.json` also restores missing optional platform dependency records required for a clean install. Existing locked package versions are unchanged; this change does not add an application dependency.

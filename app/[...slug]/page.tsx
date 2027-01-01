@@ -27,6 +27,7 @@ import { BlueprintTimeline, HoverStatRail, MotionFaq, ScrollRevealSection } from
 import { ContactEnquiryForm } from "@/components/immersive/contact-enquiry-form";
 import { ClimateConsole, PartsFinder, ServiceScanner, TyreTreadLab, WheelGeometryLab } from "@/components/immersive/page-specific-experiences";
 import { AboutTimeline, ServiceDecisionBoard } from "@/components/immersive/v13-page-experiences";
+import { carServiceHeroImage, carServiceSceneImages } from "@/lib/service-imagery";
 
 const explain = businessFacts.processConfirmed;
 
@@ -149,6 +150,7 @@ function CarService() {
     <Frame
       theme="service"
       serviceId="car-service-maintenance"
+      heroImage={carServiceHeroImage}
       eyebrow="Car service & maintenance"
       title="Car service and maintenance in Irinjalakuda"
       intro="Periodic servicing, oil and filter changes and thorough checks for cars of many makes — to keep your car reliable between journeys."
@@ -177,11 +179,11 @@ function CarService() {
           <SectionHead light eyebrow="How a service works with us" title="Call. Bring it in. Inspect. Service. Handover." />
           <BlueprintTimeline
             items={[
-              { no: "01", label: "Call", title: "Call or message us", text: "Tell us your car’s make, model, year and approximate kilometres. We’ll suggest a convenient time." },
-              { no: "02", label: "Visit", title: "Bring your car in", text: "Mention anything you’ve noticed, however small." },
-              { no: "03", label: "Inspect", title: explain ? "Inspect and explain" : "Inspection", text: explain ? "We check the car and agree the recommended work with you." : "We check the car against its service needs." },
-              { no: "04", label: "Service", title: "Service", text: "We carry out the agreed work." },
-              { no: "05", label: "Handover", title: "Handover", text: "We return the car and explain what was done." },
+              { no: "01", label: "Call", title: "Call or message us", text: "Tell us your car’s make, model, year and approximate kilometres. We’ll suggest a convenient time.", image: carServiceSceneImages.call },
+              { no: "02", label: "Visit", title: "Bring your car in", text: "Mention anything you’ve noticed, however small.", image: carServiceSceneImages.visit },
+              { no: "03", label: "Inspect", title: explain ? "Inspect and explain" : "Inspection", text: explain ? "We check the car and agree the recommended work with you." : "We check the car against its service needs.", image: carServiceSceneImages.inspect },
+              { no: "04", label: "Service", title: "Service", text: "We carry out the agreed work.", image: carServiceSceneImages.service },
+              { no: "05", label: "Handover", title: "Handover", text: "We return the car and explain what was done.", image: carServiceSceneImages.handover },
             ]}
           />
         </div>

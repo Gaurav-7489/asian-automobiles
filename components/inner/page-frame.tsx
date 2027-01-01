@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
 import { PageProgressRail } from "@/components/immersive/inner-page-experiences";
@@ -6,6 +7,8 @@ import { ServiceConnections } from "@/components/service-connections";
 import { CallButton, DirectionsButton } from "@/components/ui/action-link";
 import { JsonLd } from "@/components/ui/json-ld";
 import { siteUrl } from "@/lib/site";
+import type { StoryImage } from "@/lib/service-imagery";
+import { PhotoReveal } from "@/components/immersive/photo-reveal";
 
 export type PageTheme = "about" | "services" | "service" | "mechanical" | "privacy" | "ac" | "wheel" | "tyre" | "parts" | "contact";
 
@@ -43,6 +46,7 @@ export function Frame({
   actions,
   theme,
   serviceId,
+  heroImage,
   children,
 }: {
   eyebrow: string;
@@ -51,6 +55,7 @@ export function Frame({
   actions?: ReactNode;
   theme: PageTheme;
   serviceId?: string;
+  heroImage?: StoryImage;
   children: ReactNode;
 }) {
   const trail: Crumb[] = serviceId && serviceId !== "spare-parts"
@@ -59,7 +64,7 @@ export function Frame({
   return (
     <main id="main" tabIndex={-1} className={"creative-page immersive-page immersive-page-v9 aa-inner-v10 aa-v11-page theme-" + theme}>
       <PageProgressRail />
-      <section className="creative-head aa-v10-head">
+      <section className={`creative-head aa-v10-head${heroImage ? " aa-service-hero" : ""}`}>
         <div className="creative-head-grid" aria-hidden="true" />
         <div className="wrap creative-wrap aa-v10-hero-wrap">
           <Breadcrumbs trail={trail} />
@@ -70,6 +75,13 @@ export function Frame({
               {intro && <p>{intro}</p>}
             </div>
             <div className="aa-v10-hero-side aa-v11-hero-side">
+              {heroImage && (
+                <div className="aa-service-hero-media">
+                  <PhotoReveal>
+                    <Image src={heroImage.src} alt={heroImage.alt} fill priority quality={80} sizes="(max-width: 1100px) calc(100vw - 48px), 600px" style={{ objectPosition: heroImage.position }} />
+                  </PhotoReveal>
+                </div>
+              )}
               <div className="aa-v10-hero-actions">
                 {actions ?? (
                   <>
