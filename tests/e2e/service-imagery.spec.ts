@@ -39,10 +39,10 @@ test("service imagery: all four process photos remain unobstructed with captions
   await page.goto(route, { waitUntil: "networkidle" });
   const process = page.getByRole("group", { name: "Service process", exact: true });
   const scenes = [
-    ["Bring your car in", "hero-workshop"],
-    ["Inspect & explain", "engine-bay"],
-    ["Carry out the service", "oil-service"],
-    ["Ready for handover", "car-profile"],
+    ["Arrival", "hero-workshop"],
+    ["Inspection", "engine-bay"],
+    ["Service", "oil-service"],
+    ["Handover", "car-profile"],
   ];
   await expect(process.locator("figure")).toHaveCount(4);
   for (const [index, [title, file]] of scenes.entries()) {

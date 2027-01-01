@@ -18,7 +18,9 @@ import { ServiceDirectory } from "@/components/immersive/service-directory";
 import { carServiceHeroImage, carServiceSceneImages, type StoryImage } from "@/lib/service-imagery";
 
 const explain = businessFacts.processConfirmed;
-const photo = (file: string, alt: string, position?: string): StoryImage => ({ src: `/images/photos/${file}.jpg`, alt, position });
+const photo = (file: string, alt: string, position?: string): StoryImage => file === "engine-detail"
+  ? { src: "/images/showcase/engine-detail.webp", alt: "A close-up of the components and connections in a car engine", position, unoptimized: true }
+  : { src: `/images/photos/${file}.jpg`, alt, position };
 
 function PhotoSection({ eyebrow, title, items, dark = false, label = title }: {
   eyebrow: string; title: string; items: PhotoStory[]; dark?: boolean; label?: string;
@@ -67,17 +69,17 @@ function Services() {
 function CarService() {
   return (
     <Frame theme="service" serviceId="car-service-maintenance" heroImage={carServiceHeroImage} eyebrow="Car service & maintenance" title="Car service and maintenance in Irinjalakuda" intro="Oil, filters and preventive checks, guided by your car’s service schedule.">
-      <PhotoSection eyebrow="Service essentials" title="The details that keep your car moving." items={[
+      <PhotoSection eyebrow="Service essentials" title="Oil. Filters. Inspection." items={[
         { title: "Engine oil & filters", text: "Engine oil and oil filter replacement; air filter inspection or replacement.", image: carServiceSceneImages.service },
         { title: "Fluids & safety checks", text: "Fluid levels, brakes, tyres, battery and lights.", image: photo("engine-detail", "Close-up of components and belts in a car engine") },
         { title: "Vehicle inspection", text: "Checks for leaks, unusual noises and wear.", image: carServiceSceneImages.inspect },
         { title: "Preventive care", text: "Maintenance to suit your car’s age, condition and schedule.", image: carServiceSceneImages.call },
       ]} />
-      <PhotoSection dark eyebrow="From arrival to handover" title="A service, in four scenes." label="Service process" items={[
-        { title: "Bring your car in", image: carServiceSceneImages.visit },
-        { title: explain ? "Inspect & explain" : "Inspection", image: carServiceSceneImages.inspect },
-        { title: "Carry out the service", image: carServiceSceneImages.service },
-        { title: "Ready for handover", image: carServiceSceneImages.handover },
+      <PhotoSection dark eyebrow="The workshop" title="From arrival to handover." label="Service process" items={[
+        { title: "Arrival", image: carServiceSceneImages.visit },
+        { title: "Inspection", image: carServiceSceneImages.inspect },
+        { title: "Service", image: carServiceSceneImages.service },
+        { title: "Handover", image: carServiceSceneImages.handover },
       ]} />
       <FaqSection title="Service essentials, explained" items={[
         ["How often should my car be serviced?", "Follow the interval in your owner’s manual, based on kilometres or months, whichever comes first. Heavy traffic, short trips and dusty roads can mean more frequent checks."],
@@ -90,7 +92,7 @@ function CarService() {
 function Mechanical() {
   return (
     <Frame theme="mechanical" serviceId="mechanical-repairs" eyebrow="Mechanical repairs" title="Mechanical repairs for your car" intro="Diagnosis and repairs for brakes, clutch, suspension, steering and engine problems.">
-      <PhotoSection eyebrow="Repair work" title="Find the cause. Address the problem." items={[
+      <PhotoSection eyebrow="Repair work" title="Brakes. Clutch. Engine." items={[
         { title: "Brakes", text: "Pads, discs and related components when braking performance or noise changes.", image: photo("wheel-alignment", "A technician working at a car wheel") },
         { title: "Clutch", text: "Slipping, judder, heavy operation and clutch-related repairs.", image: photo("mechanical-repair", "A mechanic using tools on vehicle components") },
         { title: "Suspension & steering", text: "Shock absorbers, springs, bushes and links; steering play, heaviness or vibration.", image: photo("mechanic-inspection", "A technician examining a vehicle") },
@@ -98,7 +100,7 @@ function Mechanical() {
       ]} />
       <section className="aa-v10-section aa-v10-soft aa-v11-service-intake">
         <div className="wrap">
-          <SectionHead eyebrow="Explore the symptoms" title="What have you noticed?" copy="A guide to what to look for; a diagnosis needs an inspection." />
+          <SectionHead eyebrow="Mechanical repairs" title="Inspection & diagnosis." />
           <ServiceScanner />
           <p className="aa-photo-safety" role="note">If your brakes or steering feel unsafe, or a red warning light is on, avoid driving the car and seek advice first.</p>
         </div>
@@ -114,13 +116,13 @@ function Mechanical() {
 function AC() {
   return (
     <Frame theme="ac" serviceId="car-ac-service" eyebrow="Car AC services" title="Car AC service and repair" intro="Cooling checks, fault diagnosis and repairs to help your car’s AC work as it should.">
-      <PhotoSection eyebrow="AC care" title="Check the system. Restore the cooling." items={[
+      <PhotoSection eyebrow="AC care" title="AC inspection & repairs." items={[
         { title: "Performance & leak checks", text: "Check cooling performance and look for signs of leaks before a recharge.", image: photo("engine-bay", "A technician inspecting components under a car bonnet") },
         { title: "Recharge & repairs", text: "Gas recharge where required, compressor-related repairs and AC system maintenance.", image: photo("engine-detail", "A close-up of components in an engine bay") },
       ]} />
       <section className="aa-v10-section aa-v10-soft aa-v11-ac-console-section">
         <div className="wrap">
-          <SectionHead eyebrow="Explore the symptoms" title="How does the AC feel?" copy="Illustrative controls to explore common cooling symptoms." />
+          <SectionHead eyebrow="Air conditioning" title="Cooling performance." />
           <ClimateConsole />
         </div>
       </section>
@@ -136,13 +138,13 @@ function AC() {
 function Wheel() {
   return (
     <Frame theme="wheel" serviceId="wheel-alignment-balancing" eyebrow="Wheel alignment & balancing" title="Wheel alignment and balancing" intro="Checks for straight tracking, smooth steering and even tyre wear.">
-      <PhotoSection eyebrow="Two different checks" title="Direction. Rotation. Balance." items={[
+      <PhotoSection eyebrow="Two different checks" title="Steering, set straight." items={[
         { title: "Wheel alignment", text: "Corrects the wheel angles. Pulling, off-centre steering or uneven tyre wear can indicate a problem.", image: photo("wheel-alignment", "A technician checking a car wheel") },
         { title: "Wheel balancing", text: "Distributes weight evenly around the wheel and tyre. Vibration at speed can be a sign to check it.", image: photo("tyre-care", "Tyres arranged for inspection") },
       ]} />
       <section className="aa-v10-section aa-v10-soft aa-v11-wheel-lab-section">
         <div className="wrap">
-          <SectionHead eyebrow="Explore wheel geometry" title="Small angles. A different drive." />
+          <SectionHead eyebrow="Wheel care" title="Wheel geometry." />
           <WheelGeometryLab />
         </div>
       </section>
@@ -157,13 +159,13 @@ function Wheel() {
 function Tyres() {
   return (
     <Frame theme="tyre" serviceId="tyre-care" eyebrow="Tyre care" title="Tyre care for safer driving" intro="Tyre inspections, pressure checks and wear assessment for everyday driving and monsoon journeys.">
-      <PhotoSection eyebrow="Tyre checks" title="Read the tread. Check the condition." items={[
+      <PhotoSection eyebrow="Tyre checks" title="Tread. Pressure. Grip." items={[
         { title: "Tread & sidewalls", text: "Tread level with wear indicators needs attention. Cuts, cracks or bulges should be checked promptly.", image: photo("tyre-care", "Car tyres with visible tread patterns") },
         { title: "Pressure & wear", text: "Use the pressure on your car’s door sticker. Uneven wear can point to pressure, alignment or suspension issues.", image: photo("wheel-alignment", "A technician inspecting a wheel and tyre") },
       ]} />
       <section className="aa-v10-section aa-v10-paper aa-v11-tyre-lab-section">
         <div className="wrap">
-          <SectionHead eyebrow="Explore tyre wear" title="What the pattern can tell you." />
+          <SectionHead eyebrow="Tyre care" title="Tread & condition." />
           <TyreTreadLab />
         </div>
       </section>
@@ -185,7 +187,7 @@ function Parts() {
       ]} />
       <section className="aa-v10-section aa-v10-soft aa-v11-parts-finder-section">
         <div className="wrap">
-          <SectionHead eyebrow="Explore the categories" title="From filters to suspension." />
+          <SectionHead eyebrow="Spare parts" title="Parts categories." />
           <PartsFinder />
         </div>
       </section>

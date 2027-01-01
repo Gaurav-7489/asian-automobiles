@@ -79,7 +79,7 @@ export function Frame({
               <div className="aa-v10-hero-side aa-v11-hero-side">
                 <div className="aa-service-hero-media">
                   <PhotoReveal>
-                    <Image src={image.src} alt={image.alt} fill priority quality={80} sizes="(max-width: 1100px) calc(100vw - 48px), 600px" style={{ objectPosition: image.position }} />
+                    <Image src={image.src} alt={image.alt} fill priority unoptimized={image.src.startsWith("/images/showcase/")} quality={80} sizes="(max-width: 1100px) calc(100vw - 48px), 600px" style={{ objectPosition: image.position }} />
                   </PhotoReveal>
                 </div>
               </div>

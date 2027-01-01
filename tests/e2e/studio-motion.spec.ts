@@ -35,20 +35,26 @@ test("the scrolled header is frosted, compact and keeps the mobile menu opaque",
   }
 });
 
-test("pointer movement gently changes the car view and reduced motion stops it", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile-chromium", "The phone keeps native touch scrolling");
+test("the three reference cars respond to selection and respect reduced motion", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/", { waitUntil: "networkidle" });
-  const image = page.locator('img[data-studio-layer="car"]');
-  const stage = page.locator(".aa-ap-stage");
-  const before = (await image.boundingBox())!;
-  const bounds = (await stage.boundingBox())!;
-  await page.mouse.move(bounds.x + bounds.width * .72, bounds.y + bounds.height * .68);
-  await expect.poll(async () => Math.abs((await image.boundingBox())!.x - before.x)).toBeGreaterThan(1);
-  expect(Math.abs((await image.boundingBox())!.x - before.x)).toBeLessThan(25);
-  await expect(image).toHaveAttribute("src", /studio-car\.png/);
+  const stage = page.getByRole("group", { name: "Three-car showcase" });
+  await stage.scrollIntoViewIfNeeded();
+  const choices = stage.getByRole("button");
+  await expect(choices).toHaveCount(3);
+  for (let index = 0; index < 3; index++) {
+    await choices.nth(index).click();
+    await expect(choices.nth(index)).toHaveAttribute("aria-pressed", "true");
+    const image = choices.nth(index).locator("img");
+    await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0)).toBe(true);
+  }
+  if (testInfo.project.name === "desktop-chromium") {
+    const bounds = (await stage.boundingBox())!;
+    await page.mouse.move(bounds.x + bounds.width * .8, bounds.y + bounds.height * .5);
+    await expect.poll(() => stage.evaluate(element => element.style.getPropertyValue("--car-look-x"))).not.toBe("");
+  }
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".aa-ap-motion")).toHaveCSS("transform", "none");
+  for (const image of await stage.locator(".aa-car-image").all()) await expect(image).toHaveCSS("transform", "none");
 });
 
 test("all six service photographs load and remain still with reduced motion", async ({ page }) => {

@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { ImmersiveHero } from "@/components/immersive/immersive-hero";
+import { CarShowcase } from "@/components/immersive/car-showcase";
+import { FinishStudy } from "@/components/immersive/finish-study";
 import { ActionLink } from "@/components/ui/action-link";
 import { ServiceDirectory, type StackService } from "@/components/immersive/service-directory";
 import { PhotoReveal } from "@/components/immersive/photo-reveal";
@@ -14,26 +16,28 @@ const services: StackService[] = serviceCatalog.map((service, index) => ({
 
 export function EditorialHome() {
   return (
-    <main id="main" tabIndex={-1} className="aa-home aa-home-v3 aa-home-v8">
+    <main id="main" tabIndex={-1} className="aa-home aa-home-v3 aa-home-v8 aa-cinematic-home">
       <ImmersiveHero />
+      <CarShowcase />
 
       <section id="services" className="aa-services-v3 aa-section" aria-label="Service directory">
         <div className="aa-shell">
           <div className="aa-section-head">
             <div>
-              <span className="aa-kicker">What we do</span>
-              <h2>Everything your car needs.<br /><em>From one workshop.</em></h2>
+              <span className="aa-kicker">The workshop</span>
+              <h2>Service & repair.</h2>
             </div>
             <span className="aa-count">{services.length} services</span>
           </div>
           <ServiceDirectory services={services} />
         </div>
       </section>
+      <FinishStudy />
 
       <section className="aa-proof-v3 aa-section-dark aa-workshop-story" aria-label="Workshop introduction">
         <div className="aa-shell aa-home-photo-feature">
           <div className="aa-home-feature-media">
-            <PhotoReveal><Image src="/images/photos/service-area.jpg" alt="A bright workshop with several vehicle service bays" fill sizes="(max-width: 760px) calc(100vw - 40px), 55vw" quality={80} /></PhotoReveal>
+            <PhotoReveal><Image src="/images/showcase/car-workshop.webp" alt="A silver sedan inside a bright automotive workshop" fill unoptimized sizes="(max-width: 760px) calc(100vw - 40px), 55vw" quality={80} /></PhotoReveal>
           </div>
           <div className="aa-home-feature-copy">
             <span className="aa-kicker aa-kicker-light">About the workshop</span>
@@ -47,7 +51,7 @@ export function EditorialHome() {
       <section className="aa-home-parts aa-section" aria-label="Spare parts">
         <div className="aa-shell aa-home-photo-feature aa-home-photo-feature-reverse">
           <div className="aa-home-feature-media">
-            <PhotoReveal><Image src="/images/photos/spare-parts.jpg" alt="Automotive parts arranged on shelves" fill sizes="(max-width: 760px) calc(100vw - 40px), 55vw" quality={80} /></PhotoReveal>
+            <PhotoReveal><Image src="/images/showcase/parts-detail.webp" alt="Automotive components arranged on a workshop bench" fill unoptimized sizes="(max-width: 760px) calc(100vw - 40px), 55vw" quality={80} /></PhotoReveal>
           </div>
           <div className="aa-home-feature-copy">
             <span className="aa-kicker">OEM / aftermarket</span>

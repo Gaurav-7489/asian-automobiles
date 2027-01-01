@@ -24,10 +24,24 @@ export function findService(id?: string | null) {
 
 /** Local, colour-graded photo for a service (stock for now — swap files in /public/images/photos/). */
 export function serviceImage(service: Service) {
+  const referencePhotos: Partial<Record<Service["id"], string>> = {
+    "car-service-maintenance": "service-maintenance",
+    "mechanical-repairs": "engine-detail",
+    "car-ac-service": "ac-service",
+    "spare-parts": "parts-detail",
+  };
+  if (referencePhotos[service.id]) return `/images/showcase/${referencePhotos[service.id]}.webp`;
   return `/images/photos/${service.photo}.jpg`;
 }
 
 export function serviceImageAlt(service: Service) {
+  const referenceDescriptions: Partial<Record<Service["id"], string>> = {
+    "car-service-maintenance": "A silver car beside service filters and workshop tools",
+    "mechanical-repairs": "A detailed view of engine components, hoses and connections",
+    "car-ac-service": "Climate-service gauges beside the cabin of a silver car",
+    "spare-parts": "Automotive components arranged on a workshop bench",
+  };
+  if (referenceDescriptions[service.id]) return referenceDescriptions[service.id]!;
   const descriptions: Record<Service["photo"], string> = {
     "oil-service": "Engine oil being poured into a car during maintenance",
     "mechanical-repair": "A mechanic working with tools on an engine",
