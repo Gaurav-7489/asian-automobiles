@@ -2,6 +2,26 @@ import { expect, test } from "./fixtures";
 
 const route = "/services/car-service-maintenance/";
 
+test("arrival photo loads before scrolling even when its image conversion is unavailable", async ({ page }) => {
+  let conversionRequests = 0;
+  await page.route("**/_next/image/**", async request => {
+    if (new URL(request.request().url()).searchParams.get("url") === "/images/photos/hero-workshop.jpg") {
+      conversionRequests++;
+      await request.abort("failed");
+    } else {
+      await request.continue();
+    }
+  });
+  await page.goto(route, { waitUntil: "networkidle" });
+  const image = page.getByRole("group", { name: "Service process", exact: true }).locator("figure").first().locator("img");
+  await expect(image).toHaveAttribute("src", "/images/photos/hero-workshop.jpg");
+  await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0)).toBe(true);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  expect(conversionRequests).toBe(0);
+  await image.scrollIntoViewIfNeeded();
+  await expect(image).toBeInViewport();
+});
+
 test("service imagery: the car hero loads without repeated booking panels", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(route, { waitUntil: "networkidle" });

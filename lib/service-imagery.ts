@@ -1,5 +1,11 @@
 /** Illustrative project photographs; these are not records of customer jobs. */
-export type StoryImage = { src: string; alt: string; position?: string };
+export type StoryImage = {
+  src: string;
+  alt: string;
+  position?: string;
+  unoptimized?: boolean;
+  loading?: "eager" | "lazy";
+};
 
 export const carServiceHeroImage: StoryImage = {
   src: "/images/photos/car-profile.jpg",
@@ -16,6 +22,10 @@ export const carServiceSceneImages = {
     src: "/images/photos/hero-workshop.jpg",
     alt: "A car inside a workshop service bay",
     position: "right center",
+    // This JPEG is already only 127 KB. Load it before the visitor reaches the
+    // process section, without waiting for an on-demand image conversion.
+    unoptimized: true,
+    loading: "eager",
   },
   inspect: {
     src: "/images/photos/engine-bay.jpg",

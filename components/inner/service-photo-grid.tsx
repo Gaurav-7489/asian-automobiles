@@ -16,7 +16,7 @@ export function ServicePhotoGrid({ items, label }: { items: PhotoStory[]; label:
         <figure className="aa-photo-card" key={item.title}>
           <div className="aa-photo-card-media">
             <PhotoReveal>
-              <Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1100px) 46vw, 640px" quality={80} style={{ objectPosition: item.image.position }} />
+              <Image src={item.image.src} alt={item.image.alt} fill unoptimized={item.image.unoptimized} loading={item.image.loading ?? "lazy"} sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1100px) 46vw, 640px" quality={80} style={{ objectPosition: item.image.position }} />
             </PhotoReveal>
           </div>
           <figcaption>
