@@ -161,7 +161,7 @@ function Tyres() {
         { title: "Tread & sidewalls", text: "Tread level with wear indicators needs attention. Cuts, cracks or bulges should be checked promptly.", image: photo("tyre-care", "Car tyres with visible tread patterns") },
         { title: "Pressure & wear", text: "Use the pressure on your car’s door sticker. Uneven wear can point to pressure, alignment or suspension issues.", image: photo("wheel-alignment", "A technician inspecting a wheel and tyre") },
       ]} />
-      <section className="aa-v10-section aa-v10-soft aa-v11-tyre-lab-section">
+      <section className="aa-v10-section aa-v10-paper aa-v11-tyre-lab-section">
         <div className="wrap">
           <SectionHead eyebrow="Explore tyre wear" title="What the pattern can tell you." />
           <TyreTreadLab />
