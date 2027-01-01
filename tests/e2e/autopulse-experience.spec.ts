@@ -10,6 +10,15 @@ test("the studio hero uses locally hosted reference assets and respects reduced 
   await expect(hero.locator(".aa-ap-car")).toHaveCSS("animation-name", "none");
   await expect(hero.locator('a[href="tel:+919349002038"]')).toBeVisible();
   expect(await page.locator('img[src*="framerusercontent.com"]').count()).toBe(0);
+  await hero.getByRole("link", { name: "Explore our services" }).click();
+  await expect(page.locator(".aa-header")).toHaveClass(/is-scrolled/);
+  const sectionOffset = () => page.evaluate(() => {
+    const header = document.querySelector(".aa-header")!.getBoundingClientRect();
+    const services = document.querySelector("#services")!.getBoundingClientRect();
+    return services.top - header.bottom;
+  });
+  await expect.poll(sectionOffset).toBeGreaterThanOrEqual(0);
+  await expect.poll(sectionOffset).toBeLessThanOrEqual(64);
 });
 
 test("the public service desk carries a real selected service into the enquiry", async ({ page }, testInfo) => {
