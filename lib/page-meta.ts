@@ -1,48 +1,45 @@
-/**
- * Inner pages: URL key (path without slashes) → title and description.
- * Read by the catch-all route (metadata + static params) and the sitemap.
- */
+/** Inner pages: URL key → title and description. Read by the catch-all route and the sitemap. */
 export const pageMeta = {
   about: {
-    title: "About Asian Automobiles – Independent Car Workshop, Irinjalakuda",
-    description: "Asian Automobiles is an independent multi-brand car service centre on Kattoor Road, Irinjalakuda, for servicing, repairs and spare-parts help.",
+    title: "About Asian Automobiles – Car Workshop in Anna Nagar West, Chennai",
+    description: "Asian Automobiles is a car service workshop in Anna Nagar West Extension, Chennai, listed since 2009.",
   },
   services: {
-    title: "Car Services in Irinjalakuda – Servicing, Repairs, AC, Alignment – Asian Automobiles",
-    description: "Car servicing, mechanical repairs, AC service, wheel alignment and balancing, tyre care and spare-parts enquiries at Asian Automobiles, Irinjalakuda.",
+    title: "Car Services in Anna Nagar West, Chennai – Asian Automobiles",
+    description: "Car servicing, mechanical repairs, AC service, wheel alignment and balancing, tyre care and spare parts.",
   },
   "services/car-service-maintenance": {
-    title: "Car Service and Maintenance in Irinjalakuda – Asian Automobiles",
-    description: "Periodic car servicing, oil and filter changes and vehicle inspections for cars of many makes at Asian Automobiles, Kattoor Road, Irinjalakuda. Call to book.",
+    title: "Car Service and Maintenance in Anna Nagar West, Chennai – Asian Automobiles",
+    description: "Oil and filter changes, fluid checks and vehicle inspections. Open daily 9 AM – 9 PM.",
   },
   "services/mechanical-repairs": {
-    title: "Car Mechanical Repairs in Irinjalakuda – Brakes, Clutch, Suspension – Asian Automobiles",
-    description: "Diagnosis and repair of car brake, clutch, suspension, steering and engine problems at Asian Automobiles, Irinjalakuda. Describe the symptom and call the workshop.",
+    title: "Car Mechanical Repairs in Chennai – Brakes, Clutch, Suspension – Asian Automobiles",
+    description: "Diagnosis and repair of brake, clutch, suspension, steering and engine faults in Anna Nagar West, Chennai.",
   },
   "services/car-ac-service": {
-    title: "Car AC Service and Repair in Irinjalakuda – Asian Automobiles",
-    description: "Car AC not cooling? Asian Automobiles in Irinjalakuda checks AC performance, finds faults and handles gas recharge and compressor-related repairs.",
+    title: "Car AC Service in Anna Nagar West, Chennai – Asian Automobiles",
+    description: "Car AC cooling checks, leak inspection, gas recharge and compressor-related repairs.",
   },
   "services/wheel-alignment-balancing": {
-    title: "Wheel Alignment and Balancing in Irinjalakuda – Asian Automobiles",
-    description: "Car pulling to one side or steering wheel shaking? Asian Automobiles in Irinjalakuda offers wheel alignment, wheel balancing and tyre wear checks.",
+    title: "Wheel Alignment and Balancing in Chennai – Asian Automobiles",
+    description: "Wheel alignment, balancing and tyre wear checks for cars that pull or vibrate.",
   },
   "services/tyre-care": {
-    title: "Car Tyre Care and Checks in Irinjalakuda – Asian Automobiles",
-    description: "Tyre inspection, pressure checks and wear assessment at Asian Automobiles, Irinjalakuda. Keep your car safe on Kerala roads, in every season.",
+    title: "Car Tyre Care in Anna Nagar West, Chennai – Asian Automobiles",
+    description: "Tyre tread, pressure and wear checks in Anna Nagar West Extension, Chennai.",
   },
   "spare-parts": {
-    title: "Car Spare Parts Enquiry in Irinjalakuda – OEM and Aftermarket – Asian Automobiles",
-    description: "Looking for a car part? Send Asian Automobiles your car’s make, model, year and the part you need. We’ll check genuine (OEM) and aftermarket options.",
+    title: "Car Spare Parts in Anna Nagar West, Chennai – Asian Automobiles",
+    description: "Genuine (OEM) and aftermarket car parts matched to your make, model, year and variant.",
   },
   contact: {
-    title: "Contact Asian Automobiles – Kattoor Road, Irinjalakuda",
-    description: "Call or visit Asian Automobiles at V/526, Irinjalakuda Kattoor Rd, near Government Rest House, Irinjalakuda. Address, directions and working hours.",
+    title: "Contact Asian Automobiles – Anna Nagar West Extension, Chennai",
+    description: "Shop No. 6/16, Round Building, Collector Nagar, opposite Hotel Sangam. Open daily 9 AM – 9 PM.",
   },
   "privacy-policy": {
     title: "Privacy Policy – Asian Automobiles",
-    description: "How Asian Automobiles collects, uses and protects the information you share through this website.",
+    description: "How Asian Automobiles handles the information you share when you contact the workshop.",
   },
-} as const satisfies Record<string, { title: string; description: string }>;
+} as const;
 
 export type PageKey = keyof typeof pageMeta;

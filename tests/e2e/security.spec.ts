@@ -91,7 +91,7 @@ test("external links open safely and contact links use expected protocols", asyn
       href: a.getAttribute("href")!, target: a.getAttribute("target"), rel: a.getAttribute("rel") ?? "",
     })));
     for (const link of links) {
-      expect(link.href, path).toMatch(/^(\/|#|tel:\+\d+$|mailto:[^@\s]+@[^@\s]+|https:\/\/(www\.google\.com\/maps|wa\.me)\/)/);
+      expect(link.href, path).toMatch(/^(\/|#|tel:0\d{10}$|mailto:[^@\s]+@[^@\s]+|https:\/\/(www\.google\.com\/maps|wa\.me)\/)/);
       if (link.target === "_blank") expect(link.rel, `${path} ${link.href}`).toContain("noopener");
     }
   }

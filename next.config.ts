@@ -45,10 +45,10 @@ const nextConfig: NextConfig = {
     // Only the site's own photos can be optimised: no remote hosts, no arbitrary local files,
     // and a fixed set of qualities so the optimiser cannot be used to mint endless variants.
     localPatterns: [{ pathname: "/images/**", search: "" }],
-    qualities: [66, 68, 72, 74, 75, 76, 80],
+    qualities: [75, 82],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 604800,
-    deviceSizes: [360, 640, 768, 1024, 1280, 1536, 1920],
+    deviceSizes: [360, 640, 768, 1024, 1280, 1536, 1920, 2400],
     imageSizes: [32, 48, 64, 96, 128, 256, 384],
   },
   async headers() {

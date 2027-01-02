@@ -1,77 +1,50 @@
 /**
- * Public business facts for Asian Automobiles.
+ * Public business facts for Asian Automobiles, Chennai.
  *
- * SOURCE OF TRUTH: Asian Automobiles – Website Development Specification v1.0 (Nov 2026).
- * Only the business name, category, street and "not a dealership" positioning are confirmed.
- * Everything else is provisional or unknown until the owner signs it off
- * (see docs/OWNER_CHECKLIST.md). Change a flag here and the whole site follows.
+ * Source: the Justdial listing supplied by the owner, observed 2 January 2027:
+ * https://www.justdial.com/Chennai/Asian-Automobiles-Opposite-Hotel-Sangam-Anna-Nagar-West-Extension/044PXX44-XX44-110927112642-X7R1_BZDET
+ * The six published services come from the owner, not from the listing's categories.
  */
 
 export const businessFacts = {
   name: "Asian Automobiles",
-  description:
-    "An independent, multi-brand car service centre in Irinjalakuda for servicing, repairs and spare-parts enquiries.",
+  description: "Car servicing, mechanical repairs, AC service, wheel alignment, tyre care and spare parts in Anna Nagar West Extension, Chennai.",
   address: {
-    // Matches the verified Google Business Profile exactly (spec 23.6 – NAP consistency).
-    // Source: Google Business Profile listing supplied by the owner, Nov 2026.
-    buildingNumber: "V/526",
-    street: "V/526, Irinjalakuda Kattoor Rd",
-    landmark: "Near Government Rest House / Canara Bank",
-    locality: "Irinjalakuda",
-    district: "Thrissur",
-    postalCode: "680121",
-    region: "Kerala",
+    street: "Shop No. 6/16, Round Building, Collector Nagar",
+    landmark: "Opposite Hotel Sangam",
+    area: "Anna Nagar West Extension",
+    city: "Chennai",
+    region: "Tamil Nadu",
+    postalCode: "600101",
     country: "India",
-    full: "V/526, Irinjalakuda Kattoor Rd, Irinjalakuda, Kerala 680121",
-    plusCode: "9623+V8 Irinjalakuda, Kerala",
+    full: "Shop No. 6/16, Round Building, Collector Nagar, opposite Hotel Sangam, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India",
   },
-  /** Reported as 1996 – shown only when the owner confirms it. */
-  establishedYear: 1996,
-  establishedConfirmed: false,
-  phones: {
-    primaryDisplay: "+91 93490 02038",
-    primaryHref: "+919349002038",
-    landlineDisplay: "0480 2828167",
-    landlineHref: "+914802828167",
-    /** WhatsApp number is unknown. It must not default to the mobile number. */
-    whatsappDisplay: "",
-    whatsappHref: "",
+  establishedYear: 2009,
+  phone: {
+    /** Directory-displayed number (Justdial "Show Number"), not independently verified as owner-direct. */
+    display: "079471 28107",
+    href: "07947128107",
   },
-  email: "asianautogarage@gmail.com",
-  /** Opening time (9 AM) and Sunday closure match the Google Business Profile; closing time 7 PM is still as reported. */
-  hours: "Monday – Saturday, 9:00 AM – 7:00 PM",
-  sundayClosed: true,
-  /** Process wording ("we explain before we work") – owner to confirm (M18). */
-  processConfirmed: true,
-  positioning: {
-    businessType: "Independent multi-brand car service centre",
-    pillars: ["Service & repair", "Spare-parts enquiries"],
-  },
-  serviceArea: [
-    "Kattoor", "Edathirinji", "Karalam", "Porathissery", "Madayikonam", "Nadavaramba",
-    "Chelur", "Kizhuthani", "Thanissery", "Pullur", "Karuvannur", "Vellangallur",
-  ],
+  /** Not verified for this location. Actions stay hidden while these are empty. */
+  whatsapp: "",
+  email: "",
+  hours: "Monday – Sunday, 9:00 AM – 9:00 PM",
+  hoursShort: "Open daily, 9 AM – 9 PM",
+  payment: "Cash and UPI",
 } as const;
 
-/** `tel:` links for the call buttons, built once from the verified numbers. */
-export const phoneTel = "tel:" + businessFacts.phones.primaryHref;
-export const landlineTel = "tel:" + businessFacts.phones.landlineHref;
+export const phoneTel = "tel:" + businessFacts.phone.href;
 
-/** WhatsApp buttons and the enquiry form render only once a number is confirmed. */
-export const whatsappEnabled = /^\d{8,15}$/.test(businessFacts.phones.whatsappHref);
+export const whatsappEnabled = /^\d{8,15}$/.test(businessFacts.whatsapp);
 
-/** The single place a wa.me URL is built; the message is always URL-encoded. */
+/** The single place a wa.me URL is built. Returns null until a number is confirmed. */
 export function whatsappLink(message: string): string | null {
-  if (!whatsappEnabled) return null;
-  return "https://wa.me/" + businessFacts.phones.whatsappHref + "?text=" + encodeURIComponent(message);
+  return whatsappEnabled ? "https://wa.me/" + businessFacts.whatsapp + "?text=" + encodeURIComponent(message) : null;
 }
 
 const mapsQuery = businessFacts.name + ", " + businessFacts.address.full;
 
-/** Opens the Business Profile location in Google Maps (app on mobile). */
 export const directionsHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapsQuery);
 
-/** Keyless embed of the same listing; loaded only after the visitor presses "Show map" (spec 21.3). */
+/** Keyless embed, loaded only after the visitor presses "Show map". */
 export const mapsEmbedSrc = "https://www.google.com/maps?q=" + encodeURIComponent(mapsQuery) + "&output=embed";
-
-export type LeadMode = "service" | "quote" | "parts";

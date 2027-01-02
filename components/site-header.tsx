@@ -1,347 +1,125 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CalendarDays,
-  ChevronDown,
-  MapPin,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, MapPin, Menu, Phone, X } from "lucide-react";
 import { serviceCatalog } from "@/lib/service-catalog";
-import { businessFacts, directionsHref, phoneTel, whatsappEnabled, whatsappLink } from "@/lib/business-facts";
+import { businessFacts, directionsHref, phoneTel } from "@/lib/business-facts";
 
-const serviceLinks = serviceCatalog.map((service) => [service.title, service.href, service.meta]);
-
-// Spec 6.2: About · Services ▾ · Spare Parts · Contact
-const navLinks = [
+const pages = [
   ["About", "/about/"],
-  ["Spare Parts", "/spare-parts/"],
   ["Contact", "/contact/"],
-];
+] as const;
 
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [mobileGroup, setMobileGroup] = useState<"services" | null>(null);
-  const headerRef = useRef<HTMLElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLElement>(null);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
-
-  const openServices = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setServicesOpen(true);
-  };
-
-  const scheduleServicesClose = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setServicesOpen(false), 260);
-  };
+  const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [services, setServices] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    let previous = false;
-    const onScroll = () => {
-      const next = window.scrollY > 18;
-      if (next !== previous) {
-        previous = next;
-        setScrolled(next);
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setMenuOpen(false);
-    setMobileGroup(null);
-    setServicesOpen(false);
-  }, [pathname]);
+  useEffect(() => { setMenu(false); setServices(false); }, [pathname]);
 
   useEffect(() => {
-    if (!menuOpen) return;
-    const previousBodyOverflow = document.body.style.overflow;
-    const previousHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    panelRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
-    const onTab = (event: KeyboardEvent) => {
-      if (event.key !== "Tab") return;
-      const controls = Array.from(headerRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? [])
-        .filter((element) => !element.closest("[inert]") && element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden");
-      const first = controls[0];
-      const last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    };
-    const onResize = () => {
-      if (window.innerWidth > 1320) setMenuOpen(false);
-    };
-    document.addEventListener("keydown", onTab);
-    window.addEventListener("resize", onResize);
-
-    return () => {
-      document.removeEventListener("keydown", onTab);
-      window.removeEventListener("resize", onResize);
-      document.body.style.overflow = previousBodyOverflow;
-      document.documentElement.style.overflow = previousHtmlOverflow;
-    };
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
+    if (!menu && !services) return;
+    const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        if (menuOpen) {
-          setMenuOpen(false);
-          menuButtonRef.current?.focus();
-        }
-        setServicesOpen(false);
+        if (menu) toggle.current?.focus();
+        else header.current?.querySelector<HTMLButtonElement>(".nav-services > button")?.focus();
+        setMenu(false);
+        setServices(false);
+        return;
       }
+      if (event.key !== "Tab" || !menu) return;
+      // Keep focus inside the header while the full-screen menu is open.
+      const items = [...header.current!.querySelectorAll<HTMLElement>("a[href], button")].filter((el) => el.getClientRects().length > 0);
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     };
-    window.addEventListener("keydown", onKeyDown);
+    const onOutside = (event: PointerEvent) => { if (!header.current?.contains(event.target as Node)) setServices(false); };
+    const wide = matchMedia("(min-width: 900px)");
+    const onWide = () => { if (wide.matches) setMenu(false); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onOutside);
+    wide.addEventListener("change", onWide);
+    document.documentElement.style.overflow = menu ? "hidden" : "";
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      if (closeTimer.current) clearTimeout(closeTimer.current);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onOutside);
+      wide.removeEventListener("change", onWide);
+      document.documentElement.style.overflow = "";
     };
-  }, [menuOpen]);
+  }, [menu, services]);
 
-  const servicesActive =
-    pathname.startsWith("/services") || pathname.startsWith("/spare-parts");
-  const innerPage = pathname !== "/";
-  const whatsappHref = whatsappLink("Hello Asian Automobiles, I'd like to ask about my car. Make/model: … Problem: …");
+  const current = (href: string) => (pathname === href ? ("page" as const) : undefined);
+  const close = () => { setMenu(false); setServices(false); };
 
   return (
-    <>
-      <header
-        ref={headerRef}
-        className={`aa-header aa-header-v4 aa-header-v5 ${innerPage ? "" : "aa-ap-home-header"} ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "is-open" : ""} ${servicesOpen ? "is-services-open" : ""}`}
-      >
-        <div className="aa-nav-main">
-          <div className="aa-shell aa-header-inner">
-            <Link href="/" className="aa-brand">
-              <span className="aa-brand-mark" aria-hidden="true">AA</span>
-              <span className="aa-brand-name">
-                <b>Asian Automobiles</b>
-                <small>{businessFacts.address.locality} · {businessFacts.address.region}</small>
-              </span>
-            </Link>
+    <header ref={header} className={`site-header${scrolled ? " is-scrolled" : ""}${menu ? " is-open" : ""}`}>
+      <div className="header-bar shell">
+        <Link href="/" className="brand" onClick={close}>
+          <span className="brand-mark" aria-hidden="true">AA</span>
+          <span><b>Asian Automobiles</b><small>Anna Nagar West · {businessFacts.address.city}</small></span>
+        </Link>
 
-            <nav className="aa-desktop-nav aa-desktop-nav-v4" aria-label="Primary navigation">
-              <div
-                className="aa-nav-services"
-                onPointerEnter={openServices}
-                onPointerLeave={scheduleServicesClose}
-                onFocusCapture={openServices}
-                onBlurCapture={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                    scheduleServicesClose();
-                  }
-                }}
-              >
-                <button
-                  type="button"
-                  className={servicesActive ? "is-active" : ""}
-                  aria-expanded={servicesOpen}
-                  aria-controls="aa-service-mega-menu"
-                  onClick={openServices}
-                >
-                  <span>Services</span> <ChevronDown size={14} />
-                </button>
-
-                <div
-                  className="aa-mega-bridge"
-                  aria-hidden="true"
-                  onPointerEnter={openServices}
-                />
-
-                <div
-                  className="aa-mega"
-                  id="aa-service-mega-menu"
-                  onPointerEnter={openServices}
-                  onPointerLeave={scheduleServicesClose}
-                >
-                  <div className="aa-mega-top">
-                    <div>
-                      <span>Service directory</span>
-                      <strong>What does the car need?</strong>
-                      <small>Pick the closest match. We’ll take it from there.</small>
-                    </div>
-                    <Link href="/services/">
-                      View all services <ArrowUpRight size={14} />
-                    </Link>
-                  </div>
-
-                  <div className="aa-mega-body">
-                    <div className="aa-mega-grid">
-                      {serviceLinks.map(([label, href, meta], index) => (
-                        <Link
-                          href={href}
-                          key={href}
-                          className="aa-mega-link"
-                        >
-                          <span>0{index + 1}</span>
-                          <div>
-                            <b>{label}</b>
-                            <small>{meta}</small>
-                          </div>
-                          <ArrowUpRight size={16} />
-                        </Link>
-                      ))}
-                      <Link href="/contact/#enquiry" className="aa-mega-book">
-                        <CalendarDays size={19} />
-                        <div>
-                          <span>Ready to start?</span>
-                          <b>Book a service</b>
-                        </div>
-                        <ArrowRight size={18} />
-                      </Link>
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-
-              {navLinks.map(([label, href]) => {
-                const active = pathname === href || pathname.startsWith(href);
-                return (
-                  <Link
-                    key={href}
-                    href={href}
-                    className={active ? "is-active" : ""}
-                  >
-                    {label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="aa-header-actions">
-              <a href={phoneTel} className="aa-header-phone">
-                <Phone size={14} />
-                <span>Call workshop</span>
-              </a>
-              <Link href="/contact/#enquiry" className="aa-header-cta">
-                <span>Book service</span> <ArrowUpRight size={15} />
-              </Link>
-              <button
-                ref={menuButtonRef}
-                type="button"
-                className="aa-menu-button"
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={menuOpen}
-                aria-controls="aa-mobile-navigation"
-                onClick={() => setMenuOpen((value) => !value)}
-              >
-                <span className="aa-menu-icon" aria-hidden="true"><i /><i /></span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <nav
-          ref={panelRef}
-          id="aa-mobile-navigation"
-          className="aa-mnav"
-          aria-label="Expanded navigation"
-          inert={!menuOpen}
-          onClick={(event) => {
-            if ((event.target as HTMLElement).closest("a")) {
-              setMenuOpen(false);
-              setMobileGroup(null);
-            }
-          }}
-        >
-          <div className="aa-mnav-inner">
-            <ol className="aa-mnav-list">
-              <li style={{ "--i": 0 } as React.CSSProperties}>
-                <Link href="/" className="aa-mnav-link" aria-current={pathname === "/" ? "page" : undefined}>
-                  <i>01</i><span>Home</span><ArrowUpRight size={20} />
-                </Link>
-              </li>
-              <li style={{ "--i": 1 } as React.CSSProperties} className={`aa-mnav-group ${mobileGroup === "services" ? "is-expanded" : ""}`}>
-                <button
-                  type="button"
-                  className="aa-mnav-link"
-                  id="aa-menu-services-toggle"
-                  aria-expanded={mobileGroup === "services"}
-                  aria-controls="aa-menu-services-links"
-                  onClick={() => setMobileGroup(mobileGroup === "services" ? null : "services")}
-                >
-                  <i>02</i><span>Services</span><ChevronDown size={20} />
-                </button>
-                <div className="aa-mnav-sub" inert={mobileGroup !== "services"}>
-                  <div>
-                    <ul id="aa-menu-services-links" aria-labelledby="aa-menu-services-toggle">
-                      {serviceLinks.map(([label, href], n) => (
-                        <li key={href}>
-                          <Link href={href} aria-current={pathname === href ? "page" : undefined}>
-                            <i>{String(n + 1).padStart(2, "0")}</i><span>{label}</span>
-                          </Link>
-                        </li>
-                      ))}
-                      <li>
-                        <Link href="/services/" aria-current={pathname === "/services/" ? "page" : undefined}>
-                          <i>—</i><span>All services</span>
-                        </Link>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-              {navLinks.map(([label, href], n) => (
-                <li key={href} style={{ "--i": n + 2 } as React.CSSProperties}>
-                  <Link href={href} className="aa-mnav-link" aria-current={pathname === href ? "page" : undefined}>
-                    <i>{String(n + 3).padStart(2, "0")}</i><span>{label}</span><ArrowUpRight size={20} />
-                  </Link>
-                </li>
+        <nav className="nav-desktop" aria-label="Primary">
+          <div
+            className="nav-services"
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setServices(false); }}
+          >
+            <button type="button" aria-expanded={services} aria-controls="services-menu" onClick={() => setServices((open) => !open)}>
+              Services <ChevronDown size={15} aria-hidden="true" />
+            </button>
+            <ul id="services-menu" hidden={!services}>
+              {serviceCatalog.map((service) => (
+                <li key={service.id}><Link href={service.href} aria-current={current(service.href)} onClick={close}>{service.title}</Link></li>
               ))}
-            </ol>
-            <div className="aa-mnav-foot">
-              <Link href="/contact/#enquiry" className="aa-mnav-book">
-                <span>Book a service</span><ArrowUpRight size={20} />
-              </Link>
-              <div className="aa-mnav-quick">
-                <a href={phoneTel}><Phone size={16} /><span>Call</span></a>
-                <a href={directionsHref} target="_blank" rel="noopener noreferrer"><MapPin size={16} /><span>Directions</span></a>
-              </div>
-              <p className="aa-mnav-meta">{businessFacts.hours} · {businessFacts.address.locality}</p>
-            </div>
+              <li><Link href="/services/" aria-current={current("/services/")} onClick={close}>All services</Link></li>
+            </ul>
           </div>
+          {pages.map(([label, href]) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}
         </nav>
-      </header>
 
-      {innerPage && whatsappEnabled && whatsappHref && (
-        <a
-          className="aa-v10-whatsapp-float"
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Message Asian Automobiles on WhatsApp"
-        >
-          <MessageCircle size={17} />
-          <span>WhatsApp</span>
-        </a>
-      )}
+        <div className="header-actions">
+          <a className="button button-small" href={phoneTel} aria-label={`Call ${businessFacts.phone.display}`}><Phone size={15} aria-hidden="true" /><span>Call</span></a>
+          <button
+            ref={toggle}
+            type="button"
+            className="menu-toggle"
+            aria-label={menu ? "Close menu" : "Open menu"}
+            aria-expanded={menu}
+            aria-controls="mobile-menu"
+            onClick={() => setMenu((open) => !open)}
+          >
+            {menu ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
 
-      <nav className="aa-mobile-actions" aria-label="Quick actions">
-        <a href={phoneTel}><Phone size={15} /><span>Call</span></a>
-        {whatsappEnabled && whatsappHref
-          ? <a href={whatsappHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} /><span>WhatsApp</span></a>
-          : <Link href="/contact/#enquiry"><CalendarDays size={15} /><span>Book</span></Link>}
-        <a href={directionsHref} target="_blank" rel="noopener noreferrer"><MapPin size={15} /><span>Directions</span></a>
+      <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile" hidden={!menu}>
+        <ul>
+          {serviceCatalog.map((service) => (
+            <li key={service.id}><Link href={service.href} aria-current={current(service.href)} onClick={close}>{service.title}</Link></li>
+          ))}
+        </ul>
+        <ul className="mobile-menu-pages">
+          <li><Link href="/" aria-current={current("/")} onClick={close}>Home</Link></li>
+          <li><Link href="/services/" aria-current={current("/services/")} onClick={close}>All services</Link></li>
+          {pages.map(([label, href]) => <li key={href}><Link href={href} aria-current={current(href)} onClick={close}>{label}</Link></li>)}
+        </ul>
+        <a className="button button-ghost" href={directionsHref} target="_blank" rel="noopener noreferrer"><MapPin size={16} aria-hidden="true" /> Directions</a>
+        <p>{businessFacts.hoursShort}</p>
       </nav>
-    </>
+    </header>
   );
 }

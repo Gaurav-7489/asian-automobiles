@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Page Not Found | Asian Automobiles",
@@ -10,16 +9,10 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="aa-production-404">
-      <div>
-        <span className="eyebrow">404 / Wrong turn</span>
-        <h1>Looks like we took the scenic route.</h1>
-        <p>This page is not in the workshop. Head back to Asian Automobiles and choose the service you need.</p>
-        <Link href="/">
-          <ArrowLeft size={15} />
-          <span>Back to the workshop</span>
-        </Link>
-      </div>
+    <main id="main" tabIndex={-1} className="not-found">
+      <p className="eyebrow">404 / Wrong turn</p>
+      <h1>This page isn’t here.</h1>
+      <div><Link className="button" href="/">Back to the homepage</Link></div>
     </main>
   );
 }

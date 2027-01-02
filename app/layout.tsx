@@ -9,61 +9,55 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { businessFacts, directionsHref } from "@/lib/business-facts";
 import { siteUrl } from "@/lib/site";
 
-// One family, following the AutoPulse reference. Self-hosted Geist Latin variable font (OFL, see fonts/GEIST-LICENSE.txt).
+// Self-hosted Geist Latin variable font (OFL, see fonts/GEIST-LICENSE.txt).
 const geist = localFont({ src: "./fonts/geist-latin-wght-normal.woff2", weight: "100 900", display: "swap", variable: "--font-geist" });
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  themeColor: "#101010",
-};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0b0d0f" };
+
+const title = "Asian Automobiles – Car Service in Anna Nagar West Extension, Chennai";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Asian Automobiles – Multi-Brand Car Service Centre in Irinjalakuda",
-  description:
-    "Independent car servicing, mechanical repairs, AC service, wheel alignment, tyre care and spare-parts enquiries on Kattoor Road, Irinjalakuda. Call or visit the workshop.",
+  title,
+  description: businessFacts.description,
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    title: "Asian Automobiles – Multi-Brand Car Service Centre in Irinjalakuda",
-    description:
-      "Service. Repair. Parts. In Irinjalakuda.",
-    url: "/",
-    locale: "en_IN",
-    siteName: "Asian Automobiles",
-  },
+  openGraph: { type: "website", title, description: businessFacts.description, url: "/", locale: "en_IN", siteName: businessFacts.name },
 };
 
+const { address } = businessFacts;
 const businessSchema = {
   "@context": "https://schema.org",
   "@type": "AutoRepair",
   "@id": siteUrl + "/#business",
-  name: "Asian Automobiles",
+  name: businessFacts.name,
   url: siteUrl,
   description: businessFacts.description,
-  // Name, address and phone match the verified Google Business Profile (spec 23.3 / 23.6).
-  // Closing time is still unconfirmed, so opening hours are not published as structured data yet.
-  telephone: businessFacts.phones.primaryHref,
+  telephone: businessFacts.phone.href,
+  foundingDate: String(businessFacts.establishedYear),
+  paymentAccepted: "Cash, UPI",
   hasMap: directionsHref,
   address: {
     "@type": "PostalAddress",
-    streetAddress: businessFacts.address.street,
-    addressLocality: businessFacts.address.locality,
-    addressRegion: businessFacts.address.region,
-    postalCode: businessFacts.address.postalCode,
+    streetAddress: `${address.street}, ${address.landmark}, ${address.area}`,
+    addressLocality: address.city,
+    addressRegion: address.region,
+    postalCode: address.postalCode,
     addressCountry: "IN",
   },
-  areaServed: ["Irinjalakuda", ...businessFacts.serviceArea.slice(0, 6)],
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "09:00",
+    closes: "21:00",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={geist.variable}>
+    <html lang="en-IN" className={geist.variable} data-scroll-behavior="smooth">
       <body>
         <JsonLd data={businessSchema} />
-        <a href="#main" className="aa-skip-link">Skip to main content</a>
+        <a href="#main" className="skip-link">Skip to main content</a>
         <MotionProvider>
           <SiteHeader />
           {children}
