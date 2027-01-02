@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, MapPin, Phone } from "lucide-react";
-import { businessFacts, directionsHref, landlineTel, phoneTel } from "@/lib/business-facts";
+import { ArrowUpRight } from "lucide-react";
+import { businessFacts } from "@/lib/business-facts";
 
 export function SiteFooter() {
   return (
@@ -12,7 +12,7 @@ export function SiteFooter() {
               <span className="aa-brand-mark">AA</span>
               <span className="aa-brand-name">Asian<br />Automobiles</span>
             </Link>
-            <p>{businessFacts.description}</p>
+            <p>Multi-brand car care.</p>
           </div>
 
           <div className="aa-footer-nav">
@@ -21,17 +21,12 @@ export function SiteFooter() {
             <Link href="/about/">About <ArrowUpRight size={13} /></Link>
             <Link href="/services/">Services <ArrowUpRight size={13} /></Link>
             <Link href="/spare-parts/">Spare Parts <ArrowUpRight size={13} /></Link>
-            <Link href="/contact/">Contact <ArrowUpRight size={13} /></Link>
           </div>
 
           <div className="aa-footer-contact">
             <span>Workshop</span>
-            <a href={phoneTel}><Phone size={14} /> {businessFacts.phones.primaryDisplay}</a>
-            <a href={landlineTel}><Phone size={14} /> {businessFacts.phones.landlineDisplay}</a>
-            <a href={"mailto:" + businessFacts.email}>{businessFacts.email}</a>
-            <p><MapPin size={14} /> {businessFacts.address.street}, {businessFacts.address.landmark.replace("Near", "near")}, {businessFacts.address.locality}</p>
-            <p>{businessFacts.hours}</p>
-            <a href={directionsHref} target="_blank" rel="noopener noreferrer">Get directions <ArrowUpRight size={13} /></a>
+            <p>Kattoor Road<br />{businessFacts.address.locality}, {businessFacts.address.region}</p>
+            <Link href="/contact/">Contact & location <ArrowUpRight size={13} /></Link>
           </div>
         </div>
 

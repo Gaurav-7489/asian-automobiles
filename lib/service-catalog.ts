@@ -10,7 +10,7 @@ const allServices = [
   { id: "wheel-alignment-balancing", title: "Wheel alignment & balancing", meta: "Steering / geometry", description: "Fix pulling, steering vibration and uneven tyre wear.", href: "/services/wheel-alignment-balancing/", mode: "service", photo: "wheel-alignment", related: ["tyre-care", "mechanical-repairs", "car-service-maintenance"], published: true },
   { id: "tyre-care", title: "Tyre care", meta: "Tread / pressure / wear", description: "Tyre checks, pressure and wear assessment, and tyre-related advice.", href: "/services/tyre-care/", mode: "service", photo: "tyre-care", related: ["wheel-alignment-balancing", "car-service-maintenance", "mechanical-repairs"], published: true },
   { id: "denting-painting", title: "Denting & painting", meta: "Panels / paint", description: "Dent, scratch and paint repair for everyday damage.", href: "/services/denting-painting/", mode: "quote", photo: "body-care", related: ["car-service-maintenance"], published: false },
-  { id: "spare-parts", title: "Spare parts enquiry", meta: "OEM / aftermarket", description: "Ask about genuine (OEM) and aftermarket parts for your car.", href: "/spare-parts/", mode: "parts", photo: "spare-parts", related: ["mechanical-repairs", "car-service-maintenance"], published: true },
+  { id: "spare-parts", title: "Spare parts", meta: "OEM / aftermarket", description: "Genuine (OEM) and aftermarket parts matched to your car.", href: "/spare-parts/", mode: "parts", photo: "spare-parts", related: ["mechanical-repairs", "car-service-maintenance"], published: true },
 ] as const;
 
 export type Service = (typeof allServices)[number];
@@ -24,7 +24,34 @@ export function findService(id?: string | null) {
 
 /** Local, colour-graded photo for a service (stock for now — swap files in /public/images/photos/). */
 export function serviceImage(service: Service) {
+  const referencePhotos: Partial<Record<Service["id"], string>> = {
+    "car-service-maintenance": "service-maintenance",
+    "mechanical-repairs": "engine-detail",
+    "car-ac-service": "ac-service",
+    "spare-parts": "parts-detail",
+  };
+  if (referencePhotos[service.id]) return `/images/showcase/${referencePhotos[service.id]}.webp`;
   return `/images/photos/${service.photo}.jpg`;
+}
+
+export function serviceImageAlt(service: Service) {
+  const referenceDescriptions: Partial<Record<Service["id"], string>> = {
+    "car-service-maintenance": "A silver car beside service filters and workshop tools",
+    "mechanical-repairs": "A detailed view of engine components, hoses and connections",
+    "car-ac-service": "Climate-service gauges beside the cabin of a silver car",
+    "spare-parts": "Automotive components arranged on a workshop bench",
+  };
+  if (referenceDescriptions[service.id]) return referenceDescriptions[service.id]!;
+  const descriptions: Record<Service["photo"], string> = {
+    "oil-service": "Engine oil being poured into a car during maintenance",
+    "mechanical-repair": "A mechanic working with tools on an engine",
+    "engine-bay": "A technician inspecting a car's engine bay",
+    "wheel-alignment": "A technician working on a car wheel",
+    "tyre-care": "Tyres arranged for inspection and care",
+    "spare-parts": "Automotive parts organised on workshop shelves",
+    "body-care": "A car being cleaned by hand",
+  };
+  return descriptions[service.photo];
 }
 
 /** There is no booking system: every "book" action leads to the contact page enquiry. */

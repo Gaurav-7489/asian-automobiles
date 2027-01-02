@@ -1,8 +1,10 @@
 "use client";
 
 import { Plus } from "lucide-react";
+import Image from "next/image";
 import { AnimatePresence, m, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { useState } from "react";
+import { useId, useState } from "react";
+import type { StoryImage } from "@/lib/service-imagery";
 
 const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
@@ -31,14 +33,17 @@ export type BlueprintTimelineItem = {
   label: string;
   title: string;
   text: string;
+  image?: StoryImage;
 };
 
 export function BlueprintTimeline({ items }: { items: BlueprintTimelineItem[] }) {
   const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion();
+  const panelId = useId();
+  const hasImages = items.some(item => item.image);
 
   return (
-    <div className="aa-blueprint-timeline">
+    <div className={`aa-blueprint-timeline${hasImages ? " aa-photo-process" : ""}`}>
       <ol className="aa-blueprint-timeline-nav" aria-label="Service process steps">
         {items.map((item, index) => (
           <li key={item.no}>
@@ -46,6 +51,8 @@ export function BlueprintTimeline({ items }: { items: BlueprintTimelineItem[] })
               type="button"
               className={active === index ? "is-active" : ""}
               aria-pressed={active === index}
+              aria-label={`${item.no} ${item.title}`}
+              aria-controls={panelId}
               onPointerEnter={() => setActive(index)}
               onFocus={() => setActive(index)}
               onClick={() => setActive(index)}
@@ -61,7 +68,17 @@ export function BlueprintTimeline({ items }: { items: BlueprintTimelineItem[] })
         ))}
       </ol>
 
-      <div className="aa-blueprint-timeline-stage" aria-live="polite">
+      <div className="aa-blueprint-timeline-stage" id={panelId} role="region" aria-label="Service process preview" aria-live="polite" aria-atomic="true">
+        {hasImages && (
+          <div className="aa-process-gallery">
+            {items.map((item, index) => item.image && (
+              <div className={`aa-process-scene${index === active ? " is-active" : ""}`} aria-hidden={index !== active} key={item.no}>
+                <Image src={item.image.src} alt={item.image.alt} fill quality={75} sizes="(max-width: 1100px) calc(100vw - 48px), 720px" style={{ objectPosition: item.image.position }} />
+              </div>
+            ))}
+            <div className="aa-process-shade" aria-hidden="true" />
+          </div>
+        )}
         <AnimatePresence mode="wait" initial={false}>
           <m.article
             key={items[active].no}
@@ -92,8 +109,8 @@ export type MotionFaqItem = {
   answer: string;
 };
 
-export function MotionFaq({ items }: { items: MotionFaqItem[] }) {
-  const [open, setOpen] = useState(0);
+export function MotionFaq({ items, defaultOpen = 0 }: { items: MotionFaqItem[]; defaultOpen?: number }) {
+  const [open, setOpen] = useState(defaultOpen);
   const reduceMotion = useReducedMotion();
 
   return (

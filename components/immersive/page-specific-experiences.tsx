@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { bookingHref } from "@/lib/service-catalog";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -24,10 +22,10 @@ export function ServiceScanner() {
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
   const items = [
-    { tag: "Maintenance", title: "Service due", value: "01", note: "Fluids / filters / preventive checks", icon: Wrench },
-    { tag: "Symptom", title: "Noise or vibration", value: "02", note: "Describe when it happens", icon: Gauge },
-    { tag: "Handling", title: "Steering / braking", value: "03", note: "Changes in feel deserve inspection", icon: Disc3 },
-    { tag: "Check", title: "General inspection", value: "04", note: "Start broad when you are not sure", icon: Check },
+    { tag: "Brakes", title: "Braking changes", value: "01", note: "Noise, reduced response or a change in pedal feel", icon: Disc3 },
+    { tag: "Clutch", title: "Slipping or judder", value: "02", note: "Changes when pulling away or changing gear", icon: Wrench },
+    { tag: "Steering", title: "Noise or vibration", value: "03", note: "Notice whether it happens when turning or at speed", icon: Gauge },
+    { tag: "Engine", title: "Warning lights or rough running", value: "04", note: "An inspection is needed to establish the cause", icon: Check },
   ];
 
   const current = items[active];
@@ -38,8 +36,8 @@ export function ServiceScanner() {
       <div className="aa-v11-scanner-screen">
         <div className="aa-v11-scanner-grid" aria-hidden="true" />
         <div className="aa-v11-scanner-top">
-          <span>Vehicle / service intake</span>
-          <b>Ready</b>
+          <span>Mechanical / symptom guide</span>
+          <b>Explore</b>
         </div>
         <AnimatePresence mode="wait" initial={false}>
           <m.div
@@ -54,7 +52,6 @@ export function ServiceScanner() {
             <small>{current.tag}</small>
             <strong>{current.title}</strong>
             <p>{current.note}</p>
-            <Link className="aa-connected-action" href={bookingHref("mechanical-repairs")}>Enquire about this symptom <ArrowRight size={15} /></Link>
           </m.div>
         </AnimatePresence>
         <div className="aa-v11-scanner-meter" aria-hidden="true">
@@ -120,7 +117,6 @@ export function ClimateConsole() {
         <div className="aa-v11-climate-note">
           <Fan size={17} />
           <p>{current.copy}</p>
-          <Link className="aa-connected-action" href={bookingHref("car-ac-service")}>Enquire about this symptom <ArrowRight size={15} /></Link>
         </div>
       </div>
 
@@ -331,7 +327,6 @@ export function WheelGeometryLab() {
             <small>{current.eyebrow}</small>
             <h3>{current.title}</h3>
             <p>{current.copy}</p>
-            <Link className="aa-connected-action" href={bookingHref("wheel-alignment-balancing")}>Enquire about this symptom <ArrowRight size={15} /></Link>
 
             <div className="aa-v22-readout">
               <span>{current.metricLabel}</span>
@@ -419,7 +414,6 @@ export function TyreTreadLab() {
             <small>{current.label}</small>
             <h3>{current.title}</h3>
             <p>{current.note}</p>
-            <Link className="aa-connected-action" href={bookingHref("tyre-care")}>Enquire about this symptom <ArrowRight size={15} /></Link>
 
             <div className="aa-v22-readout">
               <span>{current.metricLabel}</span>
@@ -496,7 +490,6 @@ export function PartsFinder() {
               {groups[active].items.map((item) => <span key={item}>{item}</span>)}
             </div>
             <p>Availability and exact fitment should be confirmed for the vehicle before travel.</p>
-            <Link className="aa-connected-action" href={bookingHref("spare-parts")}>Enquire about these parts <ArrowRight size={15} /></Link>
           </m.div>
         </AnimatePresence>
       </div>

@@ -1,5 +1,8 @@
 /*
  * Global stylesheet, imported once by app/layout.tsx.
- * All site styles live in site.css, in cascade order.
+ * Shared legacy styles load first; the studio and service desk styles follow.
  */
 @import "./site.css";
+@import "./autopulse.css";
+@import "./service-story.css";
+@import "./cinematic-home.css";

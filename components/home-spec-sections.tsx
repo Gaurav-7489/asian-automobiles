@@ -130,7 +130,7 @@ export function HomeMiddleSections() {
 export function HomeEndSections() {
   return (
     <div className="aa-inner-v10 aa-home-spec">
-      <FaqSection surface="soft" headingId="home-faq-heading" title="Common questions" items={faqs} callTone="ghost" />
+      <FaqSection surface="soft" headingId="home-faq-heading" title="Common questions" items={faqs} />
       <PageCTA
         headingId="final-cta-heading"
         eyebrow="Need help?"

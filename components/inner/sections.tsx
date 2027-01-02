@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight, ChevronRight, CircleHelp } from "lucide-react";
 import { MotionFaq } from "@/components/immersive/inner-page-experiences";
-import { CallButton, type ActionTone } from "@/components/ui/action-link";
 import { JsonLd } from "@/components/ui/json-ld";
 
 /** Building blocks shared by the homepage and every inner page (`aa-v10-*` design language). */
@@ -105,14 +104,12 @@ export function FaqSection({
   eyebrow = "Questions",
   surface = "paper",
   headingId,
-  callTone = "primary",
 }: {
   title: string;
   items: QA[];
   eyebrow?: string;
   surface?: "paper" | "soft";
   headingId?: string;
-  callTone?: ActionTone;
 }) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -126,10 +123,8 @@ export function FaqSection({
           <CircleHelp size={28} />
           <span>{eyebrow}</span>
           <h2 id={headingId}>{title}</h2>
-          <p>Can’t see your question? Call the workshop with your car’s make, model and year.</p>
-          <CallButton tone={callTone} />
         </div>
-        <MotionFaq items={items.map(([question, answer]) => ({ question, answer }))} />
+        <MotionFaq defaultOpen={-1} items={items.map(([question, answer]) => ({ question, answer }))} />
       </div>
       <JsonLd data={jsonLd} />
     </section>
