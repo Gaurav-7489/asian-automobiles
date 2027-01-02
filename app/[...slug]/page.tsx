@@ -115,7 +115,7 @@ function About() {
         trail={[{ name: "About" }]}
         title="About Asian Automobiles"
         summary={`A car service workshop in ${businessFacts.address.area}, ${businessFacts.address.city}, established in ${businessFacts.establishedYear} according to its business listing.`}
-        photo={{ src: "/images/showcase/car-workshop.webp", alt: "A silver sedan in a bright workshop" }}
+        photo={{ src: "/images/photos/garage-car.jpg", alt: "A white coupé in a dim garage with other cars on lifts behind", position: "70% 50%" }}
       >
         <div className="actions"><Link className="button" href="/services/">See the services</Link></div>
       </PageHead>
